@@ -309,7 +309,7 @@
         <header class="text-inherit px-2 sm:px-3.5 py-1.5 max-w-[1600px] mx-auto w-full">
             <div class="glass-panel rounded-2xl px-2.5 sm:px-3.5 py-1.5 flex flex-col justify-between items-stretch gap-1.5 shadow-sm">
                 
-                <!-- Riga Superiore: Titolo + Anno + Profilo (Orizzontale su PC, 2 righe su Mobile) -->
+                <!-- Riga Superiore: Titolo + Anno + Profilo -->
                 <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 min-w-0 w-full">
                     
                     <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -335,17 +335,25 @@
                             </div>
                         </div>
 
-                        <!-- Box Profilo Utente: Compatto e orizzontale su PC (Grado | Nome | Email), 2 righe su mobile -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 inner-box px-2.5 py-1 rounded-xl min-w-0 flex-1 lg:max-w-[560px]">
+                        <!-- Box Profilo Utente con Interruttore L.104 opzionale -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 inner-box px-2.5 py-1 rounded-xl min-w-0 flex-1 lg:max-w-[640px]">
                             <div class="flex items-center gap-1 min-w-0 flex-1">
                                 <i class="fa-solid fa-user-shield text-arma-gold text-[10px] flex-shrink-0" title="Grado e Nominativo"></i>
                                 <input type="text" id="user-grado-input" class="bg-transparent text-arma-gold font-bold text-xs w-20 sm:w-24 placeholder-gray-400 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0" placeholder="Grado..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled>
                                 <span class="opacity-30 text-xs font-light flex-shrink-0">|</span>
                                 <input type="text" id="user-nome-input" class="bg-transparent font-bold text-xs min-w-0 flex-1 placeholder-gray-400 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Cognome e Nome..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled>
                             </div>
-                            <div class="flex items-center gap-1 border-t sm:border-t-0 sm:border-l border-gray-500/20 pt-1 sm:pt-0 sm:pl-2 flex-shrink-0">
-                                <i class="fa-solid fa-at text-sky-400 text-[10px] flex-shrink-0" title="Email recupero"></i>
-                                <input type="email" id="user-email-input" class="bg-transparent font-medium text-[11px] text-sky-400 w-full sm:w-[155px] placeholder-sky-400/40 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Email recupero PIN..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled title="Email per il recupero PIN">
+                            <div class="flex items-center justify-between sm:justify-start gap-2 border-t sm:border-t-0 sm:border-l border-gray-500/20 pt-1 sm:pt-0 sm:pl-2 flex-shrink-0">
+                                <div class="flex items-center gap-1 min-w-0 flex-1 sm:flex-initial">
+                                    <i class="fa-solid fa-at text-sky-400 text-[10px] flex-shrink-0" title="Email recupero"></i>
+                                    <input type="email" id="user-email-input" class="bg-transparent font-medium text-[11px] text-sky-400 w-full sm:w-[140px] placeholder-sky-400/40 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Email recupero PIN..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled title="Email per il recupero PIN">
+                                </div>
+                                <!-- Switch Legge 104 -->
+                                <label class="flex items-center gap-1 cursor-pointer border-l border-gray-500/20 pl-2 flex-shrink-0" title="Abilita gestione permessi Legge 104 (3 gg/mese)">
+                                    <input type="checkbox" id="user-l104-toggle" class="sr-only peer" onchange="saveUserInfo(true)" disabled>
+                                    <div class="w-6 h-3.5 bg-gray-500/40 rounded-full peer peer-checked:bg-purple-600 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-2.5 after:w-2.5 after:transition-all peer-checked:after:translate-x-2.5"></div>
+                                    <span class="text-[10px] font-bold text-purple-400 select-none">L.104</span>
+                                </label>
                             </div>
                         </div>
                     </div>
@@ -393,7 +401,7 @@
                     <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-3 gap-1.5" id="month-grid"></div>
                 </div>
 
-                <!-- 2. Riquadro Riepilogo Ore Mensili -->
+                <!-- 2. Riquadro Riepilogo Ore Mensili & L.104 (opzionale) -->
                 <div class="glass-panel rounded-2xl p-3 flex-shrink-0 border-t-2 border-arma-gold">
                     <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-gray-500/20">
                         <h2 class="text-xs font-bold text-arma-gold uppercase tracking-wider flex items-center gap-1.5" id="summary-title">
@@ -410,6 +418,21 @@
                         <div class="inner-box p-2 rounded-xl">
                             <span class="text-[9px] uppercase font-bold text-arma-gold block tracking-wider">Tot. Straord.</span>
                             <span class="text-xl font-black text-arma-gold" id="monthly-ot-display">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Contatore Permessi Legge 104 (Visibile solo se attivato nel profilo) -->
+                    <div id="l104-summary-box" class="hidden inner-box px-2.5 py-2 rounded-xl mb-2.5 flex items-center justify-between border border-purple-500/20">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-hand-holding-heart text-purple-500 text-xs"></i>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-bold uppercase tracking-wide">Permessi L.104</span>
+                                <span class="text-[8.5px] opacity-60">Plafond 3 gg/mese</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="l104-monthly-count" class="text-xs font-black font-mono text-purple-500">0 / 3 gg</span>
+                            <span id="l104-monthly-res" class="block text-[9px] opacity-70 font-semibold">Res: 3</span>
                         </div>
                     </div>
 
@@ -450,6 +473,7 @@
                     <div id="unpaid-rests-container" class="flex flex-col gap-1.5 overflow-y-auto custom-scrollbar flex-1 max-h-36"></div>
                 </div>
 
+                <!-- Avvisi Scadenze Licenze & Legge 104 -->
                 <div id="lic-alerts-container" class="flex flex-col gap-2 flex-shrink-0"></div>
 
                 <!-- 4. Box Licenze -->
@@ -503,6 +527,9 @@
                         <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full blink-sync"></span> Cloud Attivo
                     </span>
                 </div>
+
+                <!-- Banner avviso L.104 (se abilitata) -->
+                <div id="top-l104-banner" class="px-3 pt-2 empty:hidden"></div>
 
                 <!-- VISTA MOBILE: Layout Stile Supershift -->
                 <div class="lg:hidden flex flex-col p-2 gap-2">
@@ -625,8 +652,8 @@
         let dynamicHolidays = [];
 
         const MONTHS = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
-        const SHIFT_TYPES = ['', 'M', 'P', 'S', 'N', 'RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'SSE'];
-        const ABSENCE_SHIFTS = ['RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.']; 
+        const BASE_SHIFT_TYPES = ['', 'M', 'P', 'S', 'N', 'RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'SSE'];
+        const ABSENCE_SHIFTS = ['RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'L104']; 
         
         let currentMonth = new Date().getMonth();
         let selectedMobileDay = new Date().getDate();
@@ -635,6 +662,14 @@
         let saveTimeout = null;
 
         const DEFAULT_PATRONO = { citta: '', giorno: '01', mese: '01' };
+
+        function getAvailableShiftTypes(currentVal) {
+            const hasL104 = getUserInfo().hasL104;
+            if (hasL104 || currentVal === 'L104') {
+                return ['', 'M', 'P', 'S', 'N', 'RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'L104', 'SSE'];
+            }
+            return BASE_SHIFT_TYPES;
+        }
 
         window.onload = function() {
             initTheme();
@@ -732,6 +767,7 @@
             document.getElementById('user-grado-input').disabled = true;
             document.getElementById('user-nome-input').disabled = true;
             document.getElementById('user-email-input').disabled = true;
+            document.getElementById('user-l104-toggle').disabled = true;
             document.getElementById('year-select').disabled = true;
             document.getElementById('patrono-main-btn').disabled = true;
         }
@@ -749,6 +785,7 @@
             document.getElementById('user-grado-input').disabled = false;
             document.getElementById('user-nome-input').disabled = false;
             document.getElementById('user-email-input').disabled = false;
+            document.getElementById('user-l104-toggle').disabled = false;
             document.getElementById('year-select').disabled = false;
             document.getElementById('patrono-main-btn').disabled = false;
 
@@ -855,21 +892,29 @@
         }
 
         function getUserInfo() {
-            if (!allData.userInfo) allData.userInfo = { grado: '', nome: '', email: '' };
+            if (!allData.userInfo) allData.userInfo = { grado: '', nome: '', email: '', hasL104: false };
             return allData.userInfo;
         }
 
-        function saveUserInfo() {
+        function saveUserInfo(reRender = false) {
             if (!currentCode) return;
             const gradoInput = document.getElementById('user-grado-input');
             const nomeInput = document.getElementById('user-nome-input');
             const emailInput = document.getElementById('user-email-input');
+            const l104Input = document.getElementById('user-l104-toggle');
+
             const grado = (gradoInput ? gradoInput.value : '').trim();
             const nome = (nomeInput ? nomeInput.value : '').trim();
             const email = (emailInput ? emailInput.value : '').trim();
-            allData.userInfo = { grado, nome, email };
+            const hasL104 = l104Input ? l104Input.checked : false;
+
+            allData.userInfo = { grado, nome, email, hasL104 };
             updateUserDisplay();
             checkMandatoryFields();
+            if (reRender) {
+                renderApp();
+                showToast(hasL104 ? "Gestione Legge 104 attivata" : "Gestione Legge 104 disattivata");
+            }
             triggerSave();
         }
 
@@ -878,12 +923,14 @@
             const gradoInput = document.getElementById('user-grado-input');
             const nomeInput = document.getElementById('user-nome-input');
             const emailInput = document.getElementById('user-email-input');
+            const l104Input = document.getElementById('user-l104-toggle');
             const tableDisplay = document.getElementById('table-user-name');
             const tablePill = document.getElementById('table-user-pill');
 
             if (gradoInput && document.activeElement !== gradoInput) gradoInput.value = user.grado || '';
             if (nomeInput && document.activeElement !== nomeInput) nomeInput.value = user.nome || '';
             if (emailInput && document.activeElement !== emailInput) emailInput.value = user.email || '';
+            if (l104Input) l104Input.checked = !!user.hasL104;
 
             const fullName = `${user.grado ? user.grado + ' ' : ''}${user.nome || ''}`.trim() || 'Militare';
             if (tableDisplay) tableDisplay.innerText = fullName;
@@ -1225,7 +1272,7 @@
 
         function calcTotals(monthIndex) {
             let totals = {
-                totalOrd: 0, totalOt: 0,
+                totalOrd: 0, totalOt: 0, l104Count: 0,
                 ord: { df: 0, fest: 0, nf: 0, not_fest: 0 },
                 ot: { df: 0, fest: 0, nf: 0, not_fest: 0 }
             };
@@ -1238,6 +1285,10 @@
             for (let d = 1; d <= daysInMonth; d++) {
                 const dayObj = data[d];
                 if (!dayObj) continue;
+
+                if (dayObj.shift === 'L104') {
+                    totals.l104Count++;
+                }
 
                 const isCurrentFestive = isHoliday(currentYear, monthIndex, d);
                 let nextD = d + 1;
@@ -1475,9 +1526,52 @@
 
         function renderLicenzeAlerts(loPrev2Res, rfsRes, prevYear2) {
             const container = document.getElementById('lic-alerts-container');
+            const topL104Banner = document.getElementById('top-l104-banner');
             if (!container) return;
             let alerts = [];
+            let l104AlertHtml = '';
 
+            // 1. Alert Legge 104 (SOLO se attivata nel profilo utente)
+            if (getUserInfo().hasL104) {
+                const currentTotals = calcTotals(currentMonth);
+                const l104Used = currentTotals.l104Count;
+                const l104Res = 3 - l104Used;
+
+                const now = new Date();
+                const isRealCurrentMonth = (now.getFullYear() === currentYear && now.getMonth() === currentMonth);
+                const daysInSelectedMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+                const daysRemainingInMonth = isRealCurrentMonth ? (daysInSelectedMonth - now.getDate()) : 0;
+
+                if (l104Used > 3) {
+                    l104AlertHtml = `
+                        <div class="bg-red-500/15 border border-red-500/40 text-red-600 dark:text-red-400 rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-exclamation text-base mt-0.5"></i>
+                            <div class="text-[11px] leading-tight flex-1">
+                                <strong class="font-bold block uppercase tracking-wide text-[10px]">Sforamento Permessi L.104 (${MONTHS[currentMonth]})</strong>
+                                Hai inserito <span class="font-black underline">${l104Used} giorni</span> di L.104 (limite massimo: <strong>3 giorni/mese</strong>).
+                            </div>
+                        </div>
+                    `;
+                    alerts.push(l104AlertHtml);
+                } else if (isRealCurrentMonth && daysRemainingInMonth <= 5 && l104Res > 0) {
+                    l104AlertHtml = `
+                        <div class="bg-purple-500/15 border border-purple-500/40 text-purple-700 dark:text-purple-300 rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
+                            <i class="fa-solid fa-hand-holding-heart text-base mt-0.5"></i>
+                            <div class="text-[11px] leading-tight flex-1">
+                                <strong class="font-bold block uppercase tracking-wide text-[10px]">Scadenza Permessi L.104 (-${daysRemainingInMonth} gg a fine mese)</strong>
+                                Hai ancora <span class="font-black underline">${l104Res} ${l104Res === 1 ? 'giorno' : 'giorni'}</span> di <strong>L.104</strong> non programmati. Non sono cumulabili al mese successivo!
+                            </div>
+                        </div>
+                    `;
+                    alerts.push(l104AlertHtml);
+                }
+            }
+
+            if (topL104Banner) {
+                topL104Banner.innerHTML = l104AlertHtml;
+            }
+
+            // 2. Alert LO scadenza 30 Giugno
             if (loPrev2Res > 0) {
                 if (currentMonth >= 4 && currentMonth <= 5) {
                     const isUrgent = currentMonth === 5;
@@ -1503,6 +1597,7 @@
                 }
             }
 
+            // 3. Alert RFS fine anno
             if (currentMonth >= 10 && rfsRes > 0) {
                 alerts.push(`
                     <div class="bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400 border rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
@@ -1632,6 +1727,7 @@
             const isHol = isHoliday(currentYear, currentMonth, day);
             const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
             const res = calcDayLogic(dayData);
+            const allowedShifts = getAvailableShiftTypes(dayData.shift);
 
             let rowStyle = 'row-normale';
             if (dayData.shift === 'SSE') rowStyle = 'row-sse';
@@ -1665,7 +1761,7 @@
 
                     <div class="flex flex-wrap items-center gap-2">
                         <select class="input-box font-extrabold w-28 text-center shadow-sm cursor-pointer !rounded-xl text-arma-gold border-arma-gold/40" data-field="shift" data-day="${day}">
-                            ${SHIFT_TYPES.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '- Turno -' : s}</option>`).join('')}
+                            ${allowedShifts.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '- Turno -' : s}</option>`).join('')}
                         </select>
 
                         ${['RRS', 'RRF'].includes(dayData.shift) ? `
@@ -1758,6 +1854,7 @@
                 const isHol = isHoliday(currentYear, currentMonth, day);
                 const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
                 const isAbsence = ABSENCE_SHIFTS.includes(dayData.shift);
+                const allowedShifts = getAvailableShiftTypes(dayData.shift);
                 
                 let rowStyle = 'row-normale';
                 if (dayData.shift === 'SSE') rowStyle = 'row-sse';
@@ -1780,7 +1877,7 @@
                             
                             <div class="flex items-center flex-shrink-0">
                                 <select class="input-box font-extrabold w-[85px] sm:w-[95px] text-center shadow-sm cursor-pointer !rounded-xl text-arma-gold border-arma-gold/40" data-field="shift" data-day="${day}">
-                                    ${SHIFT_TYPES.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '- Turno -' : s}</option>`).join('')}
+                                    ${allowedShifts.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '- Turno -' : s}</option>`).join('')}
                                 </select>
                                 
                                 <span id="linked-select-wrap-${day}">
@@ -2039,7 +2136,7 @@
                     }
 
                     if (field === 'shift') {
-                        const clearRestShifts = ['RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.'];
+                        const clearRestShifts = ['RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'L104'];
                         if (e.target.value === 'SSE' || clearRestShifts.includes(e.target.value)) {
                             shiftData[currentMonth][day].start = ''; 
                             shiftData[currentMonth][day].end = '';
@@ -2107,6 +2204,28 @@
             const stdDisp = document.getElementById('monthly-std-display');
             if (otDisp) otDisp.innerText = formatTime(currentTotals.totalOt);
             if (stdDisp) stdDisp.innerText = formatTime(currentTotals.totalOrd);
+
+            // Aggiornamento box Permessi Legge 104 (solo se attivati nel profilo utente)
+            const l104Box = document.getElementById('l104-summary-box');
+            if (l104Box) {
+                if (getUserInfo().hasL104) {
+                    l104Box.classList.remove('hidden');
+                    const l104CountEl = document.getElementById('l104-monthly-count');
+                    const l104ResEl = document.getElementById('l104-monthly-res');
+                    const used = currentTotals.l104Count;
+                    const res = 3 - used;
+                    if (l104CountEl) {
+                        l104CountEl.innerText = `${used} / 3 gg`;
+                        l104CountEl.className = `text-xs font-black font-mono ${used > 3 ? 'text-red-500' : 'text-purple-500'}`;
+                    }
+                    if (l104ResEl) {
+                        l104ResEl.innerText = res >= 0 ? `Res: ${res}` : `Sforato di ${Math.abs(res)}`;
+                        l104ResEl.className = `block text-[9px] font-semibold ${res < 0 ? 'text-red-500 font-bold' : 'opacity-70'}`;
+                    }
+                } else {
+                    l104Box.classList.add('hidden');
+                }
+            }
 
             const bOrdDf = document.getElementById('breakdown-ord-df');
             const bOrdFest = document.getElementById('breakdown-ord-fest');
@@ -2201,9 +2320,9 @@
 
         function generateMonthlyPdf() {
             if (!currentCode) return;
-            const user = typeof getUserInfo === 'function' ? getUserInfo() : { grado: '', nome: '' };
+            const user = typeof getUserInfo === 'function' ? getUserInfo() : { grado: '', nome: '', hasL104: false };
             const patrono = typeof getPatronoConfig === 'function' ? getPatronoConfig() : { citta: '', giorno: '01', mese: '01' };
-            const totals = typeof calcTotals === 'function' ? calcTotals(currentMonth) : { totalOrd: 0, totalOt: 0 };
+            const totals = typeof calcTotals === 'function' ? calcTotals(currentMonth) : { totalOrd: 0, totalOt: 0, l104Count: 0 };
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             const firstDayIndex = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7; 
             const dayNames = ['Lunedi', 'Martedi', 'Mercoledi', 'Giovedi', 'Venerdi', 'Sabato', 'Domenica'];
@@ -2303,7 +2422,7 @@
                     headerBg = '#EA580C';
                     cellBorder = '#fcd34d';
                     cellBg = '#fffbeb';
-                } else if (dData.shift && ['RS','RF','RRF','RM','LO','RFS','LT','RR','96h'].includes(dData.shift)) {
+                } else if (dData.shift && ['RS','RF','RRF','RM','LO','RFS','LT','RR','96h','L104'].includes(dData.shift)) {
                     headerBg = '#6D28D9';
                     cellBorder = '#c084fc';
                     cellBg = '#faf5ff';
@@ -2338,6 +2457,7 @@
 
             const fullName = `${user.grado ? user.grado + ' ' : ''}${user.nome || 'Militare'}`.trim();
             const sedeStr = patrono.citta ? `${patrono.citta} (Patrono: ${patrono.giorno}/${patrono.mese})` : 'Non Impostata';
+            const l104PdfSnippet = user.hasL104 ? ` &bull; L.104 (Mese): <b style="color:#581c87;">${totals.l104Count || 0}</b>/3` : '';
 
             container.innerHTML = `
                 <div style="border-bottom:2px solid #0B132B; padding-bottom:5px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
@@ -2362,7 +2482,7 @@
                             LS: <b style="color:#1e1b4b;">${resLS}</b>/45 &bull; 
                             LT: <b>${resLT}</b> &bull; 
                             RR: <b>${resRR}</b> &bull; 
-                            96h: <b>${res96}</b>
+                            96h: <b>${res96}</b>${l104PdfSnippet}
                         </span>
                     </div>
                     <div style="background:#fff7ed; border:1px solid #fdba74; border-radius:4px; padding:3px 8px; font-size:7.5px; display:flex; justify-content:space-between; align-items:center;">
