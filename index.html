@@ -222,16 +222,35 @@
             background: #ECFDF5 !important;
         }
 
-        /* Evidenziazione Giorno Corrente (OGGI) */
+        /* Evidenziazione marcata del Giorno Corrente (SOLO Desktop / Web) */
         .row-today {
-            border: 2px solid #D4AF37 !important;
-            border-left-width: 6px !important;
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.25) !important;
+            border: 3px solid #D4AF37 !important;
+            border-left-width: 8px !important;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.03) 100%) !important;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.38), inset 0 0 12px rgba(212, 175, 55, 0.12) !important;
+            position: relative;
         }
         html.light .row-today {
-            border: 2px solid #B8972E !important;
-            border-left-width: 6px !important;
-            box-shadow: 0 4px 14px rgba(184, 151, 46, 0.25) !important;
+            border: 3px solid #B8972E !important;
+            border-left-width: 8px !important;
+            background: linear-gradient(90deg, #FEF9C3 0%, #FFFFFF 35%) !important;
+            box-shadow: 0 6px 20px rgba(184, 151, 46, 0.35), inset 0 0 10px rgba(212, 175, 55, 0.15) !important;
+        }
+
+        @keyframes pulse-oggi {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+                box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+            }
+            50% { 
+                opacity: 0.25; 
+                transform: scale(0.94);
+                box-shadow: none;
+            }
+        }
+        .blink-oggi {
+            animation: pulse-oggi 1.3s ease-in-out infinite !important;
         }
 
         .lic-num-input {
@@ -820,7 +839,10 @@
             document.getElementById('btn-login-code').classList.add('hidden');
             document.getElementById('btn-forgot-pin').classList.add('hidden');
             document.getElementById('user-code-input').disabled = true;
-            document.getElementById('status-user-text').innerText = "Profilo: " + code;
+            
+            // Opzione 1: Nasconde la password/PIN mostrando uno stato generico
+            document.getElementById('status-user-text').innerText = "Sessione Attiva";
+            
             const dot = document.getElementById('cloud-dot');
             dot.className = 'w-2.5 h-2.5 bg-emerald-500 rounded-full shadow-sm blink-sync';
 
@@ -1919,12 +1941,12 @@
                 let html = `
                     <div class="flex flex-col xl:flex-row justify-between xl:items-center gap-2.5 w-full">
                         <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-1.5 ${isToday ? 'w-24 sm:w-28 border border-arma-gold/60 bg-arma-gold/10' : 'w-16 sm:w-20'} flex-shrink-0 inner-box py-1 px-2 rounded-xl">
+                            <div class="flex items-center justify-between gap-1.5 ${isToday ? 'w-24 sm:w-28 border-2 border-arma-gold bg-arma-gold/20' : 'w-16 sm:w-20'} flex-shrink-0 inner-box py-1 px-2 rounded-xl">
                                 <div class="flex items-center gap-1.5">
                                     <span class="text-lg sm:text-xl font-black leading-none ${isHol ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-arma-gold'}">${day}</span>
                                     <span class="text-[10px] uppercase font-bold tracking-wider ${isHol ? 'text-red-600/80 dark:text-red-400/80' : 'opacity-70'}">${dayOfWeek}</span>
                                 </div>
-                                ${isToday ? '<span class="text-[8px] font-black bg-arma-gold text-slate-950 px-1.5 py-0.5 rounded uppercase tracking-wider shadow-xs">OGGI</span>' : ''}
+                                ${isToday ? '<span class="text-[8.5px] font-black bg-arma-gold text-slate-950 px-1.5 py-0.5 rounded uppercase tracking-wider blink-oggi">OGGI</span>' : ''}
                             </div>
                             
                             <div class="flex items-center flex-shrink-0">
