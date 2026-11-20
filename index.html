@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Turni CC">
-    <meta name="theme-color" content="#0B132B">
+    <meta name="theme-color" content="#060913">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     
     <script src="https://cdn.tailwindcss.com"></script>
@@ -32,8 +32,8 @@
                     colors: {
                         arma: {
                             navy: '#0B132B',
-                            darkCard: '#131F3F',
-                            darkSub: '#1C2B54',
+                            darkCard: '#131C33',
+                            darkSub: '#1E293B',
                             gold: '#D4AF37',
                             goldHover: '#B8972E',
                             red: '#B91C1C',
@@ -56,74 +56,85 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        /* Palette Tema Scuro */
+        /* =========================================================
+           PALETTE TEMA SCURO (Alto contrasto, riposante e profondo)
+           ========================================================= */
         html.dark {
-            background-color: #070D1E;
-            color: #F1F5F9;
+            background-color: #060913;
+            color: #F8FAFC;
         }
         html.dark .fixed-header-bg {
-            background-color: #070D1E;
+            background-color: #060913;
         }
         html.dark .glass-panel {
-            background-color: #0F1A36;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+            background-color: #0D1324;
+            border: 1px solid #1E293B;
+            box-shadow: 0 6px 24px -2px rgba(0, 0, 0, 0.55);
         }
         html.dark .glass-card {
-            background-color: #142145;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background-color: #131C33;
+            border: 1px solid #263554;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        html.dark .glass-card:hover {
+            border-color: #3B4E7A;
         }
         html.dark .input-box {
-            background-color: #1A2A54;
+            background-color: #080C18;
             color: #F8FAFC;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid #334155;
         }
         html.dark .note-box {
-            background-color: rgba(212, 175, 55, 0.08);
+            background-color: rgba(212, 175, 55, 0.12);
             color: #FDE047;
-            border: 1px solid rgba(212, 175, 55, 0.25);
+            border: 1px solid rgba(212, 175, 55, 0.35);
         }
         html.dark .inner-box {
-            background-color: #0B142B;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background-color: #090E1C;
+            border: 1px solid #1E293B;
         }
 
-        /* Palette Tema Chiaro */
+        /* =========================================================
+           PALETTE TEMA CHIARO (Bianco netto su sfondo ardesia)
+           ========================================================= */
         html.light {
-            background-color: #E2E8F0;
+            background-color: #CBD5E1;
             color: #0F172A;
         }
         html.light .fixed-header-bg {
-            background-color: #E2E8F0;
+            background-color: #CBD5E1;
         }
         html.light .glass-panel {
-            background-color: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+            background-color: #F8FAFC;
+            border: 1px solid #94A3B8;
+            box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.12);
         }
         html.light .glass-card {
             background-color: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.05);
+            border: 1px solid #94A3B8;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+        }
+        html.light .glass-card:hover {
+            border-color: #475569;
         }
         html.light .input-box {
-            background-color: #F8FAFC;
+            background-color: #F1F5F9;
             color: #0F172A;
-            border: 1px solid #94A3B8;
+            border: 1px solid #64748B;
         }
         html.light .note-box {
             background-color: #FEF3C7;
             color: #78350F;
-            border: 1px solid #FCD34D;
+            border: 1px solid #F59E0B;
         }
         html.light .inner-box {
-            background-color: #F1F5F9;
-            border: 1px solid #CBD5E1;
+            background-color: #E2E8F0;
+            border: 1px solid #94A3B8;
         }
 
         .watermark-bg {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffffff' opacity='0.02' d='M50 35C40 35 32 43 32 53C32 63 40 71 50 71C60 71 68 63 68 53C68 43 60 35 50 35ZM45 32C40 25 35 28 35 28C38 23 35 15 35 15C42 18 45 25 45 25ZM55 32C60 25 65 28 65 28C62 23 65 15 65 15C58 18 55 25 55 25ZM50 28C50 20 55 10 55 10C45 12 45 22 45 22C45 22 50 28 50 28Z'/%3E%3Ctext x='50' y='82' font-family='sans-serif' font-size='4' text-anchor='middle' font-weight='bold' fill='%23ffffff' opacity='0.03' letter-spacing='1' %3ENEI SECOLI FEDELE%3C/text%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffffff' opacity='0.015' d='M50 35C40 35 32 43 32 53C32 63 40 71 50 71C60 71 68 63 68 53C68 43 60 35 50 35ZM45 32C40 25 35 28 35 28C38 23 35 15 35 15C42 18 45 25 45 25ZM55 32C60 25 65 28 65 28C62 23 65 15 65 15C58 18 55 25 55 25ZM50 28C50 20 55 10 55 10C45 12 45 22 45 22C45 22 50 28 50 28Z'/%3E%3Ctext x='50' y='82' font-family='sans-serif' font-size='4' text-anchor='middle' font-weight='bold' fill='%23ffffff' opacity='0.025' letter-spacing='1' %3ENEI SECOLI FEDELE%3C/text%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: center; background-size: 75vh;
             z-index: -1; pointer-events: none;
         }
@@ -141,8 +152,8 @@
             transition: all 0.15s ease;
         }
         .input-box:focus {
-            border-color: #D4AF37;
-            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+            border-color: #D4AF37 !important;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
         }
         .input-box:disabled {
             opacity: 0.45;
@@ -154,7 +165,7 @@
             font-variant-numeric: tabular-nums;
             letter-spacing: 0.4px;
             text-align: center;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .note-box {
@@ -165,45 +176,76 @@
             transition: all 0.15s ease;
         }
         .note-box:focus {
-            border-color: #D4AF37;
-            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+            border-color: #D4AF37 !important;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
         }
 
+        /* =========================================================
+           STATI RIGA GIORNATA (Ben contrastati in Dark & Light)
+           ========================================================= */
         .row-normale {
-            border-left: 4.5px solid #475569 !important;
+            border-left: 5px solid #64748B !important;
         }
         html.light .row-normale {
-            border-left: 4.5px solid #0F172A !important;
+            border-left: 5px solid #1E293B !important;
         }
         .row-festivo {
-            border-left: 4.5px solid #DC2626 !important;
-            background: rgba(220, 38, 38, 0.05) !important;
+            border-left: 5px solid #EF4444 !important;
+            background: rgba(239, 68, 68, 0.08) !important;
+        }
+        html.light .row-festivo {
+            border-left: 5px solid #DC2626 !important;
+            background: #FEF2F2 !important;
         }
         .row-assenza {
-            border-left: 4.5px solid #7C3AED !important;
-            background: rgba(124, 58, 237, 0.05) !important;
+            border-left: 5px solid #8B5CF6 !important;
+            background: rgba(139, 92, 246, 0.08) !important;
+        }
+        html.light .row-assenza {
+            border-left: 5px solid #7C3AED !important;
+            background: #F5F3FF !important;
         }
         .row-rrs {
-            border-left: 4.5px solid #EA580C !important;
-            background: rgba(234, 88, 12, 0.05) !important;
+            border-left: 5px solid #F97316 !important;
+            background: rgba(249, 115, 22, 0.08) !important;
+        }
+        html.light .row-rrs {
+            border-left: 5px solid #EA580C !important;
+            background: #FFF7ED !important;
         }
         .row-sse {
-            border-left: 4.5px solid #059669 !important;
-            background: rgba(5, 150, 105, 0.05) !important;
+            border-left: 5px solid #10B981 !important;
+            background: rgba(16, 185, 129, 0.08) !important;
+        }
+        html.light .row-sse {
+            border-left: 5px solid #059669 !important;
+            background: #ECFDF5 !important;
+        }
+
+        /* Evidenziazione Giorno Corrente (OGGI) */
+        .row-today {
+            border: 2px solid #D4AF37 !important;
+            border-left-width: 6px !important;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.25) !important;
+        }
+        html.light .row-today {
+            border: 2px solid #B8972E !important;
+            border-left-width: 6px !important;
+            box-shadow: 0 4px 14px rgba(184, 151, 46, 0.25) !important;
         }
 
         .lic-num-input {
-            width: 44px; text-align: center; border: 1px solid #94A3B8; border-radius: 0.4rem;
+            width: 44px; text-align: center; border: 1px solid #64748B; border-radius: 0.4rem;
             padding: 2px 3px; font-size: 0.75rem; font-weight: 700; color: inherit; background: transparent;
         }
         html.dark .lic-num-input {
-            border-color: rgba(255, 255, 255, 0.15);
-            background: rgba(0, 0, 0, 0.2);
+            border-color: #334155;
+            background: #080C18;
         }
 
         .lic-locked-input {
             width: 44px; text-align: center; border: 1px solid transparent; border-radius: 0.4rem;
-            padding: 2px 3px; font-size: 0.75rem; font-weight: 700; color: #94A3B8; background: rgba(0, 0, 0, 0.05);
+            padding: 2px 3px; font-size: 0.75rem; font-weight: 700; color: #94A3B8; background: rgba(0, 0, 0, 0.08);
         }
 
         .app-locked { pointer-events: none; opacity: 0.35; user-select: none; filter: blur(1.5px) grayscale(65%); }
@@ -247,7 +289,7 @@
         }
         .mobile-cal-cell.selected {
             border: 2px solid #D4AF37 !important;
-            background: rgba(212, 175, 55, 0.18) !important;
+            background: rgba(212, 175, 55, 0.22) !important;
         }
 
         @media (min-width: 1024px) {
@@ -268,7 +310,7 @@
     <div class="watermark-bg"></div>
 
     <!-- Blocco Intestazione Fissa Opaca -->
-    <div class="fixed top-0 left-0 right-0 z-40 fixed-header-bg pt-[calc(env(safe-area-inset-top,0px)+10px)] border-b border-arma-gold/30 shadow-md">
+    <div class="fixed top-0 left-0 right-0 z-40 fixed-header-bg pt-[calc(env(safe-area-inset-top,0px)+10px)] border-b border-arma-gold/40 shadow-md">
         <!-- 1. Banner Autenticazione PIN -->
         <div id="auth-banner" class="bg-arma-navy px-3 py-1.5 text-white">
             <div class="w-full flex items-center justify-between gap-2 max-w-[1600px] mx-auto">
@@ -339,20 +381,20 @@
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 inner-box px-2.5 py-1 rounded-xl min-w-0 flex-1 lg:max-w-[640px]">
                             <div class="flex items-center gap-1 min-w-0 flex-1">
                                 <i class="fa-solid fa-user-shield text-arma-gold text-[10px] flex-shrink-0" title="Grado e Nominativo"></i>
-                                <input type="text" id="user-grado-input" class="bg-transparent text-arma-gold font-bold text-xs w-20 sm:w-24 placeholder-gray-400 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0" placeholder="Grado..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled>
+                                <input type="text" id="user-grado-input" class="bg-transparent text-amber-600 dark:text-arma-gold font-bold text-xs w-20 sm:w-24 placeholder-gray-400 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0" placeholder="Grado..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled>
                                 <span class="opacity-30 text-xs font-light flex-shrink-0">|</span>
                                 <input type="text" id="user-nome-input" class="bg-transparent font-bold text-xs min-w-0 flex-1 placeholder-gray-400 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Cognome e Nome..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled>
                             </div>
                             <div class="flex items-center justify-between sm:justify-start gap-2 border-t sm:border-t-0 sm:border-l border-gray-500/20 pt-1 sm:pt-0 sm:pl-2 flex-shrink-0">
                                 <div class="flex items-center gap-1 min-w-0 flex-1 sm:flex-initial">
-                                    <i class="fa-solid fa-at text-sky-400 text-[10px] flex-shrink-0" title="Email recupero"></i>
-                                    <input type="email" id="user-email-input" class="bg-transparent font-medium text-[11px] text-sky-400 w-full sm:w-[140px] placeholder-sky-400/40 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Email recupero PIN..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled title="Email per il recupero PIN">
+                                    <i class="fa-solid fa-at text-sky-600 dark:text-sky-400 text-[10px] flex-shrink-0" title="Email recupero"></i>
+                                    <input type="email" id="user-email-input" class="bg-transparent font-medium text-[11px] text-sky-600 dark:text-sky-400 w-full sm:w-[140px] placeholder-sky-400/40 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Email recupero PIN..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled title="Email per il recupero PIN">
                                 </div>
                                 <!-- Switch Legge 104 -->
                                 <label class="flex items-center gap-1 cursor-pointer border-l border-gray-500/20 pl-2 flex-shrink-0" title="Abilita gestione permessi Legge 104 (3 gg/mese)">
                                     <input type="checkbox" id="user-l104-toggle" class="sr-only peer" onchange="saveUserInfo(true)" disabled>
                                     <div class="w-6 h-3.5 bg-gray-500/40 rounded-full peer peer-checked:bg-purple-600 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-2.5 after:w-2.5 after:transition-all peer-checked:after:translate-x-2.5"></div>
-                                    <span class="text-[10px] font-bold text-purple-400 select-none">L.104</span>
+                                    <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400 select-none">L.104</span>
                                 </label>
                             </div>
                         </div>
@@ -365,7 +407,7 @@
                             <span class="text-[11px] font-semibold">PDF Mese</span>
                         </button>
 
-                        <button type="button" id="patrono-main-btn" onclick="openPatronoModal()" class="text-xs bg-arma-gold/10 hover:bg-arma-gold/20 text-arma-gold border border-arma-gold/30 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0" title="Imposta Sede" disabled>
+                        <button type="button" id="patrono-main-btn" onclick="openPatronoModal()" class="text-xs bg-arma-gold/15 hover:bg-arma-gold/25 text-amber-700 dark:text-arma-gold border border-arma-gold/40 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0" title="Imposta Sede" disabled>
                             <i class="fa-solid fa-landmark text-xs"></i>
                             <span class="text-[11px] font-semibold" id="patrono-btn-text">Imposta Sede</span>
                         </button>
@@ -404,7 +446,7 @@
                 <!-- 2. Riquadro Riepilogo Ore Mensili & L.104 (opzionale) -->
                 <div class="glass-panel rounded-2xl p-3 flex-shrink-0 border-t-2 border-arma-gold">
                     <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-gray-500/20">
-                        <h2 class="text-xs font-bold text-arma-gold uppercase tracking-wider flex items-center gap-1.5" id="summary-title">
+                        <h2 class="text-xs font-bold text-amber-700 dark:text-arma-gold uppercase tracking-wider flex items-center gap-1.5" id="summary-title">
                             <i class="fa-solid fa-stopwatch text-arma-gold"></i> Riepilogo Mensile
                         </h2>
                         <span class="text-[10px] font-mono opacity-60" id="summary-month-badge">Ore Mese</span>
@@ -416,23 +458,23 @@
                             <span class="text-xl font-black" id="monthly-std-display">00:00</span>
                         </div>
                         <div class="inner-box p-2 rounded-xl">
-                            <span class="text-[9px] uppercase font-bold text-arma-gold block tracking-wider">Tot. Straord.</span>
-                            <span class="text-xl font-black text-arma-gold" id="monthly-ot-display">00:00</span>
+                            <span class="text-[9px] uppercase font-bold text-amber-700 dark:text-arma-gold block tracking-wider">Tot. Straord.</span>
+                            <span class="text-xl font-black text-amber-600 dark:text-arma-gold" id="monthly-ot-display">00:00</span>
                         </div>
                     </div>
 
                     <!-- Contatore Permessi Legge 104 (Visibile solo se attivato nel profilo) -->
-                    <div id="l104-summary-box" class="hidden inner-box px-2.5 py-2 rounded-xl mb-2.5 flex items-center justify-between border border-purple-500/20">
+                    <div id="l104-summary-box" class="hidden inner-box px-2.5 py-2 rounded-xl mb-2.5 flex items-center justify-between border border-purple-500/30">
                         <div class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-hand-holding-heart text-purple-500 text-xs"></i>
+                            <i class="fa-solid fa-hand-holding-heart text-purple-600 dark:text-purple-400 text-xs"></i>
                             <div class="flex flex-col">
                                 <span class="text-[10px] font-bold uppercase tracking-wide">Permessi L.104</span>
                                 <span class="text-[8.5px] opacity-60">Plafond 3 gg/mese</span>
                             </div>
                         </div>
                         <div class="text-right">
-                            <span id="l104-monthly-count" class="text-xs font-black font-mono text-purple-500">0 / 3 gg</span>
-                            <span id="l104-monthly-res" class="block text-[9px] opacity-70 font-semibold">Res: 3</span>
+                            <span id="l104-monthly-count" class="text-xs font-black font-mono text-purple-600 dark:text-purple-400">0 / 3 gg</span>
+                            <span id="l104-monthly-res" class="block text-[9px] opacity-75 font-semibold">Res: 3</span>
                         </div>
                     </div>
 
@@ -440,27 +482,27 @@
                         <div class="grid grid-cols-3 text-[9px] uppercase font-bold opacity-60 pb-1 border-b border-gray-500/20">
                             <span>Fascia</span>
                             <span class="text-center">Ord.</span>
-                            <span class="text-right text-arma-gold">Straord.</span>
+                            <span class="text-right text-amber-700 dark:text-arma-gold">Straord.</span>
                         </div>
                         <div class="grid grid-cols-3 items-center text-[11px]">
                             <span class="font-medium truncate pr-1">Diurno Fer.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-df">00:00</span>
-                            <span class="text-right font-bold text-arma-gold font-mono text-xs" id="breakdown-ot-df">00:00</span>
+                            <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-df">00:00</span>
                         </div>
                         <div class="grid grid-cols-3 items-center text-[11px]">
-                            <span class="text-amber-500 font-medium truncate pr-1">Diurno Fest.</span>
+                            <span class="text-amber-600 dark:text-amber-500 font-medium truncate pr-1">Diurno Fest.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-fest">00:00</span>
-                            <span class="text-right font-bold text-arma-gold font-mono text-xs" id="breakdown-ot-fest">00:00</span>
+                            <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-fest">00:00</span>
                         </div>
                         <div class="grid grid-cols-3 items-center text-[11px]">
-                            <span class="text-sky-500 font-medium truncate pr-1">Notturno Fer.</span>
+                            <span class="text-sky-600 dark:text-sky-400 font-medium truncate pr-1">Notturno Fer.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-nf">00:00</span>
-                            <span class="text-right font-bold text-arma-gold font-mono text-xs" id="breakdown-ot-nf">00:00</span>
+                            <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-nf">00:00</span>
                         </div>
                         <div class="grid grid-cols-3 items-center text-[11px]">
-                            <span class="text-purple-500 font-medium truncate pr-1">Notturno Fest.</span>
+                            <span class="text-purple-600 dark:text-purple-400 font-medium truncate pr-1">Notturno Fest.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-not-fest">00:00</span>
-                            <span class="text-right font-bold text-arma-gold font-mono text-xs" id="breakdown-ot-not-fest">00:00</span>
+                            <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-not-fest">00:00</span>
                         </div>
                     </div>
                 </div>
@@ -516,14 +558,14 @@
                 <div class="px-3.5 py-2.5 border-b border-gray-500/20 flex justify-between items-center z-10 flex-shrink-0">
                     <div class="flex items-center gap-2">
                         <h2 class="text-base font-extrabold uppercase tracking-wide" id="table-month-title">Novembre 2026</h2>
-                        <span id="patrono-active-pill" class="text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 px-2.5 py-0.5 rounded-full cursor-pointer hover:bg-amber-500/20 transition shadow-sm" onclick="if(currentCode) openPatronoModal()">
+                        <span id="patrono-active-pill" class="text-[10px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full cursor-pointer hover:bg-amber-500/25 transition shadow-sm" onclick="if(currentCode) openPatronoModal()">
                             <i class="fa-solid fa-location-dot text-amber-500 mr-1"></i>Sede: Non Impostata
                         </span>
-                        <span id="table-user-pill" class="hidden sm:inline text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-sky-400 border border-blue-500/20 px-2 py-0.5 rounded-full">
+                        <span id="table-user-pill" class="hidden sm:inline text-[10px] font-bold bg-blue-500/15 text-blue-700 dark:text-sky-400 border border-blue-500/30 px-2 py-0.5 rounded-full">
                             <i class="fa-solid fa-id-badge mr-1"></i><span id="table-user-name">Militare</span>
                         </span>
                     </div>
-                    <span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/40 shadow-sm flex items-center gap-1.5 badge-sync">
+                    <span class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/40 shadow-sm flex items-center gap-1.5 badge-sync">
                         <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full blink-sync"></span> Cloud Attivo
                     </span>
                 </div>
@@ -572,7 +614,7 @@
     <div id="forgot-pin-modal" class="hidden fixed inset-0 z-[9999] bg-black/80 flex justify-center items-center p-4">
         <div class="glass-panel text-inherit rounded-3xl shadow-2xl max-w-sm w-full border border-arma-gold/40 p-5">
             <div class="flex justify-between items-center mb-3">
-                <h3 class="font-bold text-sm text-arma-gold flex items-center gap-2">
+                <h3 class="font-bold text-sm text-amber-600 dark:text-arma-gold flex items-center gap-2">
                     <i class="fa-solid fa-key"></i> Recupero PIN di Accesso
                 </h3>
                 <button type="button" onclick="closeForgotPinModal()" class="text-gray-400 hover:text-white text-lg">&times;</button>
@@ -1484,7 +1526,7 @@
             ];
 
             tbody.innerHTML = items.map(item => {
-                let resClass = 'text-emerald-500 font-bold';
+                let resClass = 'text-emerald-600 dark:text-emerald-500 font-bold';
                 if (item.id === 'lo_prev2' && isExpiredLoPrev2 && item.res > 0) {
                     resClass = 'text-red-500 line-through font-bold';
                 } else if (item.res < 0) {
@@ -1544,7 +1586,7 @@
 
                 if (l104Used > 3) {
                     l104AlertHtml = `
-                        <div class="bg-red-500/15 border border-red-500/40 text-red-600 dark:text-red-400 rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
+                        <div class="bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-400 rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-exclamation text-base mt-0.5"></i>
                             <div class="text-[11px] leading-tight flex-1">
                                 <strong class="font-bold block uppercase tracking-wide text-[10px]">Sforamento Permessi L.104 (${MONTHS[currentMonth]})</strong>
@@ -1555,7 +1597,7 @@
                     alerts.push(l104AlertHtml);
                 } else if (isRealCurrentMonth && daysRemainingInMonth <= 5 && l104Res > 0) {
                     l104AlertHtml = `
-                        <div class="bg-purple-500/15 border border-purple-500/40 text-purple-700 dark:text-purple-300 rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
+                        <div class="bg-purple-500/15 border border-purple-500/40 text-purple-800 dark:text-purple-300 rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
                             <i class="fa-solid fa-hand-holding-heart text-base mt-0.5"></i>
                             <div class="text-[11px] leading-tight flex-1">
                                 <strong class="font-bold block uppercase tracking-wide text-[10px]">Scadenza Permessi L.104 (-${daysRemainingInMonth} gg a fine mese)</strong>
@@ -1576,7 +1618,7 @@
                 if (currentMonth >= 4 && currentMonth <= 5) {
                     const isUrgent = currentMonth === 5;
                     alerts.push(`
-                        <div class="${isUrgent ? 'bg-red-500/10 border-red-500/30 text-red-600 dark:text-red-400' : 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'} border rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
+                        <div class="${isUrgent ? 'bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-400' : 'bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-400'} border rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
                             <i class="fa-solid fa-triangle-exclamation text-base mt-0.5"></i>
                             <div class="text-[11px] leading-tight flex-1">
                                 <strong class="font-bold block uppercase tracking-wide text-[10px]">Attenzione Scadenza Licenza ${prevYear2}</strong>
@@ -1586,7 +1628,7 @@
                     `);
                 } else if (currentMonth >= 6) {
                     alerts.push(`
-                        <div class="bg-red-500/10 border-red-500/30 text-red-600 dark:text-red-400 border rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
+                        <div class="bg-red-500/15 border-red-500/40 text-red-700 dark:text-red-400 border rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-xmark text-lg mt-0.5"></i>
                             <div class="text-[11px] leading-tight flex-1">
                                 <strong class="font-bold block uppercase tracking-wide text-[10px]">Licenza ${prevYear2} Scaduta</strong>
@@ -1600,7 +1642,7 @@
             // 3. Alert RFS fine anno
             if (currentMonth >= 10 && rfsRes > 0) {
                 alerts.push(`
-                    <div class="bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400 border rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
+                    <div class="bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-400 border rounded-2xl p-2.5 shadow-sm flex items-start gap-2.5">
                         <i class="fa-solid fa-clock-rotate-left text-base mt-0.5"></i>
                         <div class="text-[11px] leading-tight flex-1">
                             <strong class="font-bold block uppercase tracking-wide text-[10px]">Attenzione Scadenza RFS</strong>
@@ -1642,7 +1684,7 @@
             MONTHS.forEach((mName, index) => {
                 const btn = document.createElement('button');
                 const isSelected = index === currentMonth;
-                btn.className = `p-2 text-xs font-bold rounded-xl transition border ${isSelected ? 'bg-arma-gold text-slate-950 border-arma-gold shadow-sm font-black' : 'inner-box hover:border-arma-gold/50'}`;
+                btn.className = `p-2 text-xs font-bold rounded-xl transition border ${isSelected ? 'bg-arma-gold text-slate-950 border-arma-gold shadow-sm font-black' : 'inner-box hover:border-arma-gold/60'}`;
                 btn.innerText = mName;
                 btn.onclick = () => { 
                     currentMonth = index; 
@@ -1739,7 +1781,7 @@
                 <div class="glass-card flex flex-col gap-2.5 p-3 rounded-2xl ${rowStyle}">
                     <div class="flex justify-between items-center pb-2 border-b border-gray-500/20">
                         <div class="flex items-center gap-2">
-                            <span class="text-xl font-black ${isHol ? 'text-red-500' : 'text-arma-gold'}">${day}</span>
+                            <span class="text-xl font-black ${isHol ? 'text-red-500' : 'text-amber-600 dark:text-arma-gold'}">${day}</span>
                             <div class="flex flex-col">
                                 <span class="text-xs font-bold uppercase ${isHol ? 'text-red-500' : ''}">${dayOfWeek}</span>
                                 <span class="text-[9px] opacity-60">${MONTHS[currentMonth]} ${currentYear}</span>
@@ -1753,39 +1795,39 @@
                             </div>
                             <div class="border-l border-gray-500/20 h-5"></div>
                             <div class="text-right">
-                                <span class="text-[8px] uppercase font-bold text-arma-gold block">Straord</span>
-                                <span class="text-xs font-bold font-mono text-arma-gold">${res.otMins ? formatTime(res.otMins) : '00:00'}</span>
+                                <span class="text-[8px] uppercase font-bold text-amber-700 dark:text-arma-gold block">Straord</span>
+                                <span class="text-xs font-bold font-mono text-amber-600 dark:text-arma-gold">${res.otMins ? formatTime(res.otMins) : '00:00'}</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <select class="input-box font-extrabold w-28 text-center shadow-sm cursor-pointer !rounded-xl text-arma-gold border-arma-gold/40" data-field="shift" data-day="${day}">
+                        <select class="input-box font-extrabold w-28 text-center shadow-sm cursor-pointer !rounded-xl text-amber-700 dark:text-arma-gold border-arma-gold/40" data-field="shift" data-day="${day}">
                             ${allowedShifts.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '- Turno -' : s}</option>`).join('')}
                         </select>
 
                         ${['RRS', 'RRF'].includes(dayData.shift) ? `
-                            <select class="input-box text-purple-600 dark:text-purple-300 border-purple-500/30 w-32 text-[10px] font-bold h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_rest" data-day="${day}">
+                            <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-32 text-[10px] font-bold h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_rest" data-day="${day}">
                                 <option value="">- Associa -</option>
                                 ${generateRestOptions(currentYear, currentMonth, day, dayData.linked_rest, dayData.shift === 'RRS' ? 'RS' : 'RF')}
                             </select>
                         ` : ''}
 
                         ${dayData.shift === 'LO' ? `
-                            <select class="input-box text-purple-600 dark:text-purple-300 border-purple-500/30 w-28 text-[10px] font-bold h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_lo" data-day="${day}">
+                            <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-28 text-[10px] font-bold h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_lo" data-day="${day}">
                                 ${getLoDropdownOptionsHtml(dayData.linked_lo)}
                             </select>
                         ` : ''}
 
                         <div class="flex items-center gap-1 inner-box rounded-xl px-2 py-1 flex-shrink-0">
-                            <span class="text-[10px] font-bold opacity-60">Ord:</span>
+                            <span class="text-[10px] font-bold opacity-70">Ord:</span>
                             <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[58px] !py-0.5 !px-1" data-field="start" data-day="${day}" data-next="end" value="${dayData.start}">
                             <span class="opacity-40 text-xs">-</span>
                             <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[58px] !py-0.5 !px-1" data-field="end" data-day="${day}" value="${dayData.end}">
                         </div>
 
                         <div class="flex items-center gap-1.5 px-2 py-1 inner-box rounded-xl flex-shrink-0">
-                            <span class="text-[10px] font-bold opacity-60">MOS:</span>
+                            <span class="text-[10px] font-bold opacity-70">MOS:</span>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" class="sr-only peer" data-field="mos" data-day="${day}" ${dayData.mos ? 'checked' : ''}>
                                 <div class="w-7 h-4 bg-gray-400 dark:bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-arma-gold"></div>
@@ -1794,12 +1836,12 @@
                     </div>
 
                     <div>
-                        <input type="text" class="note-box w-full italic placeholder-amber-600/40 font-medium" placeholder="Note servizio o promemoria per oggi..." data-field="note" data-day="${day}" value="${dayData.note || ''}">
+                        <input type="text" class="note-box w-full italic placeholder-amber-700/40 dark:placeholder-amber-400/40 font-medium" placeholder="Note servizio o promemoria per oggi..." data-field="note" data-day="${day}" value="${dayData.note || ''}">
                     </div>
 
                     <div class="grid grid-cols-2 gap-1.5 pt-1">
                         <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-amber-500">Str.1</span>
+                            <span class="text-[9px] font-bold text-amber-600 dark:text-amber-500">Str.1</span>
                             <div class="flex items-center gap-0.5">
                                 <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str1_start" data-day="${day}" data-next="str1_end" value="${dayData.str1_start}">
                                 <span class="opacity-40 text-[9px]">-</span>
@@ -1808,7 +1850,7 @@
                         </div>
 
                         <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-emerald-500">Str.2</span>
+                            <span class="text-[9px] font-bold text-emerald-600 dark:text-emerald-500">Str.2</span>
                             <div class="flex items-center gap-0.5">
                                 <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str2_start" data-day="${day}" data-next="str2_end" value="${dayData.str2_start}">
                                 <span class="opacity-40 text-[9px]">-</span>
@@ -1817,7 +1859,7 @@
                         </div>
 
                         <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-purple-500">Str.3</span>
+                            <span class="text-[9px] font-bold text-purple-600 dark:text-purple-400">Str.3</span>
                             <div class="flex items-center gap-0.5">
                                 <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str3_start" data-day="${day}" data-next="str3_end" value="${dayData.str3_start}">
                                 <span class="opacity-40 text-[9px]">-</span>
@@ -1826,7 +1868,7 @@
                         </div>
 
                         <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-pink-500">Str.4</span>
+                            <span class="text-[9px] font-bold text-pink-600 dark:text-pink-400">Str.4</span>
                             <div class="flex items-center gap-0.5">
                                 <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str4_start" data-day="${day}" data-next="str4_end" value="${dayData.str4_start}">
                                 <span class="opacity-40 text-[9px]">-</span>
@@ -1848,10 +1890,15 @@
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             const daysOfWeek = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
 
+            const todayObj = new Date();
+            const isCurrentRealMonth = (todayObj.getFullYear() === currentYear && todayObj.getMonth() === currentMonth);
+            const todayDateNum = todayObj.getDate();
+
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateObj = new Date(currentYear, currentMonth, day);
                 const dayOfWeek = daysOfWeek[dateObj.getDay()];
                 const isHol = isHoliday(currentYear, currentMonth, day);
+                const isToday = isCurrentRealMonth && (day === todayDateNum);
                 const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
                 const isAbsence = ABSENCE_SHIFTS.includes(dayData.shift);
                 const allowedShifts = getAvailableShiftTypes(dayData.shift);
@@ -1862,33 +1909,38 @@
                 else if (isHol) rowStyle = 'row-festivo'; 
                 else if (isAbsence) rowStyle = 'row-assenza';
 
+                if (isToday) rowStyle += ' row-today';
+
                 const res = calcDayLogic(dayData);
                 const row = document.createElement('div');
                 row.id = `row-day-${day}`;
-                row.className = `glass-card flex flex-col gap-2 p-2.5 sm:p-3 rounded-2xl ${rowStyle}`;
+                row.className = `glass-card flex flex-col gap-2 p-2.5 sm:p-3 rounded-2xl transition-colors ${rowStyle}`;
                 
                 let html = `
                     <div class="flex flex-col xl:flex-row justify-between xl:items-center gap-2.5 w-full">
                         <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-                            <div class="flex items-center gap-1.5 w-16 sm:w-20 flex-shrink-0 inner-box py-1 px-2 rounded-xl">
-                                <span class="text-lg sm:text-xl font-black leading-none ${isHol ? 'text-red-500 dark:text-red-400' : 'text-arma-gold'}">${day}</span>
-                                <span class="text-[10px] uppercase font-bold tracking-wider ${isHol ? 'text-red-500/80 dark:text-red-400/80' : 'opacity-60'}">${dayOfWeek}</span>
+                            <div class="flex items-center justify-between gap-1.5 ${isToday ? 'w-24 sm:w-28 border border-arma-gold/60 bg-arma-gold/10' : 'w-16 sm:w-20'} flex-shrink-0 inner-box py-1 px-2 rounded-xl">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-lg sm:text-xl font-black leading-none ${isHol ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-arma-gold'}">${day}</span>
+                                    <span class="text-[10px] uppercase font-bold tracking-wider ${isHol ? 'text-red-600/80 dark:text-red-400/80' : 'opacity-70'}">${dayOfWeek}</span>
+                                </div>
+                                ${isToday ? '<span class="text-[8px] font-black bg-arma-gold text-slate-950 px-1.5 py-0.5 rounded uppercase tracking-wider shadow-xs">OGGI</span>' : ''}
                             </div>
                             
                             <div class="flex items-center flex-shrink-0">
-                                <select class="input-box font-extrabold w-[85px] sm:w-[95px] text-center shadow-sm cursor-pointer !rounded-xl text-arma-gold border-arma-gold/40" data-field="shift" data-day="${day}">
+                                <select class="input-box font-extrabold w-[85px] sm:w-[95px] text-center shadow-sm cursor-pointer !rounded-xl text-amber-700 dark:text-arma-gold border-arma-gold/50" data-field="shift" data-day="${day}">
                                     ${allowedShifts.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '- Turno -' : s}</option>`).join('')}
                                 </select>
                                 
                                 <span id="linked-select-wrap-${day}">
                                 ${['RRS', 'RRF'].includes(dayData.shift) ? `
-                                    <select class="input-box text-purple-600 dark:text-purple-300 border-purple-500/30 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_rest" data-day="${day}">
+                                    <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_rest" data-day="${day}">
                                         <option value="">- Associa -</option>
                                         ${generateRestOptions(currentYear, currentMonth, day, dayData.linked_rest, dayData.shift === 'RRS' ? 'RS' : 'RF')}
                                     </select>
                                 ` : ''}
                                 ${dayData.shift === 'LO' ? `
-                                    <select class="input-box text-purple-600 dark:text-purple-300 border-purple-500/30 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_lo" data-day="${day}">
+                                    <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_lo" data-day="${day}">
                                         ${getLoDropdownOptionsHtml(dayData.linked_lo)}
                                     </select>
                                 ` : ''}
@@ -1896,14 +1948,14 @@
                             </div>
 
                             <div class="flex items-center gap-1 inner-box rounded-xl px-2 py-1 flex-shrink-0 shadow-sm">
-                                <span class="text-[10px] font-bold opacity-60">Ord:</span>
+                                <span class="text-[10px] font-bold opacity-70">Ord:</span>
                                 <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[58px] sm:w-[64px] !py-0.5 !px-1 !rounded-lg" data-field="start" data-day="${day}" data-next="end" value="${dayData.start}">
                                 <span class="opacity-40 text-xs">-</span>
                                 <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[58px] sm:w-[64px] !py-0.5 !px-1 !rounded-lg" data-field="end" data-day="${day}" value="${dayData.end}">
                             </div>
                             
                             <div class="flex items-center gap-1.5 px-2 py-1 inner-box rounded-xl flex-shrink-0">
-                                <span class="text-[10px] font-bold opacity-60">MOS:</span>
+                                <span class="text-[10px] font-bold opacity-70">MOS:</span>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" class="sr-only peer" data-field="mos" data-day="${day}" ${dayData.mos ? 'checked' : ''}>
                                     <div class="w-7 h-4 bg-gray-400 dark:bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-arma-gold"></div>
@@ -1911,19 +1963,19 @@
                             </div>
 
                             <div class="flex-1 min-w-[130px] max-w-full">
-                                <input type="text" class="note-box w-full italic placeholder-amber-600/40 font-medium shadow-sm" placeholder="Note servizio o promemoria..." data-field="note" data-day="${day}" value="${dayData.note || ''}">
+                                <input type="text" class="note-box w-full italic placeholder-amber-700/40 dark:placeholder-amber-400/40 font-medium shadow-sm" placeholder="Note servizio o promemoria..." data-field="note" data-day="${day}" value="${dayData.note || ''}">
                             </div>
                         </div>
 
                         <div class="flex items-center gap-3.5 xl:justify-end inner-box px-3 py-1.5 rounded-xl flex-shrink-0 justify-between sm:justify-start">
                             <div class="text-right">
-                                <span class="text-[8.5px] uppercase font-bold opacity-60 block">Ordinarie</span>
-                                <span id="ord-display-${day}" class="text-xs font-bold font-mono">${res.ordMins ? formatTime(res.ordMins) : '<span class="opacity-30">00:00</span>'}</span>
+                                <span class="text-[8.5px] uppercase font-bold opacity-65 block">Ordinarie</span>
+                                <span id="ord-display-${day}" class="text-xs font-bold font-mono">${res.ordMins ? formatTime(res.ordMins) : '<span class="opacity-35">00:00</span>'}</span>
                             </div>
                             <div class="border-l border-gray-500/20 h-6"></div>
                             <div class="text-right min-w-[3.5rem]">
-                                <span class="text-[8.5px] uppercase font-bold text-arma-gold block">Straord</span>
-                                <span id="ot-display-${day}" class="text-xs font-mono ${res.otMins ? 'text-arma-gold font-black text-sm' : 'opacity-30'}">${res.otMins ? formatTime(res.otMins) : '00:00'}</span>
+                                <span class="text-[8.5px] uppercase font-bold text-amber-700 dark:text-arma-gold block">Straord</span>
+                                <span id="ot-display-${day}" class="text-xs font-mono ${res.otMins ? 'text-amber-600 dark:text-arma-gold font-black text-sm' : 'opacity-35'}">${res.otMins ? formatTime(res.otMins) : '00:00'}</span>
                             </div>
                         </div>
                     </div>
@@ -1931,7 +1983,7 @@
                     <div class="w-full xl:pl-[74px] mt-0.5 pr-0.5">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
                             <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-1.5 py-0.5 shadow-xs">
-                                <span class="text-[9px] font-bold text-amber-500">Str.1</span>
+                                <span class="text-[9px] font-bold text-amber-600 dark:text-amber-500">Str.1</span>
                                 <div class="flex items-center gap-0.5">
                                     <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] sm:w-[54px] !p-0 !text-[10px]" data-field="str1_start" data-day="${day}" data-next="str1_end" value="${dayData.str1_start}">
                                     <span class="opacity-40 text-[9px]">-</span>
@@ -1940,7 +1992,7 @@
                             </div>
 
                             <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-1.5 py-0.5 shadow-xs">
-                                <span class="text-[9px] font-bold text-emerald-500">Str.2</span>
+                                <span class="text-[9px] font-bold text-emerald-600 dark:text-emerald-500">Str.2</span>
                                 <div class="flex items-center gap-0.5">
                                     <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] sm:w-[54px] !p-0 !text-[10px]" data-field="str2_start" data-day="${day}" data-next="str2_end" value="${dayData.str2_start}">
                                     <span class="opacity-40 text-[9px]">-</span>
@@ -1949,7 +2001,7 @@
                             </div>
 
                             <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-1.5 py-0.5 shadow-xs">
-                                <span class="text-[9px] font-bold text-purple-500">Str.3</span>
+                                <span class="text-[9px] font-bold text-purple-600 dark:text-purple-400">Str.3</span>
                                 <div class="flex items-center gap-0.5">
                                     <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] sm:w-[54px] !p-0 !text-[10px]" data-field="str3_start" data-day="${day}" data-next="str3_end" value="${dayData.str3_start}">
                                     <span class="opacity-40 text-[9px]">-</span>
@@ -1958,7 +2010,7 @@
                             </div>
 
                             <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-1.5 py-0.5 shadow-xs">
-                                <span class="text-[9px] font-bold text-pink-500">Str.4</span>
+                                <span class="text-[9px] font-bold text-pink-600 dark:text-pink-400">Str.4</span>
                                 <div class="flex items-center gap-0.5">
                                     <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] sm:w-[54px] !p-0 !text-[10px]" data-field="str4_start" data-day="${day}" data-next="str4_end" value="${dayData.str4_start}">
                                     <span class="opacity-40 text-[9px]">-</span>
@@ -1983,19 +2035,24 @@
             const isAbsence = ABSENCE_SHIFTS.includes(dayData.shift);
             const row = document.getElementById(`row-day-${day}`);
 
+            const todayObj = new Date();
+            const isToday = (todayObj.getFullYear() === currentYear && todayObj.getMonth() === currentMonth && parseInt(day) === todayObj.getDate());
+
             if (row) {
-                row.classList.remove('row-normale', 'row-festivo', 'row-assenza', 'row-sse', 'row-rrs');
+                row.classList.remove('row-normale', 'row-festivo', 'row-assenza', 'row-sse', 'row-rrs', 'row-today');
                 if (dayData.shift === 'SSE') row.classList.add('row-sse');
                 else if (dayData.shift === 'RRS') row.classList.add('row-rrs');
                 else if (isHol) row.classList.add('row-festivo');
                 else if (isAbsence) row.classList.add('row-assenza');
                 else row.classList.add('row-normale');
 
+                if (isToday) row.classList.add('row-today');
+
                 const selectWrap = document.getElementById(`linked-select-wrap-${day}`);
                 if (selectWrap) {
                     if (['RRS', 'RRF'].includes(dayData.shift)) {
                         selectWrap.innerHTML = `
-                            <select class="input-box text-purple-600 dark:text-purple-300 border-purple-500/30 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_rest" data-day="${day}">
+                            <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_rest" data-day="${day}">
                                 <option value="">- Associa -</option>
                                 ${generateRestOptions(currentYear, currentMonth, day, dayData.linked_rest, dayData.shift === 'RRS' ? 'RS' : 'RF')}
                             </select>
@@ -2011,7 +2068,7 @@
                         }
                     } else if (dayData.shift === 'LO') {
                         selectWrap.innerHTML = `
-                            <select class="input-box text-purple-600 dark:text-purple-300 border-purple-500/30 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_lo" data-day="${day}">
+                            <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-24 sm:w-28 text-[10px] font-bold ml-1.5 h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_lo" data-day="${day}">
                                 ${getLoDropdownOptionsHtml(dayData.linked_lo)}
                             </select>
                         `;
@@ -2032,10 +2089,10 @@
                 const res = calcDayLogic(dayData);
                 const ordEl = document.getElementById(`ord-display-${day}`);
                 const otEl = document.getElementById(`ot-display-${day}`);
-                if (ordEl) ordEl.innerHTML = res.ordMins ? formatTime(res.ordMins) : '<span class="opacity-30">00:00</span>';
+                if (ordEl) ordEl.innerHTML = res.ordMins ? formatTime(res.ordMins) : '<span class="opacity-35">00:00</span>';
                 if (otEl) {
                     otEl.innerText = res.otMins ? formatTime(res.otMins) : '00:00';
-                    otEl.className = `text-xs font-mono ${res.otMins ? 'text-arma-gold font-black text-sm' : 'opacity-30'}`;
+                    otEl.className = `text-xs font-mono ${res.otMins ? 'text-amber-600 dark:text-arma-gold font-black text-sm' : 'opacity-35'}`;
                 }
             }
 
@@ -2216,11 +2273,11 @@
                     const res = 3 - used;
                     if (l104CountEl) {
                         l104CountEl.innerText = `${used} / 3 gg`;
-                        l104CountEl.className = `text-xs font-black font-mono ${used > 3 ? 'text-red-500' : 'text-purple-500'}`;
+                        l104CountEl.className = `text-xs font-black font-mono ${used > 3 ? 'text-red-500' : 'text-purple-600 dark:text-purple-400'}`;
                     }
                     if (l104ResEl) {
                         l104ResEl.innerText = res >= 0 ? `Res: ${res}` : `Sforato di ${Math.abs(res)}`;
-                        l104ResEl.className = `block text-[9px] font-semibold ${res < 0 ? 'text-red-500 font-bold' : 'opacity-70'}`;
+                        l104ResEl.className = `block text-[9px] font-semibold ${res < 0 ? 'text-red-500 font-bold' : 'opacity-75'}`;
                     }
                 } else {
                     l104Box.classList.add('hidden');
@@ -2257,12 +2314,12 @@
 
             if (restContainer) {
                 if (available.length === 0) {
-                    restContainer.innerHTML = '<p class="opacity-40 text-xs italic mt-2 text-center">Nessun riposo da recuperare.</p>';
+                    restContainer.innerHTML = '<p class="opacity-45 text-xs italic mt-2 text-center">Nessun riposo da recuperare.</p>';
                 } else {
                     restContainer.innerHTML = available.map(r => `
                         <div class="inner-box px-3 py-1.5 rounded-xl flex justify-between items-center shadow-xs">
                             <span class="text-xs font-semibold"><i class="fa-regular fa-calendar text-red-500 mr-1.5"></i>${r.label}</span>
-                            <span class="text-[9px] font-bold ${r.type==='RS'?'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30':'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30'} px-2 py-0.5 rounded-full">${r.type}</span>
+                            <span class="text-[9px] font-bold ${r.type==='RS'?'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/40':'bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/40'} px-2 py-0.5 rounded-full">${r.type}</span>
                         </div>
                     `).join('');
                 }
@@ -2275,11 +2332,11 @@
             const ctx = canvas.getContext('2d');
             const isDark = document.documentElement.classList.contains('dark');
             const textColor = isDark ? '#94A3B8' : '#334155';
-            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.06)';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.08)';
 
             if (chartInstance) {
                 chartInstance.data.datasets[0].data = dataArr;
-                chartInstance.data.datasets[0].backgroundColor = dataArr.map((_, i) => i === currentMonth ? '#D4AF37' : (isDark ? '#1C2B54' : '#94A3B8'));
+                chartInstance.data.datasets[0].backgroundColor = dataArr.map((_, i) => i === currentMonth ? '#D4AF37' : (isDark ? '#1E293B' : '#94A3B8'));
                 chartInstance.options.scales.x.ticks.color = textColor;
                 chartInstance.options.scales.y.ticks.color = textColor;
                 chartInstance.options.scales.y.grid.color = gridColor;
@@ -2294,7 +2351,7 @@
                     datasets: [{
                         label: 'Ore Str.',
                         data: dataArr,
-                        backgroundColor: dataArr.map((_, i) => i === currentMonth ? '#D4AF37' : (isDark ? '#1C2B54' : '#94A3B8')),
+                        backgroundColor: dataArr.map((_, i) => i === currentMonth ? '#D4AF37' : (isDark ? '#1E293B' : '#94A3B8')),
                         borderRadius: 6,
                     }]
                 },
