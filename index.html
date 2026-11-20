@@ -57,7 +57,7 @@
         }
 
         /* =========================================================
-           PALETTE TEMA SCURO (Alto contrasto, riposante e profondo)
+           PALETTE TEMA SCURO
            ========================================================= */
         html.dark {
             background-color: #060913;
@@ -95,7 +95,7 @@
         }
 
         /* =========================================================
-           PALETTE TEMA CHIARO (Bianco netto su sfondo ardesia)
+           PALETTE TEMA CHIARO
            ========================================================= */
         html.light {
             background-color: #CBD5E1;
@@ -181,7 +181,7 @@
         }
 
         /* =========================================================
-           STATI RIGA GIORNATA (Ben contrastati in Dark & Light)
+           STATI RIGA GIORNATA
            ========================================================= */
         .row-normale {
             border-left: 5px solid #64748B !important;
@@ -330,7 +330,7 @@
 
     <!-- Blocco Intestazione Fissa Opaca -->
     <div class="fixed top-0 left-0 right-0 z-40 fixed-header-bg pt-[calc(env(safe-area-inset-top,0px)+10px)] border-b border-arma-gold/40 shadow-md">
-        <!-- 1. Banner Autenticazione PIN -->
+        <!-- 1. Banner Autenticazione PIN & Biometria -->
         <div id="auth-banner" class="bg-arma-navy px-3 py-1.5 text-white">
             <div class="w-full flex items-center justify-between gap-2 max-w-[1600px] mx-auto">
                 <div class="flex items-center gap-2 min-w-0">
@@ -339,13 +339,19 @@
                     </div>
                     <div class="min-w-0">
                         <h3 class="font-bold text-xs sm:text-sm leading-tight tracking-wide truncate">Portale Riservato</h3>
-                        <p class="text-[9px] text-slate-300 truncate hidden sm:block">Inserisci il Codice Personale per accedere ai tuoi dati</p>
+                        <p class="text-[9px] text-slate-300 truncate hidden sm:block">Inserisci il Codice Personale o usa Face ID / Impronta</p>
                     </div>
                 </div>
                 
                 <div class="flex items-center gap-2 flex-shrink-0">
+                    <!-- Controlli da disconnesso -->
                     <div class="flex items-center gap-1.5" id="login-controls-group">
-                        <input type="password" id="user-code-input" placeholder="CODICE..." class="input-box !bg-white/10 !text-white !border-white/20 !py-1 !px-2.5 !text-xs font-mono font-bold w-24 sm:w-36 text-center uppercase tracking-widest placeholder-white/40" onkeydown="if(event.key==='Enter'){ doLogin(); return false; }">
+                        <!-- Tasto Accesso Biometrico (compare se già configurato sul dispositivo) -->
+                        <button type="button" id="btn-biometric-login" onclick="loginWithBiometrics(); return false;" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition shadow flex items-center gap-1.5" title="Accedi con Face ID o Impronta Digitale">
+                            <i class="fa-solid fa-fingerprint text-xs"></i> <span class="hidden sm:inline">Face ID / Impronta</span><span class="sm:hidden">Biometria</span>
+                        </button>
+
+                        <input type="password" id="user-code-input" placeholder="CODICE..." class="input-box !bg-white/10 !text-white !border-white/20 !py-1 !px-2.5 !text-xs font-mono font-bold w-24 sm:w-32 text-center uppercase tracking-widest placeholder-white/40" onkeydown="if(event.key==='Enter'){ doLogin(); return false; }">
                         <button type="button" id="btn-login-code" onclick="doLogin(); return false;" class="bg-arma-gold hover:bg-arma-goldHover text-slate-950 font-bold px-3 py-1 rounded-lg text-xs transition shadow flex items-center gap-1">
                             <i class="fa-solid fa-arrow-right-to-bracket text-[10px]"></i> Accedi
                         </button>
@@ -353,9 +359,16 @@
                             <i class="fa-solid fa-envelope text-[10px]"></i> <span class="hidden sm:inline">PIN dimenticato?</span><span class="sm:hidden">PIN?</span>
                         </button>
                     </div>
-                    <button type="button" id="btn-logout" onclick="doLogout(); return false;" class="hidden bg-arma-red hover:bg-red-700 text-white font-bold px-3 py-1 rounded-lg text-xs transition shadow flex items-center gap-1">
-                        <i class="fa-solid fa-power-off text-[10px]"></i> ESCI
-                    </button>
+
+                    <!-- Controlli da connesso -->
+                    <div class="hidden items-center gap-1.5" id="logged-controls-group">
+                        <button type="button" id="btn-setup-biometric" onclick="toggleBiometricSetup(); return false;" class="hidden bg-white/10 hover:bg-white/20 border border-white/20 text-emerald-300 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition flex items-center gap-1.5" title="Associa Face ID o Impronta a questo dispositivo">
+                            <i class="fa-solid fa-fingerprint text-xs"></i> <span id="biometric-setup-label">Attiva Face ID</span>
+                        </button>
+                        <button type="button" id="btn-logout" onclick="doLogout(); return false;" class="bg-arma-red hover:bg-red-700 text-white font-bold px-3 py-1 rounded-lg text-xs transition shadow flex items-center gap-1">
+                            <i class="fa-solid fa-power-off text-[10px]"></i> ESCI
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -711,6 +724,7 @@
         let allData = {}; 
         let isDataLoadedFromCloud = false; 
         let dynamicHolidays = [];
+        let isBiometricSupported = false;
 
         const MONTHS = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
         const BASE_SHIFT_TYPES = ['', 'M', 'P', 'S', 'N', 'RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'SSE'];
@@ -732,14 +746,163 @@
             return BASE_SHIFT_TYPES;
         }
 
-        window.onload = function() {
+        window.onload = async function() {
             initTheme();
+            await checkBiometricSupport();
             lockAppUI();
             initYearData(currentYear);
             document.getElementById('year-select').value = currentYear.toString();
             renderApp();
             switchMobileTab('days');
         };
+
+        /* =========================================================
+           SUPPORTO BIOMETRICO WEBAUTHN (FACE ID / IMPRONTA)
+           ========================================================= */
+        async function checkBiometricSupport() {
+            try {
+                if (window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
+                    isBiometricSupported = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+                }
+            } catch (e) {
+                isBiometricSupported = false;
+            }
+            updateBiometricButtons();
+        }
+
+        function updateBiometricButtons() {
+            const btnLoginBio = document.getElementById('btn-biometric-login');
+            const btnSetupBio = document.getElementById('btn-setup-biometric');
+            const setupLabel = document.getElementById('biometric-setup-label');
+            const savedBioPin = localStorage.getItem('memoriale_bio_pin');
+            const savedCredId = localStorage.getItem('memoriale_bio_cred');
+
+            if (!isBiometricSupported) {
+                if (btnLoginBio) btnLoginBio.classList.add('hidden');
+                if (btnSetupBio) btnSetupBio.classList.add('hidden');
+                return;
+            }
+
+            if (btnLoginBio) {
+                if (!currentCode && savedBioPin && savedCredId) {
+                    btnLoginBio.classList.remove('hidden');
+                } else {
+                    btnLoginBio.classList.add('hidden');
+                }
+            }
+
+            if (btnSetupBio && setupLabel) {
+                if (currentCode) {
+                    btnSetupBio.classList.remove('hidden');
+                    if (savedBioPin === currentCode && savedCredId) {
+                        setupLabel.innerText = "Face ID Attivo";
+                        btnSetupBio.classList.add('border-emerald-400/50', 'bg-emerald-500/20');
+                    } else {
+                        setupLabel.innerText = "Attiva Face ID";
+                        btnSetupBio.classList.remove('border-emerald-400/50', 'bg-emerald-500/20');
+                    }
+                } else {
+                    btnSetupBio.classList.add('hidden');
+                }
+            }
+        }
+
+        function bufferToBase64(buffer) {
+            return btoa(String.fromCharCode(...new Uint8Array(buffer)));
+        }
+
+        function base64ToBuffer(base64) {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return bytes.buffer;
+        }
+
+        async function toggleBiometricSetup() {
+            if (!currentCode || !isBiometricSupported) return;
+            const savedBioPin = localStorage.getItem('memoriale_bio_pin');
+
+            if (savedBioPin === currentCode) {
+                localStorage.removeItem('memoriale_bio_pin');
+                localStorage.removeItem('memoriale_bio_cred');
+                updateBiometricButtons();
+                showToast("Accesso biometrico rimosso da questo dispositivo");
+                return;
+            }
+
+            try {
+                const challenge = new Uint8Array(32);
+                window.crypto.getRandomValues(challenge);
+                const userId = new TextEncoder().encode(currentCode);
+
+                const credential = await navigator.credentials.create({
+                    publicKey: {
+                        challenge: challenge,
+                        rp: { name: "Memoriale Turni CC" },
+                        user: {
+                            id: userId,
+                            name: "Utente Memoriale",
+                            displayName: "Militare"
+                        },
+                        pubKeyCredParams: [
+                            { type: "public-key", alg: -7 },
+                            { type: "public-key", alg: -257 }
+                        ],
+                        authenticatorSelection: {
+                            authenticatorAttachment: "platform",
+                            userVerification: "required"
+                        },
+                        timeout: 60000
+                    }
+                });
+
+                if (credential && credential.rawId) {
+                    localStorage.setItem('memoriale_bio_cred', bufferToBase64(credential.rawId));
+                    localStorage.setItem('memoriale_bio_pin', currentCode);
+                    updateBiometricButtons();
+                    showToast("Face ID / Impronta associati a questo dispositivo!");
+                }
+            } catch (err) {
+                console.warn("Errore registrazione biometrica:", err);
+                alert("Impossibile attivare la biometria su questo browser o operazione annullata.");
+            }
+        }
+
+        async function loginWithBiometrics() {
+            const savedBioPin = localStorage.getItem('memoriale_bio_pin');
+            const savedCredId = localStorage.getItem('memoriale_bio_cred');
+
+            if (!savedBioPin || !savedCredId) {
+                alert("Nessun accesso biometrico configurato su questo dispositivo. Accedi prima con il tuo Codice Personale e premi 'Attiva Face ID'.");
+                return;
+            }
+
+            try {
+                const challenge = new Uint8Array(32);
+                window.crypto.getRandomValues(challenge);
+
+                const assertion = await navigator.credentials.get({
+                    publicKey: {
+                        challenge: challenge,
+                        allowCredentials: [{
+                            id: base64ToBuffer(savedCredId),
+                            type: "public-key",
+                            transports: ["internal"]
+                        }],
+                        userVerification: "required",
+                        timeout: 60000
+                    }
+                });
+
+                if (assertion) {
+                    document.getElementById('user-code-input').value = savedBioPin;
+                    doLogin();
+                }
+            } catch (err) {
+                console.warn("Autenticazione biometrica fallita o annullata:", err);
+                showToast("Verifica biometrica non riuscita");
+            }
+        }
 
         function initTheme() {
             const savedTheme = localStorage.getItem('theme') || 'dark';
@@ -817,9 +980,12 @@
             document.getElementById('app-screen').classList.add('app-locked');
             document.getElementById('lock-warning').classList.remove('hidden');
             document.getElementById('lock-warning-text').innerText = "ACCESSO BLOCCATO: Inserisci il tuo Codice Personale in alto.";
-            document.getElementById('btn-logout').classList.add('hidden');
-            document.getElementById('btn-login-code').classList.remove('hidden');
-            document.getElementById('btn-forgot-pin').classList.remove('hidden');
+            
+            document.getElementById('login-controls-group').classList.remove('hidden');
+            document.getElementById('login-controls-group').classList.add('flex');
+            document.getElementById('logged-controls-group').classList.add('hidden');
+            document.getElementById('logged-controls-group').classList.remove('flex');
+
             document.getElementById('user-code-input').disabled = false;
             document.getElementById('status-user-text').innerText = "Nessun Codice Inserito";
             const dot = document.getElementById('cloud-dot');
@@ -831,13 +997,18 @@
             document.getElementById('user-l104-toggle').disabled = true;
             document.getElementById('year-select').disabled = true;
             document.getElementById('patrono-main-btn').disabled = true;
+
+            updateBiometricButtons();
         }
 
         function unlockAppUI(code) {
             document.getElementById('app-screen').classList.remove('app-locked');
-            document.getElementById('btn-logout').classList.remove('hidden');
-            document.getElementById('btn-login-code').classList.add('hidden');
-            document.getElementById('btn-forgot-pin').classList.add('hidden');
+            
+            document.getElementById('login-controls-group').classList.add('hidden');
+            document.getElementById('login-controls-group').classList.remove('flex');
+            document.getElementById('logged-controls-group').classList.remove('hidden');
+            document.getElementById('logged-controls-group').classList.add('flex');
+
             document.getElementById('user-code-input').disabled = true;
             
             // Opzione 1: Nasconde la password/PIN mostrando uno stato generico
@@ -853,6 +1024,7 @@
             document.getElementById('year-select').disabled = false;
             document.getElementById('patrono-main-btn').disabled = false;
 
+            updateBiometricButtons();
             checkMandatoryFields();
         }
 
@@ -1941,7 +2113,7 @@
                 let html = `
                     <div class="flex flex-col xl:flex-row justify-between xl:items-center gap-2.5 w-full">
                         <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-1.5 ${isToday ? 'w-24 sm:w-28 border-2 border-arma-gold bg-arma-gold/20' : 'w-16 sm:w-20'} flex-shrink-0 inner-box py-1 px-2 rounded-xl">
+                            <div class="flex items-center justify-between gap-1.5 ${isToday ? 'w-24 sm:w-28 border-2 border-arma-gold bg-arma-gold/25 shadow-sm' : 'w-16 sm:w-20'} flex-shrink-0 inner-box py-1 px-2 rounded-xl">
                                 <div class="flex items-center gap-1.5">
                                     <span class="text-lg sm:text-xl font-black leading-none ${isHol ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-arma-gold'}">${day}</span>
                                     <span class="text-[10px] uppercase font-bold tracking-wider ${isHol ? 'text-red-600/80 dark:text-red-400/80' : 'opacity-70'}">${dayOfWeek}</span>
