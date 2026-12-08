@@ -449,8 +449,8 @@
                 flex-direction: column;
             }
             #mobile-view-month .ss-grid-cell {
-                min-height: 112px;
-                padding: 5px 6px 6px 6px;
+                min-height: 124px;
+                padding: 6px 7px 7px 7px;
             }
             #mobile-view-year {
                 min-height: calc(100vh - 210px);
@@ -586,10 +586,23 @@
                     </button>
                 </div>
 
-                <!-- Selettore Anno Rapido (Mobile + Desktop) -->
-                <div class="mobile-surface border rounded-2xl px-2.5 py-2 flex items-center gap-2 shadow-xs flex-shrink-0">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-60 flex-shrink-0">Anno:</span>
-                    <div id="mob-riepilogo-year-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+                <!-- Selettore Anno a Tendina (Mobile + Desktop) -->
+                <div class="mobile-surface border rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-xs flex-shrink-0">
+                    <label for="mob-riepilogo-year-select" class="text-[11px] font-extrabold uppercase tracking-wider opacity-70 flex items-center gap-1.5">
+                        <i class="fa-regular fa-calendar text-arma-gold"></i> Anno
+                    </label>
+                    <select id="mob-riepilogo-year-select" onchange="selectMobileYear(parseInt(this.value))" class="input-box !py-1 !px-3 !rounded-xl mob-mono-font text-xs font-extrabold text-amber-700 dark:text-arma-gold cursor-pointer min-w-[96px] text-center">
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="2031">2031</option>
+                        <option value="2032">2032</option>
+                        <option value="2033">2033</option>
+                        <option value="2034">2034</option>
+                        <option value="2035">2035</option>
+                    </select>
                 </div>
                 
                 <!-- 1. Selettore Mese -->
@@ -638,28 +651,28 @@
                     </div>
 
                     <div class="inner-box rounded-xl px-2.5 py-2 flex flex-col gap-1.5">
-                        <div class="grid grid-cols-3 text-[9px] uppercase font-bold opacity-60 pb-1 border-b border-gray-500/20">
+                        <div class="grid grid-cols-[1.35fr_0.8fr_0.85fr] text-[9px] uppercase font-bold opacity-60 pb-1 border-b border-gray-500/20">
                             <span>Fascia</span>
                             <span class="text-center">Ord.</span>
                             <span class="text-right text-amber-700 dark:text-arma-gold">Straord.</span>
                         </div>
-                        <div class="grid grid-cols-3 items-center text-[11px]">
-                            <span class="font-medium truncate pr-1">Diurno Fer.</span>
+                        <div class="grid grid-cols-[1.35fr_0.8fr_0.85fr] items-center text-[11px]">
+                            <span class="font-medium pr-1">Diurno Fer.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-df">00:00</span>
                             <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-df">00:00</span>
                         </div>
-                        <div class="grid grid-cols-3 items-center text-[11px]">
-                            <span class="text-amber-600 dark:text-amber-500 font-medium truncate pr-1">Diurno Fest.</span>
+                        <div class="grid grid-cols-[1.35fr_0.8fr_0.85fr] items-center text-[11px]">
+                            <span class="text-amber-600 dark:text-amber-500 font-medium pr-1">Diurno Fest.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-fest">00:00</span>
                             <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-fest">00:00</span>
                         </div>
-                        <div class="grid grid-cols-3 items-center text-[11px]">
-                            <span class="text-sky-600 dark:text-sky-400 font-medium truncate pr-1">Notturno Fer.</span>
+                        <div class="grid grid-cols-[1.35fr_0.8fr_0.85fr] items-center text-[11px]">
+                            <span class="text-sky-600 dark:text-sky-400 font-medium pr-1">Notturno Fer.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-nf">00:00</span>
                             <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-nf">00:00</span>
                         </div>
-                        <div class="grid grid-cols-3 items-center text-[11px]">
-                            <span class="text-purple-600 dark:text-purple-400 font-medium truncate pr-1">Notturno Fest.</span>
+                        <div class="grid grid-cols-[1.35fr_0.8fr_0.85fr] items-center text-[11px]">
+                            <span class="text-purple-600 dark:text-purple-400 font-medium pr-1">Notturno Fest.</span>
                             <span class="text-center font-bold font-mono text-xs" id="breakdown-ord-not-fest">00:00</span>
                             <span class="text-right font-bold text-amber-600 dark:text-arma-gold font-mono text-xs" id="breakdown-ot-not-fest">00:00</span>
                         </div>
@@ -3057,18 +3070,22 @@
                 const wkHtml = isMonday ? `<span class="absolute top-0.5 left-1 text-[8px] opacity-40 mob-mono-font">${getISOWeekNumber(dateObj)}</span>` : '';
 
                 let shiftPillHtml = '';
+                let desktopTimeHtml = '';
                 if (dayData.shift) {
                     const st = getShiftBadgeStyle(dayData);
-                    const icHtml = st.icon ? `<i class="fa-solid ${st.icon} text-[7.5px] mr-0.5 opacity-90"></i>` : '';
-                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="w-full text-center text-[9px] font-bold px-0.5 py-[1.5px] rounded-[4px] truncate leading-tight mt-0.5 shadow-2xs">${icHtml}${st.label}</div>`;
+                    const icHtml = st.icon ? `<i class="fa-solid ${st.icon} text-[8px] lg:text-[11px] mr-0.5 lg:mr-1.5 opacity-95"></i>` : '';
+                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="w-full text-center text-[9.5px] lg:text-xs font-extrabold px-1 lg:px-2 py-[2px] lg:py-1 rounded-[5px] lg:rounded-lg truncate leading-tight mt-0.5 lg:mt-1.5 shadow-xs">${icHtml}${st.label}</div>`;
+                    if (dayData.start && dayData.end) {
+                        desktopTimeHtml = `<div class="hidden lg:block text-center text-[10.5px] mob-mono-font font-semibold opacity-75 leading-tight mt-1 truncate">${dayData.start} - ${dayData.end}${dayData.mos ? ' <span class="text-amber-600 dark:text-arma-gold font-bold">M</span>' : ''}</div>`;
+                    }
                 }
 
                 let otLineHtml = '';
                 if (res.otMins > 0) {
                     const otH = (res.otMins / 60);
                     const otLabel = Number.isInteger(otH) ? `${otH}h` : formatTime(res.otMins);
-                    otLineHtml = `<div class="flex items-center gap-0.5 mt-0.5 px-0.5 text-[8.5px] font-bold opacity-85 leading-none">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0"></span>
+                    otLineHtml = `<div class="flex items-center justify-center lg:justify-start gap-1 mt-0.5 lg:mt-1 px-0.5 text-[8.5px] lg:text-[11px] font-bold opacity-90 leading-none">
+                        <span class="w-1.5 h-1.5 lg:w-2 lg:h-2 rounded-full bg-amber-500 flex-shrink-0"></span>
                         <span class="truncate mob-mono-font">+${otLabel}</span>
                     </div>`;
                 }
@@ -3076,16 +3093,17 @@
                 let memoHtml = '';
                 if (dayMemos.length > 0) {
                     const firstM = dayMemos[0];
-                    memoHtml = `<div style="border-left: 2.5px solid ${firstM.color}; background: ${firstM.color}22;" class="w-full text-[8px] font-semibold px-1 py-[1px] rounded-r-[3px] truncate leading-tight mt-0.5">${firstM.title}${dayMemos.length > 1 ? ` +${dayMemos.length - 1}` : ''}</div>`;
+                    memoHtml = `<div style="border-left: 2.5px solid ${firstM.color}; background: ${firstM.color}22;" class="w-full text-[8px] lg:text-[10.5px] font-semibold px-1 lg:px-1.5 py-[1px] lg:py-[2px] rounded-r-[4px] truncate leading-tight mt-0.5 lg:mt-1">${firstM.title}${dayMemos.length > 1 ? ` +${dayMemos.length - 1}` : ''}</div>`;
                 } else if (hasNote) {
-                    memoHtml = `<div class="w-full text-center text-[8px] font-semibold px-0.5 py-[1px] rounded-[3px] bg-purple-600/85 text-white truncate leading-tight mt-0.5">${dayData.note}</div>`;
+                    memoHtml = `<div class="w-full text-center text-[8px] lg:text-[10.5px] font-semibold px-0.5 lg:px-1.5 py-[1px] lg:py-[2px] rounded-[4px] bg-purple-600/85 text-white truncate leading-tight mt-0.5 lg:mt-1">${dayData.note}</div>`;
                 }
 
                 cellsHtml += `
                     <div onclick="handleMobileDayTap(${day})" class="ss-grid-cell ${bgCls} ${isSelectedRapid ? 'ss-selected-rapid' : ''}">
                         ${wkHtml}
-                        <span class="text-[12px] font-bold text-center leading-tight mt-0.5 ${!isToday && isHol ? 'text-red-500' : ''}">${day}</span>
+                        <span class="text-[12.5px] lg:text-[15px] font-extrabold text-center leading-tight mt-0.5 ${!isToday && isHol ? 'text-red-500' : ''}">${day}</span>
                         ${shiftPillHtml}
+                        ${desktopTimeHtml}
                         ${otLineHtml}
                         ${memoHtml}
                     </div>
@@ -3444,40 +3462,40 @@
                         </label>
                     </div>
 
-                    <!-- Straordinari 1-4 -->
-                    <div class="px-4 py-2.5 flex flex-col gap-1.5">
+                    <!-- Straordinari 1-4 (1 fascia per riga: zero sovrapposizioni su Android) -->
+                    <div class="px-4 py-2.5 flex flex-col gap-2">
                         <span class="font-bold opacity-70">Fasce Straordinario</span>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <div class="inner-box rounded-xl px-2 py-1 flex items-center justify-between gap-1">
-                                <span class="text-[10px] font-bold text-amber-600 dark:text-amber-500">Str.1</span>
-                                <div class="flex items-center gap-0.5">
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str1_start" data-day="${day}" data-next="str1_end" value="${dayData.str1_start}">
-                                    <span class="opacity-40">-</span>
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str1_end" data-day="${day}" value="${dayData.str1_end}">
+                        <div class="flex flex-col gap-1.5">
+                            <div class="inner-box rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-amber-600 dark:text-amber-500 flex-shrink-0">Str. 1</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str1_start" data-day="${day}" data-next="str1_end" value="${dayData.str1_start}">
+                                    <span class="opacity-40 font-bold">—</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str1_end" data-day="${day}" value="${dayData.str1_end}">
                                 </div>
                             </div>
-                            <div class="inner-box rounded-xl px-2 py-1 flex items-center justify-between gap-1">
-                                <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-500">Str.2</span>
-                                <div class="flex items-center gap-0.5">
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str2_start" data-day="${day}" data-next="str2_end" value="${dayData.str2_start}">
-                                    <span class="opacity-40">-</span>
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str2_end" data-day="${day}" value="${dayData.str2_end}">
+                            <div class="inner-box rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-500 flex-shrink-0">Str. 2</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str2_start" data-day="${day}" data-next="str2_end" value="${dayData.str2_start}">
+                                    <span class="opacity-40 font-bold">—</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str2_end" data-day="${day}" value="${dayData.str2_end}">
                                 </div>
                             </div>
-                            <div class="inner-box rounded-xl px-2 py-1 flex items-center justify-between gap-1">
-                                <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400">Str.3</span>
-                                <div class="flex items-center gap-0.5">
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str3_start" data-day="${day}" data-next="str3_end" value="${dayData.str3_start}">
-                                    <span class="opacity-40">-</span>
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str3_end" data-day="${day}" value="${dayData.str3_end}">
+                            <div class="inner-box rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-purple-600 dark:text-purple-400 flex-shrink-0">Str. 3</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str3_start" data-day="${day}" data-next="str3_end" value="${dayData.str3_start}">
+                                    <span class="opacity-40 font-bold">—</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str3_end" data-day="${day}" value="${dayData.str3_end}">
                                 </div>
                             </div>
-                            <div class="inner-box rounded-xl px-2 py-1 flex items-center justify-between gap-1">
-                                <span class="text-[10px] font-bold text-pink-600 dark:text-pink-400">Str.4</span>
-                                <div class="flex items-center gap-0.5">
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str4_start" data-day="${day}" data-next="str4_end" value="${dayData.str4_start}">
-                                    <span class="opacity-40">-</span>
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[46px] !p-0.5 !text-[10.5px]" data-field="str4_end" data-day="${day}" value="${dayData.str4_end}">
+                            <div class="inner-box rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-pink-600 dark:text-pink-400 flex-shrink-0">Str. 4</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str4_start" data-day="${day}" data-next="str4_end" value="${dayData.str4_start}">
+                                    <span class="opacity-40 font-bold">—</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[72px] !py-1 !px-1.5 !text-xs" data-field="str4_end" data-day="${day}" value="${dayData.str4_end}">
                                 </div>
                             </div>
                         </div>
@@ -3727,16 +3745,8 @@
            SELETTORE ANNO NEL RIEPILOGO & PAGINA IMPOSTAZIONI MOBILE
            ========================================================= */
         function renderMobileRiepilogoYearChips() {
-            const wrap = document.getElementById('mob-riepilogo-year-chips');
-            if (!wrap) return;
-            wrap.innerHTML = AVAILABLE_YEARS.map(yr => `
-                <button type="button" onclick="selectMobileYear(${yr})"
-                    class="px-3 py-1 rounded-xl mob-mono-font text-xs font-extrabold flex-shrink-0 transition ${
-                        yr === currentYear
-                            ? 'bg-arma-navy dark:bg-arma-gold text-arma-gold dark:text-slate-950 shadow-sm'
-                            : 'inner-box opacity-70'
-                    }">${yr}</button>
-            `).join('');
+            const sel = document.getElementById('mob-riepilogo-year-select');
+            if (sel) sel.value = currentYear.toString();
         }
 
         function renderMobileSettingsPage() {
