@@ -310,11 +310,90 @@
             border: 2px solid #D4AF37 !important;
             background: rgba(212, 175, 55, 0.22) !important;
         }
-        .mobile-cal-cell.is-today {
-            box-shadow: inset 0 0 0 1.5px rgba(212, 175, 55, 0.85);
-        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* =========================================================
+           STILE SUPERSHIFT SOLO SMARTPHONE (< 1024px)
+           Desktop (>= 1024px) resta 100% invariato
+           ========================================================= */
+        @media (max-width: 1023px) {
+            html.light {
+                background-color: #F2F2F7 !important;
+                color: #111827 !important;
+            }
+            html.light .mobile-surface {
+                background-color: #FFFFFF;
+                border-color: #E5E7EB;
+            }
+            html.dark .mobile-surface {
+                background-color: #0F172A;
+                border-color: #1E293B;
+            }
+            html.light .mobile-pill-bar {
+                background-color: rgba(255, 255, 255, 0.92);
+                border: 1px solid rgba(15, 23, 42, 0.09);
+                box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+                color: #111827;
+            }
+            html.dark .mobile-pill-bar {
+                background-color: rgba(15, 23, 42, 0.94);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+                color: #F8FAFC;
+            }
+            .mobile-clean-section {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            .ss-grid-cell {
+                min-height: 76px;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 3px 2px 4px 2px;
+                position: relative;
+                cursor: pointer;
+                transition: background-color 0.12s ease;
+                border-right: 1px solid rgba(148, 163, 184, 0.16);
+                border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+                overflow: hidden;
+            }
+            .ss-grid-cell:nth-child(7n) {
+                border-right: none;
+            }
+            html.light .ss-weekend-bg {
+                background-color: #F8FAFC;
+            }
+            html.light .ss-holiday-bg {
+                background-color: #EEF2FF;
+            }
+            html.dark .ss-weekend-bg {
+                background-color: rgba(255, 255, 255, 0.02);
+            }
+            html.dark .ss-holiday-bg {
+                background-color: rgba(239, 68, 68, 0.07);
+            }
+            html.light .ss-today-cell {
+                background-color: #111827 !important;
+                color: #FFFFFF !important;
+                border-radius: 6px;
+            }
+            html.dark .ss-today-cell {
+                background-color: rgba(212, 175, 55, 0.2) !important;
+                box-shadow: inset 0 0 0 2px #D4AF37;
+                border-radius: 6px;
+            }
+            .ss-selected-rapid {
+                box-shadow: inset 0 0 0 2.5px #2563EB !important;
+                border-radius: 6px;
+            }
+            html.dark .ss-selected-rapid {
+                box-shadow: inset 0 0 0 2.5px #D4AF37 !important;
+            }
+        }
 
         @media (min-width: 1024px) {
             .sticky-sidebar {
@@ -329,12 +408,46 @@
         }
     </style>
 </head>
-<body class="antialiased flex flex-col min-h-screen pt-[calc(env(safe-area-inset-top,0px)+240px)] sm:pt-[calc(env(safe-area-inset-top,0px)+175px)] lg:pt-[155px] pb-16 lg:pb-4 font-sans">
+<body class="antialiased flex flex-col min-h-screen pt-[env(safe-area-inset-top,0px)] lg:pt-[155px] pb-24 lg:pb-4 font-sans">
 
     <div class="watermark-bg"></div>
 
-    <!-- Blocco Intestazione Fissa Opaca -->
-    <div class="fixed top-0 left-0 right-0 z-40 fixed-header-bg pt-[calc(env(safe-area-inset-top,0px)+10px)] border-b border-arma-gold/40 shadow-md">
+    <!-- SCHERMATA LOGIN DEDICATA SOLO MOBILE (< 1024px) -->
+    <div id="mobile-login-overlay" class="lg:hidden fixed inset-0 z-[80] flex flex-col justify-center items-center p-6 bg-[#F2F2F7] dark:bg-[#060913] transition-colors">
+        <div class="w-full max-w-sm mobile-surface border rounded-3xl p-6 shadow-xl flex flex-col items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-arma-navy text-arma-gold flex items-center justify-center shadow-lg border border-arma-gold/30">
+                <i class="fa-solid fa-shield-halved text-3xl"></i>
+            </div>
+            <div class="text-center">
+                <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-amber-600 dark:text-arma-gold">LEX_190 // MEMORIALE</span>
+                <h2 class="text-xl font-black tracking-tight mt-0.5">Gestione Turni CC</h2>
+                <p class="text-xs opacity-65 mt-1">Inserisci il tuo Codice Personale per accedere</p>
+            </div>
+
+            <div class="w-full flex flex-col gap-2.5 mt-1">
+                <input type="password" id="mobile-user-code-input" autocomplete="off" placeholder="CODICE PERSONALE..."
+                    class="w-full input-box !py-3 !px-4 !text-sm !rounded-2xl font-mono font-bold text-center uppercase tracking-widest"
+                    onkeydown="if(event.key==='Enter'){ doMobileLogin(); return false; }">
+
+                <button type="button" onclick="doMobileLogin(); return false;"
+                    class="w-full py-3 rounded-2xl bg-arma-navy hover:bg-slate-900 dark:bg-arma-gold dark:hover:bg-arma-goldHover text-white dark:text-slate-950 font-extrabold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> Accedi
+                </button>
+
+                <button type="button" id="btn-mobile-biometric-login" onclick="loginWithBiometrics(); return false;"
+                    class="hidden w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-fingerprint text-base"></i> Accedi con Face ID / Impronta
+                </button>
+            </div>
+
+            <button type="button" onclick="openForgotPinModal()" class="text-xs font-semibold text-amber-600 dark:text-arma-gold hover:underline flex items-center gap-1.5 mt-1">
+                <i class="fa-solid fa-envelope text-[11px]"></i> Hai dimenticato il PIN?
+            </button>
+        </div>
+    </div>
+
+    <!-- Blocco Intestazione Fissa Opaca (SOLO DESKTOP >= 1024px) -->
+    <div class="hidden lg:block fixed top-0 left-0 right-0 z-40 fixed-header-bg pt-[calc(env(safe-area-inset-top,0px)+10px)] border-b border-arma-gold/40 shadow-md">
         <!-- 1. Banner Autenticazione PIN & Biometria -->
         <div id="auth-banner" class="bg-arma-navy px-3 py-1.5 text-white">
             <div class="w-full flex items-center justify-between gap-2 max-w-[1600px] mx-auto">
@@ -467,8 +580,18 @@
     <div id="app-screen" class="flex-1 flex flex-col app-locked transition-all duration-300 w-full max-w-[1600px] mx-auto px-1 sm:px-3 mt-1 lg:mt-0">
         <main class="flex-1 w-full flex flex-col lg:flex-row gap-3 items-start relative">
             
-            <!-- Sidebar Riepiloghi (Desktop) -->
-            <aside id="main-sidebar" class="hidden lg:flex w-full lg:w-[285px] lg:min-w-[270px] lg:max-w-[300px] flex-shrink-0 flex-col gap-3 custom-scrollbar sticky-sidebar">
+            <!-- Sidebar Riepiloghi (Desktop fisso a sinistra / Mobile Tab Riepilogo) -->
+            <aside id="main-sidebar" class="hidden lg:flex w-full lg:w-[285px] lg:min-w-[270px] lg:max-w-[300px] flex-shrink-0 flex-col gap-3 custom-scrollbar sticky-sidebar px-2 lg:px-0 pt-3 lg:pt-0">
+                <!-- Intestazione Mobile Riepilogo + Pulsante PDF -->
+                <div class="lg:hidden flex items-center justify-between gap-2 px-1 pb-1">
+                    <div>
+                        <h2 class="text-2xl font-black tracking-tight leading-none">Riepilogo</h2>
+                        <span id="mobile-riepilogo-subtitle" class="text-xs opacity-60 font-semibold">Statistiche, Licenze e Riposi</span>
+                    </div>
+                    <button type="button" onclick="generateMonthlyPdf()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-2xl text-xs shadow-sm active:scale-95 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-pdf text-sm"></i> PDF Mese
+                    </button>
+                </div>
                 
                 <!-- 1. Selettore Mese -->
                 <div class="glass-panel rounded-2xl p-3 border-t-2 border-arma-gold flex-shrink-0">
@@ -591,8 +714,9 @@
             </aside>
 
             <!-- Sezione Calendario e Giorni -->
-            <section id="days-section" class="flex-1 min-w-0 glass-panel rounded-2xl flex flex-col border-t-2 border-arma-gold relative w-full mb-2">
-                <div class="px-3.5 py-2.5 border-b border-gray-500/20 flex justify-between items-center z-10 flex-shrink-0">
+            <section id="days-section" class="flex-1 min-w-0 glass-panel mobile-clean-section rounded-2xl flex flex-col border-t-2 border-arma-gold relative w-full mb-2">
+                <!-- Intestazione Desktop (invariata) -->
+                <div class="hidden lg:flex px-3.5 py-2.5 border-b border-gray-500/20 justify-between items-center z-10 flex-shrink-0">
                     <div class="flex items-center gap-2">
                         <h2 class="text-base font-extrabold uppercase tracking-wide" id="table-month-title">Novembre 2026</h2>
                         <span id="patrono-active-pill" class="text-[10px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full cursor-pointer hover:bg-amber-500/25 transition shadow-sm" onclick="if(currentCode) openPatronoModal()">
@@ -607,75 +731,65 @@
                     </span>
                 </div>
 
-                <!-- Banner avviso L.104 (se abilitata) -->
-                <div id="top-l104-banner" class="px-3 pt-2 empty:hidden"></div>
+                <!-- Banner avviso L.104 (SOLO DESKTOP; su mobile gli alert sono solo in Riepilogo) -->
+                <div id="top-l104-banner" class="hidden lg:block px-3 pt-2 empty:hidden"></div>
 
-                <!-- VISTA MOBILE: Layout Stile Supershift (Multi-Vista + Turni 1-Tocco) -->
-                <div class="lg:hidden flex flex-col p-2 gap-2">
-                    <!-- Barra Navigazione + Toggle Inserimento Rapido -->
-                    <div class="flex items-center justify-between gap-1.5">
-                        <div class="flex items-center gap-1">
-                            <button type="button" onclick="mobileNavigate(-1)" class="w-8 h-8 rounded-xl inner-box flex items-center justify-center active:scale-95 transition" title="Indietro">
+                <!-- =========================================================
+                     VISTA MOBILE TAB 1: CALENDARIO STILE SUPERSHIFT
+                     ========================================================= -->
+                <div id="mobile-calendar-wrapper" class="lg:hidden flex flex-col px-1.5 pt-3 pb-6 gap-2.5">
+                    <!-- Testata pulita Supershift: Nome Mese grande sottolineato + controlli -->
+                    <div class="flex items-center justify-between px-2">
+                        <button type="button" onclick="setMobileView(mobileViewMode === 'year' ? 'month' : 'year')" class="flex items-baseline gap-2 text-left active:opacity-70 transition">
+                            <h2 id="ss-month-heading" class="text-[28px] font-black tracking-tight leading-none underline decoration-[2.5px] underline-offset-4">Dicembre</h2>
+                            <span id="ss-year-heading" class="text-sm font-bold opacity-45 font-mono">2026</span>
+                        </button>
+
+                        <div class="flex items-center gap-1 mobile-surface border rounded-full p-1 shadow-xs">
+                            <button type="button" onclick="mobileNavigate(-1)" class="w-8 h-8 rounded-full flex items-center justify-center active:bg-gray-500/15 transition" title="Precedente">
                                 <i class="fa-solid fa-chevron-left text-xs"></i>
                             </button>
-                            <button type="button" onclick="mobileGoToday()" class="px-2.5 h-8 rounded-xl inner-box text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold active:scale-95 transition">
+                            <button type="button" onclick="mobileGoToday()" class="px-2.5 h-8 rounded-full text-[11px] font-extrabold active:bg-gray-500/15 transition">
                                 Oggi
                             </button>
-                            <button type="button" onclick="mobileNavigate(1)" class="w-8 h-8 rounded-xl inner-box flex items-center justify-center active:scale-95 transition" title="Avanti">
+                            <button type="button" onclick="mobileNavigate(1)" class="w-8 h-8 rounded-full flex items-center justify-center active:bg-gray-500/15 transition" title="Successivo">
                                 <i class="fa-solid fa-chevron-right text-xs"></i>
                             </button>
                         </div>
-                        <span id="mobile-nav-label" class="text-xs font-black uppercase tracking-wide truncate px-1"></span>
-                        <button type="button" id="btn-mobile-quick-toggle" onclick="toggleMobileQuickMode()" class="px-2.5 h-8 rounded-xl border border-arma-gold/40 bg-arma-gold/10 text-amber-700 dark:text-arma-gold text-[10px] font-extrabold flex items-center gap-1.5 active:scale-95 transition flex-shrink-0">
-                            <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
-                            <span id="mobile-quick-toggle-label">Rapido</span>
-                        </button>
                     </div>
 
-                    <!-- Selettore 4 Viste (Mese | Settimana | Agenda | Anno) -->
-                    <div class="grid grid-cols-4 gap-1 p-1 inner-box rounded-xl">
-                        <button type="button" id="mview-btn-month" onclick="setMobileView('month')" class="py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition">Mese</button>
-                        <button type="button" id="mview-btn-week" onclick="setMobileView('week')" class="py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition">Settimana</button>
-                        <button type="button" id="mview-btn-agenda" onclick="setMobileView('agenda')" class="py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition">Agenda</button>
-                        <button type="button" id="mview-btn-year" onclick="setMobileView('year')" class="py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider transition">Anno</button>
-                    </div>
-
-                    <!-- Barra Turni Predefiniti 1-Tocco (visibile in Modalità Rapida) -->
-                    <div id="mobile-quick-bar" class="hidden glass-card rounded-2xl p-2 border border-arma-gold/50 flex-col gap-1.5">
-                        <div class="flex items-center justify-between gap-2 px-0.5">
-                            <span class="text-[10px] font-bold text-amber-700 dark:text-arma-gold flex items-center gap-1 truncate">
-                                <i class="fa-solid fa-bolt text-[9px]"></i>
-                                <span id="mobile-quick-target-label">Giorno 1: tocca un turno</span>
-                            </span>
-                            <button type="button" onclick="openPresetModal()" class="text-[10px] font-extrabold text-sky-600 dark:text-sky-400 flex items-center gap-1 flex-shrink-0">
-                                <i class="fa-solid fa-sliders text-[9px]"></i> Gestisci
-                            </button>
+                    <!-- Selettore 1-Tap delle 4 Viste (Anno | Mese | Settimana | Agenda) -->
+                    <div class="px-1">
+                        <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800/80">
+                            <button type="button" id="mview-btn-year" onclick="setMobileView('year')" class="py-1.5 rounded-xl text-[11px] font-bold transition">Anno</button>
+                            <button type="button" id="mview-btn-month" onclick="setMobileView('month')" class="py-1.5 rounded-xl text-[11px] font-bold transition">Mese</button>
+                            <button type="button" id="mview-btn-week" onclick="setMobileView('week')" class="py-1.5 rounded-xl text-[11px] font-bold transition">Settimana</button>
+                            <button type="button" id="mview-btn-agenda" onclick="setMobileView('agenda')" class="py-1.5 rounded-xl text-[11px] font-bold transition">Agenda</button>
                         </div>
-                        <div id="mobile-preset-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
                     </div>
 
-                    <!-- 1. VISTA MESE -->
-                    <div id="mobile-view-month" class="flex flex-col gap-1">
-                        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-black tracking-wider py-1.5 bg-gray-500/10 rounded-xl mb-0.5 border border-gray-500/15">
-                            <span class="opacity-80">LUN</span>
-                            <span class="opacity-80">MAR</span>
-                            <span class="opacity-80">MER</span>
-                            <span class="opacity-80">GIO</span>
-                            <span class="opacity-80">VEN</span>
-                            <span class="opacity-80">SAB</span>
-                            <span class="text-red-500 font-black">DOM</span>
+                    <!-- Promemoria compatto se mancano Grado/Nome/Sede -->
+                    <div id="mobile-setup-hint" class="hidden mx-1 px-3 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 flex items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold"><i class="fa-solid fa-circle-info mr-1"></i>Completa profilo e sede per compilare</span>
+                        <button type="button" onclick="switchMobileTab('impostazioni')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-[11px] flex-shrink-0">Impostazioni</button>
+                    </div>
+
+                    <!-- 1. VISTA MESE (Griglia Supershift pulita) -->
+                    <div id="mobile-view-month" class="mobile-surface border rounded-3xl overflow-hidden shadow-sm">
+                        <div class="grid grid-cols-7 text-center text-[11px] font-bold py-2 border-b border-gray-500/15 opacity-60">
+                            <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
                         </div>
-                        <div id="mobile-month-calendar" class="grid grid-cols-7 gap-1"></div>
+                        <div id="mobile-month-calendar" class="grid grid-cols-7"></div>
                     </div>
 
                     <!-- 2. VISTA SETTIMANA -->
-                    <div id="mobile-view-week" class="hidden flex-col gap-1.5"></div>
+                    <div id="mobile-view-week" class="hidden flex-col gap-2 px-0.5"></div>
 
                     <!-- 3. VISTA AGENDA -->
-                    <div id="mobile-view-agenda" class="hidden flex-col gap-1.5">
-                        <div class="flex items-center justify-between px-1">
-                            <span class="text-[10px] font-bold uppercase opacity-65">Elenco cronologico</span>
-                            <button type="button" id="btn-agenda-filter" onclick="toggleMobileAgendaFilter()" class="text-[10px] font-bold px-2.5 py-1 rounded-lg inner-box text-amber-600 dark:text-arma-gold">
+                    <div id="mobile-view-agenda" class="hidden flex-col gap-2 px-0.5">
+                        <div class="flex items-center justify-between px-1.5">
+                            <span class="text-[11px] font-bold uppercase opacity-55">Agenda del mese</span>
+                            <button type="button" id="btn-agenda-filter" onclick="toggleMobileAgendaFilter()" class="text-[11px] font-bold px-3 py-1 rounded-full mobile-surface border shadow-xs">
                                 Solo compilati: OFF
                             </button>
                         </div>
@@ -683,32 +797,267 @@
                     </div>
 
                     <!-- 4. VISTA ANNO -->
-                    <div id="mobile-view-year" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-
-                    <!-- Scheda modifica giorno selezionato -->
-                    <div id="mobile-selected-day-card" class="mt-1"></div>
+                    <div id="mobile-view-year" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-2.5 px-0.5"></div>
                 </div>
 
-                <!-- VISTA DESKTOP: Elenco giorni esteso -->
+                <!-- VISTA DESKTOP: Elenco giorni esteso (100% invariata) -->
                 <div class="hidden lg:flex flex-col p-2 sm:p-3 gap-2" id="days-container"></div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA MOBILE TAB 3: TURNI / MODELLI (Stile Supershift)
+                 ========================================================= -->
+            <section id="mobile-turni-section" class="hidden lg:hidden w-full flex-col gap-3 px-2.5 pt-3 pb-6">
+                <div class="flex items-center justify-between px-1">
+                    <div>
+                        <h2 class="text-[28px] font-black tracking-tight leading-none">Turni</h2>
+                        <p class="text-xs opacity-60 font-medium mt-1">I tuoi modelli rapidi a 1 tocco</p>
+                    </div>
+                    <button type="button" onclick="openPresetModal()" class="px-3.5 py-2 rounded-full bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 font-extrabold text-xs shadow-md active:scale-95 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus text-xs"></i> Nuovo
+                    </button>
+                </div>
+
+                <div class="mobile-surface border rounded-3xl overflow-hidden shadow-sm">
+                    <div id="mobile-turni-list" class="divide-y divide-gray-500/15"></div>
+                </div>
+
+                <div class="flex justify-center pt-1">
+                    <button type="button" onclick="resetDefaultPresets()" class="text-xs font-semibold opacity-60 hover:opacity-100 underline">
+                        Ripristina turni predefiniti
+                    </button>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA MOBILE TAB 4: IMPOSTAZIONI (Profilo, Sede, L.104, Tema, Face ID)
+                 ========================================================= -->
+            <section id="mobile-impostazioni-section" class="hidden lg:hidden w-full flex-col gap-4 px-2.5 pt-3 pb-6">
+                <div class="px-1">
+                    <h2 class="text-[28px] font-black tracking-tight leading-none">Impostazioni</h2>
+                    <p class="text-xs opacity-60 font-medium mt-1">Profilo militare, preferenze e sicurezza</p>
+                </div>
+
+                <!-- Gruppo 1: Profilo Militare -->
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider opacity-55 px-2">Profilo Militare</span>
+                    <div class="mobile-surface border rounded-3xl overflow-hidden shadow-sm divide-y divide-gray-500/15">
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <label class="text-xs font-bold opacity-75 flex-shrink-0">Grado</label>
+                            <input type="text" id="mob-grado-input" autocomplete="off" placeholder="Es: App. Sc." class="bg-transparent text-right text-sm font-bold w-full focus:outline-none text-amber-600 dark:text-arma-gold" oninput="syncFromMobileProfile()" onchange="syncFromMobileProfile()">
+                        </div>
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <label class="text-xs font-bold opacity-75 flex-shrink-0">Cognome e Nome</label>
+                            <input type="text" id="mob-nome-input" autocomplete="off" placeholder="Rossi Mario" class="bg-transparent text-right text-sm font-bold w-full focus:outline-none" oninput="syncFromMobileProfile()" onchange="syncFromMobileProfile()">
+                        </div>
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <label class="text-xs font-bold opacity-75 flex-shrink-0">Email recupero PIN</label>
+                            <input type="email" id="mob-email-input" autocomplete="off" placeholder="email@esempio.it" class="bg-transparent text-right text-xs font-semibold w-full focus:outline-none text-sky-600 dark:text-sky-400" oninput="syncFromMobileProfile()" onchange="syncFromMobileProfile()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gruppo 2: Sede di Servizio & Anno -->
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider opacity-55 px-2">Sede e Anno</span>
+                    <div class="mobile-surface border rounded-3xl overflow-hidden shadow-sm divide-y divide-gray-500/15">
+                        <button type="button" onclick="openPatronoModal()" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 active:bg-gray-500/10 transition text-left">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-arma-gold flex items-center justify-center"><i class="fa-solid fa-landmark text-xs"></i></span>
+                                <div>
+                                    <span class="block text-xs font-bold">Sede e Santo Patrono</span>
+                                    <span id="mob-sede-value" class="block text-[11px] opacity-60">Non impostata</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                        </button>
+                        <div class="px-4 py-3 flex flex-col gap-2">
+                            <span class="text-xs font-bold opacity-75">Anno di riferimento</span>
+                            <div id="mob-year-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gruppo 3: Funzioni e Aspetto -->
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider opacity-55 px-2">Funzioni e Aspetto</span>
+                    <div class="mobile-surface border rounded-3xl overflow-hidden shadow-sm divide-y divide-gray-500/15">
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center"><i class="fa-solid fa-hand-holding-heart text-xs"></i></span>
+                                <div>
+                                    <span class="block text-xs font-bold">Permessi Legge 104</span>
+                                    <span class="block text-[10px] opacity-60">Plafond 3 giorni/mese e alert</span>
+                                </div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                                <input type="checkbox" id="mob-l104-toggle" class="sr-only peer" onchange="syncFromMobileProfile(true)">
+                                <div class="w-10 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer peer-checked:bg-purple-600 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow after:transition-all peer-checked:after:translate-x-4"></div>
+                            </label>
+                        </div>
+
+                        <div class="px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-circle-half-stroke text-xs"></i></span>
+                                <span class="text-xs font-bold">Tema Grafico</span>
+                            </div>
+                            <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800">
+                                <button type="button" id="mob-theme-light-btn" onclick="setThemeExplicit('light')" class="px-3 py-1 rounded-lg text-[11px] font-bold transition">Chiaro</button>
+                                <button type="button" id="mob-theme-dark-btn" onclick="setThemeExplicit('dark')" class="px-3 py-1 rounded-lg text-[11px] font-bold transition">Scuro</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gruppo 4: Sicurezza e Account -->
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider opacity-55 px-2">Sicurezza e Account</span>
+                    <div class="mobile-surface border rounded-3xl overflow-hidden shadow-sm divide-y divide-gray-500/15">
+                        <button type="button" id="mob-biometric-row" onclick="toggleBiometricSetup()" class="hidden w-full px-4 py-3.5 flex items-center justify-between gap-3 active:bg-gray-500/10 transition text-left">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-fingerprint text-sm"></i></span>
+                                <div>
+                                    <span class="block text-xs font-bold">Face ID / Impronta Digitale</span>
+                                    <span id="mob-biometric-status" class="block text-[11px] opacity-60">Non attivo</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                        </button>
+
+                        <div class="px-4 py-3 flex items-center justify-between">
+                            <span class="text-xs font-bold opacity-75">Stato Sincronizzazione</span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 bg-emerald-500 rounded-full blink-sync"></span> Cloud Attivo
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="doLogout()" class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2 mt-1">
+                    <i class="fa-solid fa-power-off text-xs"></i> Esci dal Profilo
+                </button>
             </section>
         </main>
     </div>
 
-    <!-- Mobile Navigation Tab Bar -->
-    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-arma-navy border-t border-gray-700 text-white flex justify-around items-center py-2 z-50 shadow-2xl">
-        <button type="button" onclick="switchMobileTab('days')" id="tab-btn-days" class="flex flex-col items-center gap-1 text-arma-gold font-bold text-[10px]">
-            <i class="fa-solid fa-calendar-days text-base"></i>
-            <span>Calendario</span>
+    <!-- Tasto Matita Flottante (Modalità Inserimento Rapido 1-Tocco, stile Supershift) -->
+    <button type="button" id="btn-mobile-pencil" onclick="toggleMobileQuickMode()"
+        class="lg:hidden fixed right-4 bottom-[86px] w-12 h-12 rounded-full bg-[#111827] dark:bg-arma-gold text-white dark:text-slate-950 shadow-xl flex items-center justify-center z-40 active:scale-90 transition">
+        <i class="fa-solid fa-pen text-sm"></i>
+    </button>
+
+    <!-- Dock Scuro Flottante per Inserimento Rapido 1-Tocco (sostituisce la Tab Bar quando la matita è attiva) -->
+    <div id="mobile-quick-dock-wrap" class="hidden lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] left-3 right-3 z-50 flex-col items-end gap-2 pointer-events-none">
+        <div class="w-full flex items-center justify-between px-1">
+            <span id="mobile-quick-target-pill" class="pointer-events-auto px-3 py-1 rounded-full bg-[#111827]/90 text-white text-[11px] font-bold shadow-lg backdrop-blur">
+                Giorno 1: tocca un turno
+            </span>
+            <button type="button" onclick="toggleMobileQuickMode()" class="pointer-events-auto w-9 h-9 rounded-full bg-[#111827] text-white shadow-xl flex items-center justify-center active:scale-90 transition border border-white/15" title="Chiudi inserimento rapido">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+        </div>
+        <div id="mobile-preset-dock" class="pointer-events-auto w-full rounded-[28px] bg-[#161B26]/95 border border-white/10 shadow-2xl px-3 py-2.5 flex items-center gap-3 overflow-x-auto no-scrollbar backdrop-blur-xl"></div>
+    </div>
+
+    <!-- Barra Inferiore Flottante a Pillola (4 Schede, stile Supershift) -->
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] left-3 right-3 z-40 mobile-pill-bar rounded-full px-2 py-1.5 grid grid-cols-4 gap-1 backdrop-blur-xl">
+        <button type="button" onclick="switchMobileTab('days')" id="tab-btn-days" class="flex flex-col items-center justify-center py-1 rounded-full transition">
+            <i class="fa-solid fa-calendar-days text-[17px]"></i>
+            <span class="text-[10px] font-bold mt-0.5">Calendario</span>
         </button>
-        <button type="button" onclick="switchMobileTab('sidebar')" id="tab-btn-sidebar" class="flex flex-col items-center gap-1 text-gray-400 font-semibold text-[10px]">
-            <i class="fa-solid fa-chart-pie text-base"></i>
-            <span>Riepilogo</span>
+        <button type="button" onclick="switchMobileTab('sidebar')" id="tab-btn-sidebar" class="flex flex-col items-center justify-center py-1 rounded-full transition">
+            <i class="fa-solid fa-chart-column text-[17px]"></i>
+            <span class="text-[10px] font-bold mt-0.5">Riepilogo</span>
         </button>
-        <button type="button" onclick="generateMonthlyPdf()" class="flex flex-col items-center gap-1 text-red-400 font-semibold text-[10px]">
-            <i class="fa-solid fa-file-pdf text-base"></i>
-            <span>Scarica PDF</span>
+        <button type="button" onclick="switchMobileTab('turni')" id="tab-btn-turni" class="flex flex-col items-center justify-center py-1 rounded-full transition">
+            <i class="fa-solid fa-layer-group text-[17px]"></i>
+            <span class="text-[10px] font-bold mt-0.5">Turni</span>
         </button>
+        <button type="button" onclick="switchMobileTab('impostazioni')" id="tab-btn-impostazioni" class="flex flex-col items-center justify-center py-1 rounded-full transition">
+            <i class="fa-solid fa-gear text-[17px]"></i>
+            <span class="text-[10px] font-bold mt-0.5">Impostazioni</span>
+        </button>
+    </nav>
+
+    <!-- Modal Dettaglio Giorno Mobile (stile Supershift overlay con sfondo sfocato) -->
+    <div id="mobile-day-modal" class="hidden lg:hidden fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex flex-col justify-center items-center p-4" onclick="if(event.target===this) closeMobileDayModal()">
+        <div class="w-full max-w-md flex flex-col gap-3 max-h-[90vh]">
+            <div id="mobile-day-modal-content" class="mobile-surface border rounded-3xl shadow-2xl overflow-y-auto custom-scrollbar"></div>
+            <button type="button" onclick="closeMobileDayModal()" class="w-full py-3.5 rounded-full mobile-surface border font-extrabold text-sm shadow-xl active:scale-[0.98] transition">
+                Chiudi
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Crea / Modifica Turno Predefinito (Tutti i colori + Icone) -->
+    <div id="preset-modal" class="hidden fixed inset-0 z-[95] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closePresetModal()">
+        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center">
+                <h3 id="preset-modal-title" class="font-bold text-sm tracking-wide flex items-center gap-2 text-arma-gold">
+                    <i class="fa-solid fa-layer-group"></i> Nuovo Turno Predefinito
+                </h3>
+                <button type="button" onclick="closePresetModal()" class="text-gray-300 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <div class="p-4 flex flex-col gap-3 text-xs overflow-y-auto custom-scrollbar">
+                <input type="hidden" id="preset-edit-id" value="">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold opacity-70 mb-1">Nome Turno</label>
+                        <input type="text" id="preset-label-input" maxlength="12" class="w-full input-box !py-2 font-bold" placeholder="Es: Mattina, M1...">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold opacity-70 mb-1">Categoria Base</label>
+                        <select id="preset-shift-select" class="w-full input-box !py-2 font-bold"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 items-end">
+                    <div>
+                        <label class="block text-[11px] font-bold opacity-70 mb-1">Inizio</label>
+                        <input type="text" id="preset-start-input" inputmode="numeric" maxlength="5" class="w-full input-box time-box !py-2" placeholder="08:00">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold opacity-70 mb-1">Fine</label>
+                        <input type="text" id="preset-end-input" inputmode="numeric" maxlength="5" class="w-full input-box time-box !py-2" placeholder="14:00">
+                    </div>
+                    <div class="flex items-center justify-center gap-1.5 py-2">
+                        <span class="text-[11px] font-bold opacity-75">MOS:</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="preset-mos-input" class="sr-only peer">
+                            <div class="w-8 h-4.5 bg-gray-400 dark:bg-gray-600 rounded-full peer peer-checked:bg-arma-gold relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-3.5"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Icona -->
+                <div>
+                    <label class="block text-[11px] font-bold opacity-70 mb-1.5">Icona</label>
+                    <div id="preset-icon-picker" class="flex items-center gap-2 flex-wrap"></div>
+                </div>
+
+                <!-- Colori: Palette completa + selettore colore libero -->
+                <div>
+                    <label class="block text-[11px] font-bold opacity-70 mb-1.5">Colore (scegli o personalizza)</label>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div id="preset-color-picker" class="flex items-center gap-2 flex-wrap"></div>
+                        <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-full inner-box cursor-pointer text-[11px] font-bold" title="Scegli qualsiasi colore">
+                            <input type="color" id="preset-custom-color" value="#3B82F6" oninput="selectCustomHexColor(this.value)" class="w-5 h-5 rounded-full border-0 p-0 bg-transparent cursor-pointer">
+                            <span>Altro</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-500/15">
+                    <button type="button" id="btn-delete-preset-modal" onclick="deleteEditingPreset()" class="hidden px-3.5 py-2 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 font-bold text-xs">
+                        <i class="fa-solid fa-trash mr-1"></i> Elimina
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closePresetModal()" class="px-4 py-2 rounded-xl inner-box font-bold text-xs">Annulla</button>
+                        <button type="button" onclick="savePresetFromModal()" class="px-5 py-2 rounded-xl bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 font-extrabold text-xs shadow">Salva</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Modal Recupero PIN Dimenticato -->
@@ -764,71 +1113,6 @@
         </div>
     </div>
 
-    <!-- Modal Gestione Turni Predefiniti (Preset 1-Tocco Mobile) -->
-    <div id="preset-modal" class="hidden fixed inset-0 z-[9999] bg-black/80 flex justify-center items-start p-3 overflow-y-auto">
-        <div class="glass-panel text-inherit rounded-3xl shadow-2xl max-w-md w-full border border-arma-gold/40 overflow-hidden my-6">
-            <div class="bg-arma-navy text-white px-4 py-3 flex justify-between items-center border-b border-white/10">
-                <h3 class="font-bold text-sm tracking-wide flex items-center gap-2 text-arma-gold">
-                    <i class="fa-solid fa-layer-group"></i> Turni Predefiniti (1-Tocco)
-                </h3>
-                <button type="button" onclick="closePresetModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
-            </div>
-            <div class="p-4 flex flex-col gap-3 text-xs">
-                <!-- Form Nuovo Preset -->
-                <div class="inner-box p-3 rounded-2xl flex flex-col gap-2.5">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold">Crea nuovo turno rapido</span>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="block text-[10px] font-bold opacity-75 mb-0.5">Etichetta (es. M1, N2)</label>
-                            <input type="text" id="preset-label-input" maxlength="6" class="w-full input-box !py-1.5 font-bold uppercase" placeholder="Es: M1">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold opacity-75 mb-0.5">Categoria Turno</label>
-                            <select id="preset-shift-select" class="w-full input-box !py-1.5 font-bold"></select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 items-end">
-                        <div>
-                            <label class="block text-[10px] font-bold opacity-75 mb-0.5">Inizio</label>
-                            <input type="text" id="preset-start-input" inputmode="numeric" maxlength="5" class="w-full input-box time-box !py-1.5" placeholder="07:00">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold opacity-75 mb-0.5">Fine</label>
-                            <input type="text" id="preset-end-input" inputmode="numeric" maxlength="5" class="w-full input-box time-box !py-1.5" placeholder="13:00">
-                        </div>
-                        <div class="flex items-center justify-center gap-1.5 py-1.5">
-                            <span class="text-[10px] font-bold opacity-80">MOS:</span>
-                            <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" id="preset-mos-input" class="sr-only peer">
-                                <div class="w-7 h-4 bg-gray-400 dark:bg-gray-600 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-arma-gold"></div>
-                            </label>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold opacity-75 mb-1">Colore Pillola</label>
-                        <div id="preset-color-picker" class="flex items-center gap-2 flex-wrap"></div>
-                    </div>
-                    <button type="button" onclick="addCustomPreset()" class="w-full py-2 rounded-xl bg-arma-gold hover:bg-arma-goldHover text-slate-950 font-extrabold text-xs shadow transition">
-                        <i class="fa-solid fa-plus mr-1"></i> Aggiungi Turno Predefinito
-                    </button>
-                </div>
-
-                <!-- Lista Preset Esistenti -->
-                <div class="flex flex-col gap-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold uppercase opacity-70">I tuoi turni rapidi</span>
-                        <button type="button" onclick="resetDefaultPresets()" class="text-[10px] text-amber-600 dark:text-arma-gold hover:underline font-semibold">Ripristina predefiniti</button>
-                    </div>
-                    <div id="preset-modal-list" class="flex flex-col gap-1.5 max-h-52 overflow-y-auto custom-scrollbar"></div>
-                </div>
-
-                <div class="flex justify-end pt-1 border-t border-gray-500/20">
-                    <button type="button" onclick="closePresetModal()" class="px-4 py-1.5 rounded-xl inner-box font-bold text-xs">Chiudi</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-16 lg:bottom-5 right-5 glass-panel px-4 py-3 rounded-2xl shadow-lg transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 border border-arma-gold/30">
         <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs">
@@ -861,25 +1145,22 @@
         let isBiometricSupported = false;
 
         const MONTHS = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+        const MONTHS_FULL = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+        const AVAILABLE_YEARS = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035];
+        let activeMobileTab = 'days';
+        let mobileViewMode = 'month';
+        let mobileQuickMode = false;
+        let mobileAgendaOnlyFilled = false;
+        let mobileModalOpenDay = null;
+        let selectedPresetColor = '#38BDF8';
+        let selectedPresetIcon = 'fa-sun';
+        const PRESET_ICONS = ['fa-sun', 'fa-cloud-sun', 'fa-moon', 'fa-mug-hot', 'fa-umbrella-beach', 'fa-shield-halved', 'fa-star', 'fa-briefcase', 'fa-hand-holding-heart', 'fa-triangle-exclamation'];
+        const PRESET_COLORS = ['#38BDF8', '#A855F7', '#F97316', '#1E3A8A', '#EF4444', '#10B981', '#D4AF37', '#EC4899', '#14B8A6', '#6366F1', '#84CC16', '#64748B'];
         const BASE_SHIFT_TYPES = ['', 'M', 'P', 'S', 'N', 'RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'SSE'];
         const ABSENCE_SHIFTS = ['RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'L104']; 
         
         let currentMonth = new Date().getMonth();
         let selectedMobileDay = new Date().getDate();
-        let mobileViewMode = 'month';
-        let mobileQuickMode = false;
-        let mobileAgendaOnlyFilled = false;
-        let selectedPresetColor = '#D4AF37';
-        const PRESET_COLOR_PALETTE = [
-            { hex: '#D4AF37', text: '#0F172A', name: 'Oro' },
-            { hex: '#2563EB', text: '#FFFFFF', name: 'Blu' },
-            { hex: '#059669', text: '#FFFFFF', name: 'Verde' },
-            { hex: '#7C3AED', text: '#FFFFFF', name: 'Viola' },
-            { hex: '#DC2626', text: '#FFFFFF', name: 'Rosso' },
-            { hex: '#EA580C', text: '#FFFFFF', name: 'Arancio' },
-            { hex: '#0891B2', text: '#FFFFFF', name: 'Ciano' },
-            { hex: '#DB2777', text: '#FFFFFF', name: 'Rosa' }
-        ];
         let shiftData = {}; 
         let chartInstance = null;
         let saveTimeout = null;
@@ -920,29 +1201,31 @@
 
         function updateBiometricButtons() {
             const btnLoginBio = document.getElementById('btn-biometric-login');
+            const btnMobLoginBio = document.getElementById('btn-mobile-biometric-login');
             const btnSetupBio = document.getElementById('btn-setup-biometric');
             const setupLabel = document.getElementById('biometric-setup-label');
+            const mobBioRow = document.getElementById('mob-biometric-row');
+            const mobBioStatus = document.getElementById('mob-biometric-status');
             const savedBioPin = localStorage.getItem('memoriale_bio_pin');
             const savedCredId = localStorage.getItem('memoriale_bio_cred');
 
             if (!isBiometricSupported) {
                 if (btnLoginBio) btnLoginBio.classList.add('hidden');
+                if (btnMobLoginBio) btnMobLoginBio.classList.add('hidden');
                 if (btnSetupBio) btnSetupBio.classList.add('hidden');
+                if (mobBioRow) mobBioRow.classList.add('hidden');
                 return;
             }
 
-            if (btnLoginBio) {
-                if (!currentCode && savedBioPin && savedCredId) {
-                    btnLoginBio.classList.remove('hidden');
-                } else {
-                    btnLoginBio.classList.add('hidden');
-                }
-            }
+            const canBioLogin = !currentCode && savedBioPin && savedCredId;
+            if (btnLoginBio) btnLoginBio.classList.toggle('hidden', !canBioLogin);
+            if (btnMobLoginBio) btnMobLoginBio.classList.toggle('hidden', !canBioLogin);
 
+            const isBioActiveForCurr = !!(currentCode && savedBioPin === currentCode && savedCredId);
             if (btnSetupBio && setupLabel) {
                 if (currentCode) {
                     btnSetupBio.classList.remove('hidden');
-                    if (savedBioPin === currentCode && savedCredId) {
+                    if (isBioActiveForCurr) {
                         setupLabel.innerText = "Face ID Attivo";
                         btnSetupBio.classList.add('border-emerald-400/50', 'bg-emerald-500/20');
                     } else {
@@ -952,6 +1235,10 @@
                 } else {
                     btnSetupBio.classList.add('hidden');
                 }
+            }
+            if (mobBioRow && mobBioStatus) {
+                mobBioRow.classList.toggle('hidden', !currentCode);
+                mobBioStatus.innerText = isBioActiveForCurr ? "Attivo su questo dispositivo (tocca per rimuovere)" : "Non attivo (tocca per attivare)";
             }
         }
 
@@ -1053,18 +1340,37 @@
         }
 
         function initTheme() {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const defaultTheme = window.innerWidth < 1024 ? 'light' : 'dark';
+            const savedTheme = localStorage.getItem('theme') || defaultTheme;
             document.documentElement.className = savedTheme;
             updateThemeIcon(savedTheme);
+            updateMobileThemeButtons(savedTheme);
+        }
+
+        function setThemeExplicit(newTheme) {
+            document.documentElement.className = newTheme;
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+            updateMobileThemeButtons(newTheme);
+            if (chartInstance) renderChart(chartInstance.data.datasets[0].data);
         }
 
         function toggleTheme() {
             const isDark = document.documentElement.classList.contains('dark');
-            const newTheme = isDark ? 'light' : 'dark';
-            document.documentElement.className = newTheme;
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-            if (chartInstance) renderChart(chartInstance.data.datasets[0].data);
+            setThemeExplicit(isDark ? 'light' : 'dark');
+        }
+
+        function updateMobileThemeButtons(theme) {
+            const btnL = document.getElementById('mob-theme-light-btn');
+            const btnD = document.getElementById('mob-theme-dark-btn');
+            if (!btnL || !btnD) return;
+            if (theme === 'light') {
+                btnL.className = 'px-3 py-1 rounded-lg text-[11px] font-black bg-white text-slate-900 shadow-xs transition';
+                btnD.className = 'px-3 py-1 rounded-lg text-[11px] font-semibold opacity-60 transition';
+            } else {
+                btnD.className = 'px-3 py-1 rounded-lg text-[11px] font-black bg-arma-gold text-slate-950 shadow-xs transition';
+                btnL.className = 'px-3 py-1 rounded-lg text-[11px] font-semibold opacity-60 transition';
+            }
         }
 
         function updateThemeIcon(theme) {
@@ -1078,28 +1384,63 @@
         }
 
         function switchMobileTab(tab) {
-            const sidebar = document.getElementById('main-sidebar');
-            const daysSec = document.getElementById('days-section');
-            const btnDays = document.getElementById('tab-btn-days');
-            const btnSidebar = document.getElementById('tab-btn-sidebar');
-
+            activeMobileTab = tab;
             if (window.innerWidth >= 1024) return;
 
-            if (tab === 'sidebar') {
-                sidebar.classList.remove('hidden');
-                sidebar.classList.add('flex', 'w-full');
-                daysSec.classList.add('hidden');
-                btnSidebar.className = "flex flex-col items-center gap-1 text-arma-gold font-bold text-[10px]";
-                btnDays.className = "flex flex-col items-center gap-1 text-gray-400 font-semibold text-[10px]";
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                sidebar.classList.add('hidden');
-                sidebar.classList.remove('flex');
-                daysSec.classList.remove('hidden');
-                btnDays.className = "flex flex-col items-center gap-1 text-arma-gold font-bold text-[10px]";
-                btnSidebar.className = "flex flex-col items-center gap-1 text-gray-400 font-semibold text-[10px]";
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            const sidebar = document.getElementById('main-sidebar');
+            const daysSec = document.getElementById('days-section');
+            const turniSec = document.getElementById('mobile-turni-section');
+            const impSec = document.getElementById('mobile-impostazioni-section');
+            const pencilBtn = document.getElementById('btn-mobile-pencil');
+
+            if (tab !== 'days' && mobileQuickMode) {
+                mobileQuickMode = false;
+                updateMobileQuickDockVisibility();
             }
+
+            if (sidebar) {
+                sidebar.classList.toggle('hidden', tab !== 'sidebar');
+                sidebar.classList.toggle('flex', tab === 'sidebar');
+                if (tab === 'sidebar') sidebar.classList.add('w-full');
+            }
+            if (daysSec) daysSec.classList.toggle('hidden', tab !== 'days');
+            if (turniSec) {
+                turniSec.classList.toggle('hidden', tab !== 'turni');
+                turniSec.classList.toggle('flex', tab === 'turni');
+            }
+            if (impSec) {
+                impSec.classList.toggle('hidden', tab !== 'impostazioni');
+                impSec.classList.toggle('flex', tab === 'impostazioni');
+            }
+            if (pencilBtn) {
+                const showPencil = (tab === 'days' && mobileViewMode !== 'year' && !mobileQuickMode && !!currentCode);
+                pencilBtn.classList.toggle('hidden', !showPencil);
+            }
+
+            const tabIds = ['days', 'sidebar', 'turni', 'impostazioni'];
+            tabIds.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = 'flex flex-col items-center justify-center py-1 rounded-full bg-slate-900/10 dark:bg-arma-gold/20 text-slate-950 dark:text-arma-gold transition';
+                } else {
+                    btn.className = 'flex flex-col items-center justify-center py-1 rounded-full opacity-55 hover:opacity-90 transition';
+                }
+            });
+
+            if (tab === 'turni') renderMobileTurniPage();
+            if (tab === 'impostazioni') renderMobileSettingsPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function doMobileLogin() {
+            const mobInput = document.getElementById('mobile-user-code-input');
+            const deskInput = document.getElementById('user-code-input');
+            if (!mobInput || !deskInput) return;
+            const val = mobInput.value.trim().toUpperCase();
+            if (!val) return;
+            deskInput.value = val;
+            doLogin();
         }
 
         function doLogin() {
@@ -1116,8 +1457,12 @@
         function doLogout() {
             currentCode = '';
             isDataLoadedFromCloud = false;
+            mobileQuickMode = false;
+            closeMobileDayModal();
             allData = {};
             document.getElementById('user-code-input').value = '';
+            const mobIn = document.getElementById('mobile-user-code-input');
+            if (mobIn) mobIn.value = '';
             lockAppUI();
             initYearData(currentYear);
             renderApp();
@@ -1129,6 +1474,9 @@
             document.getElementById('lock-warning').classList.remove('hidden');
             document.getElementById('lock-warning-text').innerText = "ACCESSO BLOCCATO: Inserisci il tuo Codice Personale in alto.";
             
+            const mobLogin = document.getElementById('mobile-login-overlay');
+            if (mobLogin) mobLogin.classList.remove('hidden');
+
             document.getElementById('login-controls-group').classList.remove('hidden');
             document.getElementById('login-controls-group').classList.add('flex');
             document.getElementById('logged-controls-group').classList.add('hidden');
@@ -1147,10 +1495,13 @@
             document.getElementById('patrono-main-btn').disabled = true;
 
             updateBiometricButtons();
+            updateMobileQuickDockVisibility();
         }
 
         function unlockAppUI(code) {
             document.getElementById('app-screen').classList.remove('app-locked');
+            const mobLogin = document.getElementById('mobile-login-overlay');
+            if (mobLogin) mobLogin.classList.add('hidden');
             
             document.getElementById('login-controls-group').classList.add('hidden');
             document.getElementById('login-controls-group').classList.remove('flex');
@@ -1158,8 +1509,6 @@
             document.getElementById('logged-controls-group').classList.add('flex');
 
             document.getElementById('user-code-input').disabled = true;
-            
-            // Opzione 1: Nasconde la password/PIN mostrando uno stato generico
             document.getElementById('status-user-text').innerText = "Sessione Attiva";
             
             const dot = document.getElementById('cloud-dot');
@@ -1174,6 +1523,7 @@
 
             updateBiometricButtons();
             checkMandatoryFields();
+            switchMobileTab(activeMobileTab || 'days');
         }
 
         function checkMandatoryFields() {
@@ -1192,6 +1542,7 @@
 
             const isFormValid = hasGrado && hasNome && hasCitta;
 
+            const mobHint = document.getElementById('mobile-setup-hint');
             if (!isFormValid) {
                 let missing = [];
                 if (!hasGrado) missing.push("Grado");
@@ -1202,10 +1553,12 @@
                 lockWarningText.innerText = "COMPILAZIONE BLOCCATA: Inserisci obbligatoriamente -> " + missing.join(", ");
                 if (daysContainer) daysContainer.classList.add('days-blocked');
                 if (mobileCard) mobileCard.classList.add('days-blocked');
+                if (mobHint) mobHint.classList.remove('hidden');
             } else {
                 lockWarning.classList.add('hidden');
                 if (daysContainer) daysContainer.classList.remove('days-blocked');
                 if (mobileCard) mobileCard.classList.remove('days-blocked');
+                if (mobHint) mobHint.classList.add('hidden');
             }
 
             const inputsAndSelects = document.querySelectorAll('#days-container input, #days-container select, #mobile-selected-day-card input, #mobile-selected-day-card select');
@@ -1315,6 +1668,15 @@
             if (nomeInput && document.activeElement !== nomeInput) nomeInput.value = user.nome || '';
             if (emailInput && document.activeElement !== emailInput) emailInput.value = user.email || '';
             if (l104Input) l104Input.checked = !!user.hasL104;
+
+            const mGrado = document.getElementById('mob-grado-input');
+            const mNome = document.getElementById('mob-nome-input');
+            const mEmail = document.getElementById('mob-email-input');
+            const mL104 = document.getElementById('mob-l104-toggle');
+            if (mGrado && document.activeElement !== mGrado) mGrado.value = user.grado || '';
+            if (mNome && document.activeElement !== mNome) mNome.value = user.nome || '';
+            if (mEmail && document.activeElement !== mEmail) mEmail.value = user.email || '';
+            if (mL104) mL104.checked = !!user.hasL104;
 
             const fullName = `${user.grado ? user.grado + ' ' : ''}${user.nome || ''}`.trim() || 'Militare';
             if (tableDisplay) tableDisplay.innerText = fullName;
@@ -2053,18 +2415,35 @@
         }
 
         /* =========================================================
-           SUPERSHIFT MOBILE: MULTI-VISTA & TURNI PREDEFINITI 1-TOCCO
+           MOTORE SUPERSHIFT MOBILE (4 Viste, Modale Giorno, Turni, Impostazioni)
            ========================================================= */
+        function getISOWeekNumber(date) {
+            const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        }
+
+        function getContrastTextColor(hex) {
+            if (!hex || !hex.startsWith('#') || hex.length < 7) return '#FFFFFF';
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return lum > 0.65 ? '#0F172A' : '#FFFFFF';
+        }
+
         function getDefaultPresets() {
             return [
-                { id: 'def_M', label: 'M', shift: 'M', start: '08:00', end: '14:00', mos: false, color: '#D4AF37', textColor: '#0F172A' },
-                { id: 'def_P', label: 'P', shift: 'P', start: '12:00', end: '18:00', mos: false, color: '#2563EB', textColor: '#FFFFFF' },
-                { id: 'def_S', label: 'S', shift: 'S', start: '18:00', end: '00:00', mos: false, color: '#0891B2', textColor: '#FFFFFF' },
-                { id: 'def_N', label: 'N', shift: 'N', start: '00:00', end: '06:00', mos: false, color: '#1E293B', textColor: '#F8FAFC' },
-                { id: 'def_RS', label: 'RS', shift: 'RS', start: '', end: '', mos: false, color: '#DC2626', textColor: '#FFFFFF' },
-                { id: 'def_LO', label: 'LO', shift: 'LO', start: '', end: '', mos: false, color: '#7C3AED', textColor: '#FFFFFF' },
-                { id: 'def_RFS', label: 'RFS', shift: 'RFS', start: '', end: '', mos: false, color: '#9333EA', textColor: '#FFFFFF' },
-                { id: 'def_SSE', label: 'SSE', shift: 'SSE', start: '', end: '', mos: false, color: '#059669', textColor: '#FFFFFF' }
+                { id: 'def_M', label: 'Mattina', shift: 'M', start: '08:00', end: '14:00', mos: false, color: '#38BDF8', icon: 'fa-sun' },
+                { id: 'def_P', label: 'Pomeriggio', shift: 'P', start: '12:00', end: '18:00', mos: false, color: '#F97316', icon: 'fa-cloud-sun' },
+                { id: 'def_S', label: 'Sera', shift: 'S', start: '18:00', end: '00:00', mos: false, color: '#6366F1', icon: 'fa-moon' },
+                { id: 'def_N', label: 'Notte', shift: 'N', start: '00:00', end: '06:00', mos: false, color: '#1E3A8A', icon: 'fa-moon' },
+                { id: 'def_RS', label: 'Riposo', shift: 'RS', start: '', end: '', mos: false, color: '#EF4444', icon: 'fa-mug-hot' },
+                { id: 'def_LO', label: 'LO', shift: 'LO', start: '', end: '', mos: false, color: '#A855F7', icon: 'fa-umbrella-beach' },
+                { id: 'def_RFS', label: 'RFS', shift: 'RFS', start: '', end: '', mos: false, color: '#EC4899', icon: 'fa-star' },
+                { id: 'def_SSE', label: 'SSE', shift: 'SSE', start: '', end: '', mos: false, color: '#10B981', icon: 'fa-shield-halved' }
             ];
         }
 
@@ -2075,7 +2454,7 @@
             }
             const list = [...allData.config.presets];
             if (getUserInfo().hasL104 && !list.some(p => p.shift === 'L104')) {
-                list.push({ id: 'dyn_L104', label: 'L104', shift: 'L104', start: '', end: '', mos: false, color: '#DB2777', textColor: '#FFFFFF', dynamic: true });
+                list.push({ id: 'dyn_L104', label: 'L.104', shift: 'L104', start: '', end: '', mos: false, color: '#9333EA', icon: 'fa-hand-holding-heart', dynamic: true });
             }
             return list;
         }
@@ -2084,25 +2463,51 @@
             if (!dayData || !dayData.shift) return { bg: '', text: '', label: '' };
             const label = dayData.presetLabel || dayData.shift;
             if (dayData.presetColor) {
-                return { bg: dayData.presetColor, text: dayData.presetTextColor || '#FFFFFF', label };
+                return { bg: dayData.presetColor, text: getContrastTextColor(dayData.presetColor), label };
             }
-            if (['M', 'P', 'S', 'N'].includes(dayData.shift)) return { bg: '#D4AF37', text: '#0F172A', label };
-            if (dayData.shift === 'SSE') return { bg: '#059669', text: '#FFFFFF', label };
-            if (['RS', 'RF'].includes(dayData.shift)) return { bg: '#DC2626', text: '#FFFFFF', label };
+            if (dayData.shift === 'M') return { bg: '#38BDF8', text: '#FFFFFF', label: 'Mattina' };
+            if (dayData.shift === 'P') return { bg: '#F97316', text: '#FFFFFF', label: 'Pomer.' };
+            if (dayData.shift === 'S') return { bg: '#6366F1', text: '#FFFFFF', label: 'Sera' };
+            if (dayData.shift === 'N') return { bg: '#1E3A8A', text: '#FFFFFF', label: 'Notte' };
+            if (dayData.shift === 'SSE') return { bg: '#10B981', text: '#FFFFFF', label };
+            if (['RS', 'RF'].includes(dayData.shift)) return { bg: '#EF4444', text: '#FFFFFF', label: dayData.shift === 'RS' ? 'Riposo' : 'RF' };
             if (['RRS', 'RRF'].includes(dayData.shift)) return { bg: '#EA580C', text: '#FFFFFF', label };
-            if (ABSENCE_SHIFTS.includes(dayData.shift)) return { bg: '#7C3AED', text: '#FFFFFF', label };
-            return { bg: '#374151', text: '#FFFFFF', label };
+            if (ABSENCE_SHIFTS.includes(dayData.shift)) return { bg: '#A855F7', text: '#FFFFFF', label };
+            return { bg: '#475569', text: '#FFFFFF', label };
+        }
+
+        function syncFromMobileProfile(reRender = false) {
+            if (!currentCode) return;
+            const mGrado = document.getElementById('mob-grado-input');
+            const mNome = document.getElementById('mob-nome-input');
+            const mEmail = document.getElementById('mob-email-input');
+            const mL104 = document.getElementById('mob-l104-toggle');
+
+            const dGrado = document.getElementById('user-grado-input');
+            const dNome = document.getElementById('user-nome-input');
+            const dEmail = document.getElementById('user-email-input');
+            const dL104 = document.getElementById('user-l104-toggle');
+
+            if (dGrado && mGrado) dGrado.value = mGrado.value;
+            if (dNome && mNome) dNome.value = mNome.value;
+            if (dEmail && mEmail) dEmail.value = mEmail.value;
+            if (dL104 && mL104) dL104.checked = mL104.checked;
+            saveUserInfo(reRender);
         }
 
         function setMobileView(mode) {
             mobileViewMode = mode;
+            if (mode === 'year' && mobileQuickMode) {
+                mobileQuickMode = false;
+            }
             renderMobileAll();
         }
 
         function toggleMobileQuickMode() {
             if (!currentCode) return;
             if (!checkMandatoryFields()) {
-                showToast("Completa Grado, Nome e Sede per inserire i turni");
+                showToast("Completa Grado, Nome e Sede nelle Impostazioni");
+                switchMobileTab('impostazioni');
                 return;
             }
             mobileQuickMode = !mobileQuickMode;
@@ -2112,13 +2517,30 @@
             renderMobileAll();
         }
 
+        function updateMobileQuickDockVisibility() {
+            const bottomNav = document.getElementById('mobile-bottom-nav');
+            const quickWrap = document.getElementById('mobile-quick-dock-wrap');
+            const pencilBtn = document.getElementById('btn-mobile-pencil');
+            const showQuick = (mobileQuickMode && activeMobileTab === 'days' && mobileViewMode !== 'year' && !!currentCode);
+
+            if (bottomNav) bottomNav.classList.toggle('hidden', showQuick);
+            if (quickWrap) {
+                quickWrap.classList.toggle('hidden', !showQuick);
+                quickWrap.classList.toggle('flex', showQuick);
+            }
+            if (pencilBtn) {
+                const showPencil = (activeMobileTab === 'days' && mobileViewMode !== 'year' && !showQuick && !!currentCode);
+                pencilBtn.classList.toggle('hidden', !showPencil);
+            }
+            if (showQuick) renderMobileQuickDock();
+        }
+
         function toggleMobileAgendaFilter() {
             mobileAgendaOnlyFilled = !mobileAgendaOnlyFilled;
             renderMobileAgendaView();
         }
 
         function mobileNavigate(delta) {
-            const daysInCurr = new Date(currentYear, currentMonth + 1, 0).getDate();
             if (mobileViewMode === 'year') {
                 const targetY = Math.min(2035, Math.max(2026, currentYear + delta));
                 if (targetY !== currentYear) {
@@ -2141,7 +2563,6 @@
                 renderApp();
                 return;
             }
-            // month or agenda
             let newM = currentMonth + delta;
             let newY = currentYear;
             if (newM < 0) { newM = 11; newY--; }
@@ -2169,63 +2590,37 @@
             renderApp();
         }
 
-        function renderMobileAll(skipSelectedCard = false) {
+        function renderMobileAll() {
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             if (selectedMobileDay > daysInMonth) selectedMobileDay = daysInMonth;
             if (selectedMobileDay < 1) selectedMobileDay = 1;
 
-            // Aggiorna pulsanti vista
-            ['month', 'week', 'agenda', 'year'].forEach(m => {
+            const mHead = document.getElementById('ss-month-heading');
+            const yHead = document.getElementById('ss-year-heading');
+            if (mHead && yHead) {
+                if (mobileViewMode === 'year') {
+                    mHead.innerText = `${currentYear}`;
+                    yHead.innerText = 'Vista Annuale';
+                } else {
+                    mHead.innerText = MONTHS_FULL[currentMonth];
+                    yHead.innerText = `${currentYear}`;
+                }
+            }
+
+            ['year', 'month', 'week', 'agenda'].forEach(m => {
                 const btn = document.getElementById(`mview-btn-${m}`);
                 if (!btn) return;
                 if (m === mobileViewMode) {
-                    btn.className = 'py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-arma-gold text-slate-950 shadow-sm transition';
+                    btn.className = 'py-1.5 rounded-xl text-[11px] font-black bg-white dark:bg-arma-gold text-slate-950 shadow-xs transition';
                 } else {
-                    btn.className = 'py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider opacity-65 hover:opacity-100 transition';
+                    btn.className = 'py-1.5 rounded-xl text-[11px] font-bold opacity-60 hover:opacity-100 transition';
                 }
             });
 
-            // Aggiorna label navigazione
-            const navLabel = document.getElementById('mobile-nav-label');
-            if (navLabel) {
-                if (mobileViewMode === 'year') {
-                    navLabel.innerText = `Anno ${currentYear}`;
-                } else if (mobileViewMode === 'week') {
-                    const selDate = new Date(currentYear, currentMonth, selectedMobileDay);
-                    const mondayOffset = (selDate.getDay() + 6) % 7;
-                    const mon = new Date(currentYear, currentMonth, selectedMobileDay - mondayOffset);
-                    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
-                    navLabel.innerText = `${mon.getDate()} ${MONTHS[mon.getMonth()]} - ${sun.getDate()} ${MONTHS[sun.getMonth()]}`;
-                } else {
-                    navLabel.innerText = `${MONTHS[currentMonth]} ${currentYear}`;
-                }
-            }
-
-            // Toggle Quick Mode UI
-            const qBtn = document.getElementById('btn-mobile-quick-toggle');
-            const qLabel = document.getElementById('mobile-quick-toggle-label');
-            const qBar = document.getElementById('mobile-quick-bar');
-            if (qBtn && qLabel && qBar) {
-                if (mobileQuickMode && mobileViewMode !== 'year') {
-                    qBtn.className = 'px-2.5 h-8 rounded-xl bg-arma-gold text-slate-950 text-[10px] font-black flex items-center gap-1.5 shadow active:scale-95 transition flex-shrink-0';
-                    qLabel.innerText = 'Fine';
-                    qBar.classList.remove('hidden');
-                    qBar.classList.add('flex');
-                    renderMobilePresetBar();
-                } else {
-                    qBtn.className = 'px-2.5 h-8 rounded-xl border border-arma-gold/40 bg-arma-gold/10 text-amber-700 dark:text-arma-gold text-[10px] font-extrabold flex items-center gap-1.5 active:scale-95 transition flex-shrink-0';
-                    qLabel.innerText = 'Rapido';
-                    qBar.classList.add('hidden');
-                    qBar.classList.remove('flex');
-                }
-            }
-
-            // Mostra solo la vista attiva
             const vMonth = document.getElementById('mobile-view-month');
             const vWeek = document.getElementById('mobile-view-week');
             const vAgenda = document.getElementById('mobile-view-agenda');
             const vYear = document.getElementById('mobile-view-year');
-            const cardWrap = document.getElementById('mobile-selected-day-card');
 
             if (vMonth) vMonth.classList.toggle('hidden', mobileViewMode !== 'month');
             if (vWeek) {
@@ -2240,54 +2635,52 @@
                 vYear.classList.toggle('hidden', mobileViewMode !== 'year');
                 vYear.classList.toggle('grid', mobileViewMode === 'year');
             }
-            if (cardWrap) {
-                cardWrap.classList.toggle('hidden', mobileViewMode === 'year');
-            }
 
             if (mobileViewMode === 'month') renderMobileCalendarGrid();
             else if (mobileViewMode === 'week') renderMobileWeekView();
             else if (mobileViewMode === 'agenda') renderMobileAgendaView();
             else if (mobileViewMode === 'year') renderMobileYearView();
 
-            if (!skipSelectedCard && mobileViewMode !== 'year') {
-                renderMobileSelectedDayCard();
-            }
+            updateMobileQuickDockVisibility();
+            if (activeMobileTab === 'turni') renderMobileTurniPage();
+            if (activeMobileTab === 'impostazioni') renderMobileSettingsPage();
         }
 
-        function renderMobilePresetBar() {
-            const container = document.getElementById('mobile-preset-pills');
-            const targetLabel = document.getElementById('mobile-quick-target-label');
-            if (targetLabel) {
+        function renderMobileQuickDock() {
+            const dock = document.getElementById('mobile-preset-dock');
+            const pill = document.getElementById('mobile-quick-target-pill');
+            if (pill) {
                 const dObj = new Date(currentYear, currentMonth, selectedMobileDay);
-                const dNames = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
-                targetLabel.innerText = `${dNames[dObj.getDay()]} ${selectedMobileDay} ${MONTHS[currentMonth]} — tocca per inserire`;
+                const dShort = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+                pill.innerText = `${dShort[dObj.getDay()]} ${selectedMobileDay} ${MONTHS[currentMonth]} • Tocca per inserire`;
             }
-            if (!container) return;
+            if (!dock) return;
 
             const presets = getPresets();
             let html = presets.map(p => `
-                <button type="button" onclick="applyPresetToMobileDay('${p.id}')"
-                    style="background:${p.color}; color:${p.textColor || '#FFFFFF'};"
-                    class="px-3 py-1.5 rounded-xl font-black text-xs shadow-sm active:scale-90 transition flex flex-col items-center justify-center min-w-[48px] flex-shrink-0 leading-tight">
-                    <span>${p.label}</span>
-                    ${(p.start && p.end) ? `<span class="text-[8px] font-semibold opacity-90 font-mono">${p.start.slice(0,5)}</span>` : ''}
+                <button type="button" onclick="applyPresetToMobileDay('${p.id}')" class="flex flex-col items-center gap-1 min-w-[56px] flex-shrink-0 active:scale-90 transition">
+                    <span style="background:${p.color}; color:${getContrastTextColor(p.color)};" class="w-10 h-10 rounded-full flex items-center justify-center shadow-md">
+                        <i class="fa-solid ${p.icon || 'fa-calendar-day'} text-sm"></i>
+                    </span>
+                    <span class="text-[10px] font-semibold text-white truncate max-w-[60px]">${p.label}</span>
                 </button>
             `).join('');
 
             html += `
-                <button type="button" onclick="applyPresetToMobileDay('__CLEAR__')"
-                    class="px-3 py-1.5 rounded-xl bg-slate-700 text-white font-bold text-xs shadow-sm active:scale-90 transition flex flex-col items-center justify-center min-w-[48px] flex-shrink-0 leading-tight" title="Svuota giorno">
-                    <i class="fa-solid fa-eraser text-xs"></i>
-                    <span class="text-[8px] opacity-85">Pulisci</span>
+                <button type="button" onclick="applyPresetToMobileDay('__CLEAR__')" class="flex flex-col items-center gap-1 min-w-[56px] flex-shrink-0 active:scale-90 transition">
+                    <span class="w-10 h-10 rounded-full bg-slate-600 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-eraser text-sm"></i>
+                    </span>
+                    <span class="text-[10px] font-semibold text-slate-300">Pulisci</span>
                 </button>
             `;
-            container.innerHTML = html;
+            dock.innerHTML = html;
         }
 
         function applyPresetToMobileDay(presetId) {
             if (!currentCode) return;
             if (!checkMandatoryFields()) {
-                showToast("Completa Grado, Nome e Sede prima di compilare");
+                showToast("Completa Grado, Nome e Sede nelle Impostazioni");
                 return;
             }
             const day = selectedMobileDay;
@@ -2298,19 +2691,15 @@
             } else {
                 const preset = getPresets().find(p => p.id === presetId);
                 if (!preset) return;
-
                 const clearRestShifts = ['RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'L104'];
                 const dObj = shiftData[currentMonth][day] || getEmptyDay();
 
                 dObj.shift = preset.shift;
-                dObj.presetLabel = preset.label !== preset.shift ? preset.label : '';
+                dObj.presetLabel = preset.label;
                 dObj.presetColor = preset.color || '';
-                dObj.presetTextColor = preset.textColor || '';
 
                 if (preset.shift === 'SSE' || clearRestShifts.includes(preset.shift)) {
-                    dObj.start = '';
-                    dObj.end = '';
-                    dObj.mos = false;
+                    dObj.start = ''; dObj.end = ''; dObj.mos = false;
                     dObj.str1_start = ''; dObj.str1_end = '';
                     dObj.str2_start = ''; dObj.str2_end = '';
                     dObj.str3_start = ''; dObj.str3_end = '';
@@ -2333,19 +2722,26 @@
                 shiftData[currentMonth][day] = dObj;
             }
 
-            // Aggiorna la riga desktop corrispondente, riepiloghi e licenze
             updateSingleDayRow(day);
             updateSummaryAndChart();
             renderLicenzeBox();
             triggerSave();
 
-            // Auto-avanzamento al giorno successivo (stile Supershift)
             if (selectedMobileDay < daysInMonth) {
                 selectedMobileDay++;
             } else {
                 showToast("Fine mese raggiunta!");
             }
             renderMobileAll();
+        }
+
+        function handleMobileDayTap(day) {
+            selectedMobileDay = day;
+            if (mobileQuickMode) {
+                renderMobileAll();
+            } else {
+                openMobileDayModal(day);
+            }
         }
 
         function renderMobileCalendarGrid() {
@@ -2355,51 +2751,85 @@
 
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             const firstDayIndex = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
+            const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
             const now = new Date();
             const isRealCurrMonth = (now.getFullYear() === currentYear && now.getMonth() === currentMonth);
 
-            for (let i = 0; i < firstDayIndex; i++) {
+            // Giorni finali mese precedente (sbaditi come Supershift)
+            for (let i = firstDayIndex - 1; i >= 0; i--) {
+                const prevDayNum = prevMonthDays - i;
+                const dObj = new Date(currentYear, currentMonth - 1, prevDayNum);
+                const wkHtml = (i === firstDayIndex - 1) ? `<span class="absolute top-1 left-1 text-[8px] opacity-35 font-mono">${getISOWeekNumber(dObj)}</span>` : '';
                 const emptyCell = document.createElement('div');
-                emptyCell.className = 'mobile-cal-cell opacity-20';
+                emptyCell.className = 'ss-grid-cell opacity-30 pointer-events-none';
+                emptyCell.innerHTML = `${wkHtml}<span class="text-xs font-semibold text-center mt-0.5">${prevDayNum}</span>`;
                 grid.appendChild(emptyCell);
             }
 
             for (let day = 1; day <= daysInMonth; day++) {
+                const dateObj = new Date(currentYear, currentMonth, day);
+                const dow = dateObj.getDay();
+                const isMonday = (dow === 1);
+                const isWeekend = (dow === 0 || dow === 6);
                 const isHol = isHoliday(currentYear, currentMonth, day);
                 const isToday = isRealCurrMonth && (day === now.getDate());
+                const isSelectedRapid = mobileQuickMode && (day === selectedMobileDay);
                 const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
-                const isSelected = (day === selectedMobileDay);
                 const res = calcDayLogic(dayData);
                 const hasNote = !!(dayData.note && dayData.note.trim());
-                const hasOt = res.otMins > 0;
 
                 const cell = document.createElement('div');
-                cell.className = `mobile-cal-cell inner-box ${isSelected ? 'selected' : ''} ${isToday ? 'is-today' : ''}`;
-                cell.onclick = () => {
-                    selectedMobileDay = day;
-                    renderMobileAll();
-                };
+                let bgCls = '';
+                if (isToday) bgCls = 'ss-today-cell';
+                else if (isHol && dow !== 0) bgCls = 'ss-holiday-bg';
+                else if (isWeekend) bgCls = 'ss-weekend-bg';
 
-                let shiftBadgeHtml = '';
+                cell.className = `ss-grid-cell ${bgCls} ${isSelectedRapid ? 'ss-selected-rapid' : ''}`;
+                cell.onclick = () => handleMobileDayTap(day);
+
+                const wkHtml = isMonday ? `<span class="absolute top-1 left-1 text-[8px] opacity-40 font-mono">${getISOWeekNumber(dateObj)}</span>` : '';
+
+                let shiftPillHtml = '';
                 if (dayData.shift) {
                     const st = getShiftBadgeStyle(dayData);
-                    shiftBadgeHtml = `<span style="background:${st.bg}; color:${st.text};" class="text-[9px] px-1 py-0.2 rounded font-mono font-black leading-tight mt-0.5 max-w-full truncate">${st.label}</span>`;
+                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="w-full text-center text-[9.5px] font-bold px-0.5 py-[2px] rounded-[4px] truncate leading-tight mt-1 shadow-2xs">${st.label}</div>`;
                 }
 
-                let dotsHtml = '';
-                if (hasNote || hasOt) {
-                    dotsHtml = `<div class="flex items-center gap-0.5 mt-auto pt-0.5">
-                        ${hasOt ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' : ''}
-                        ${hasNote ? '<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>' : ''}
+                let otLineHtml = '';
+                if (res.otMins > 0) {
+                    const otH = (res.otMins / 60);
+                    const otLabel = Number.isInteger(otH) ? `${otH}` : formatTime(res.otMins);
+                    otLineHtml = `<div class="flex items-center gap-0.5 mt-1 px-0.5 text-[9px] font-semibold opacity-80 leading-none">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-arma-gold flex-shrink-0"></span>
+                        <span class="truncate font-mono">${otLabel}</span>
                     </div>`;
                 }
 
+                let noteBadgeHtml = '';
+                if (hasNote) {
+                    noteBadgeHtml = `<div class="w-full text-center text-[8.5px] font-bold px-0.5 py-[1.5px] rounded-[4px] bg-purple-600 text-white truncate leading-tight mt-0.5">${dayData.note}</div>`;
+                }
+
                 cell.innerHTML = `
-                    <span class="text-xs font-bold leading-tight ${isHol ? 'text-red-500' : (isToday ? 'text-amber-500 font-black' : '')}">${day}</span>
-                    ${shiftBadgeHtml}
-                    ${dotsHtml}
+                    ${wkHtml}
+                    <span class="text-[13px] font-bold text-center leading-tight mt-0.5 ${!isToday && isHol ? 'text-red-500' : ''}">${day}</span>
+                    ${shiftPillHtml}
+                    ${otLineHtml}
+                    ${noteBadgeHtml}
                 `;
                 grid.appendChild(cell);
+            }
+
+            // Completamento ultima settimana con giorni mese successivo
+            const totalCells = firstDayIndex + daysInMonth;
+            const remainder = totalCells % 7;
+            if (remainder !== 0) {
+                for (let n = 1; n <= (7 - remainder); n++) {
+                    const nextCell = document.createElement('div');
+                    nextCell.className = 'ss-grid-cell opacity-30 pointer-events-none';
+                    nextCell.innerHTML = `<span class="text-xs font-semibold text-center mt-0.5">${n}</span>`;
+                    grid.appendChild(nextCell);
+                }
             }
         }
 
@@ -2418,34 +2848,34 @@
                 const m = dObj.getMonth();
                 const d = dObj.getDate();
                 const isSameMonth = (y === currentYear && m === currentMonth);
-                const isSelected = isSameMonth && (d === selectedMobileDay);
+                const isSelectedRapid = mobileQuickMode && isSameMonth && (d === selectedMobileDay);
                 const isHol = (y >= 2026 && y <= 2035) ? isHoliday(y, m, d) : (dObj.getDay() === 0);
                 const dayData = (allData[y] && allData[y][m] && allData[y][m][d]) ? allData[y][m][d] : getEmptyDay();
                 const res = calcDayLogic(dayData);
                 const st = getShiftBadgeStyle(dayData);
 
                 html += `
-                    <div onclick="selectMobileDate(${y}, ${m}, ${d})" class="inner-box rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer transition ${isSelected ? 'border-2 border-arma-gold bg-arma-gold/10' : ''} ${!isSameMonth ? 'opacity-55' : ''}">
-                        <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                            <div class="w-10 text-center flex-shrink-0">
-                                <span class="block text-[9px] uppercase font-bold ${isHol ? 'text-red-500' : 'opacity-65'}">${daysShort[dObj.getDay()]}</span>
-                                <span class="text-base font-black leading-none ${isHol ? 'text-red-500' : 'text-amber-600 dark:text-arma-gold'}">${d}</span>
+                    <div onclick="selectMobileDateAndOpen(${y}, ${m}, ${d})" class="mobile-surface border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-xs cursor-pointer active:scale-[0.99] transition ${isSelectedRapid ? 'ring-2 ring-blue-500 dark:ring-arma-gold' : ''} ${!isSameMonth ? 'opacity-55' : ''}">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="w-9 text-center flex-shrink-0">
+                                <span class="block text-[10px] uppercase font-bold ${isHol ? 'text-red-500' : 'opacity-55'}">${daysShort[dObj.getDay()]}</span>
+                                <span class="text-lg font-black leading-none ${isHol ? 'text-red-500' : ''}">${d}</span>
                             </div>
                             ${dayData.shift
-                                ? `<span style="background:${st.bg}; color:${st.text};" class="px-2 py-1 rounded-lg font-mono font-black text-xs min-w-[38px] text-center flex-shrink-0">${st.label}</span>`
-                                : `<span class="px-2 py-1 rounded-lg bg-gray-500/15 opacity-45 font-mono text-[10px] min-w-[38px] text-center flex-shrink-0">-</span>`
+                                ? `<span style="background:${st.bg}; color:${st.text};" class="px-2.5 py-1 rounded-xl font-bold text-xs min-w-[60px] text-center flex-shrink-0 shadow-2xs">${st.label}</span>`
+                                : `<span class="px-2.5 py-1 rounded-xl bg-gray-500/10 opacity-45 font-bold text-xs min-w-[60px] text-center flex-shrink-0">—</span>`
                             }
                             <div class="flex flex-col min-w-0 flex-1">
                                 <div class="text-xs font-bold font-mono flex items-center gap-1.5">
-                                    <span>${(dayData.start && dayData.end) ? `${dayData.start} - ${dayData.end}` : (dayData.shift ? 'Giornata intera' : 'Nessun turno')}</span>
-                                    ${dayData.mos ? '<span class="text-[8px] px-1 rounded bg-arma-gold/25 text-amber-600 dark:text-arma-gold font-extrabold">MOS</span>' : ''}
+                                    <span>${(dayData.start && dayData.end) ? `${dayData.start} - ${dayData.end}` : (dayData.shift ? 'Tutto il giorno' : 'Libero')}</span>
+                                    ${dayData.mos ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-arma-gold font-extrabold">MOS</span>' : ''}
                                 </div>
-                                ${dayData.note ? `<span class="text-[10px] italic opacity-75 truncate">${dayData.note}</span>` : ''}
+                                ${dayData.note ? `<span class="text-[11px] opacity-65 truncate mt-0.5">${dayData.note}</span>` : ''}
                             </div>
                         </div>
                         <div class="text-right flex-shrink-0">
-                            ${res.otMins ? `<span class="text-[10px] font-black font-mono text-amber-600 dark:text-arma-gold block">+${formatTime(res.otMins)}</span>` : ''}
-                            ${res.ordMins ? `<span class="text-[9px] font-mono opacity-60 block">${formatTime(res.ordMins)}</span>` : ''}
+                            ${res.otMins ? `<span class="text-xs font-black font-mono text-amber-600 dark:text-arma-gold block">+${formatTime(res.otMins)}</span>` : ''}
+                            ${res.ordMins ? `<span class="text-[10px] font-mono opacity-55 block">${formatTime(res.ordMins)}</span>` : ''}
                         </div>
                     </div>
                 `;
@@ -2456,9 +2886,7 @@
         function renderMobileAgendaView() {
             const list = document.getElementById('mobile-agenda-list');
             const filterBtn = document.getElementById('btn-agenda-filter');
-            if (filterBtn) {
-                filterBtn.innerText = `Solo compilati: ${mobileAgendaOnlyFilled ? 'ON' : 'OFF'}`;
-            }
+            if (filterBtn) filterBtn.innerText = `Solo compilati: ${mobileAgendaOnlyFilled ? 'ON' : 'OFF'}`;
             if (!list) return;
 
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -2472,29 +2900,29 @@
 
                 const dObj = new Date(currentYear, currentMonth, day);
                 const isHol = isHoliday(currentYear, currentMonth, day);
-                const isSelected = (day === selectedMobileDay);
+                const isSelectedRapid = mobileQuickMode && (day === selectedMobileDay);
                 const res = calcDayLogic(dayData);
                 const st = getShiftBadgeStyle(dayData);
 
                 html += `
-                    <div onclick="selectedMobileDay=${day}; renderMobileAll();" class="inner-box rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 cursor-pointer ${isSelected ? 'border-2 border-arma-gold bg-arma-gold/10' : ''}">
-                        <div class="flex items-center gap-2 min-w-0 flex-1">
-                            <span class="w-12 text-xs font-black flex-shrink-0 ${isHol ? 'text-red-500' : ''}">${day} <span class="text-[9px] uppercase opacity-70">${daysShort[dObj.getDay()]}</span></span>
+                    <div onclick="handleMobileDayTap(${day})" class="mobile-surface border rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-xs cursor-pointer ${isSelectedRapid ? 'ring-2 ring-blue-500 dark:ring-arma-gold' : ''}">
+                        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                            <span class="w-12 text-xs font-black flex-shrink-0 ${isHol ? 'text-red-500' : ''}">${day} <span class="text-[10px] uppercase opacity-60">${daysShort[dObj.getDay()]}</span></span>
                             ${dayData.shift
-                                ? `<span style="background:${st.bg}; color:${st.text};" class="px-1.5 py-0.5 rounded font-mono font-black text-[10px] min-w-[32px] text-center flex-shrink-0">${st.label}</span>`
-                                : `<span class="text-[10px] opacity-30 min-w-[32px] text-center flex-shrink-0">—</span>`
+                                ? `<span style="background:${st.bg}; color:${st.text};" class="px-2 py-0.5 rounded-lg font-bold text-[11px] min-w-[54px] text-center flex-shrink-0">${st.label}</span>`
+                                : `<span class="text-xs opacity-30 min-w-[54px] text-center flex-shrink-0">—</span>`
                             }
                             <div class="flex flex-col min-w-0 flex-1">
-                                <span class="text-[11px] font-mono font-semibold truncate">${(dayData.start && dayData.end) ? `${dayData.start}-${dayData.end}${dayData.mos ? ' (MOS)' : ''}` : ''}</span>
-                                ${dayData.note ? `<span class="text-[10px] text-amber-700 dark:text-amber-300 italic truncate">${dayData.note}</span>` : ''}
+                                <span class="text-xs font-mono font-semibold truncate">${(dayData.start && dayData.end) ? `${dayData.start}-${dayData.end}${dayData.mos ? ' (MOS)' : ''}` : ''}</span>
+                                ${dayData.note ? `<span class="text-[11px] opacity-65 italic truncate">${dayData.note}</span>` : ''}
                             </div>
                         </div>
-                        ${res.otMins ? `<span class="text-[10px] font-black font-mono text-amber-600 dark:text-arma-gold flex-shrink-0">+${formatTime(res.otMins)}</span>` : ''}
+                        ${res.otMins ? `<span class="text-xs font-black font-mono text-amber-600 dark:text-arma-gold flex-shrink-0">+${formatTime(res.otMins)}</span>` : ''}
                     </div>
                 `;
             }
 
-            list.innerHTML = html || '<p class="text-xs opacity-50 italic text-center py-4">Nessun giorno compilato in questo mese.</p>';
+            list.innerHTML = html || '<p class="text-xs opacity-50 italic text-center py-6">Nessun giorno compilato in questo mese.</p>';
         }
 
         function renderMobileYearView() {
@@ -2512,7 +2940,7 @@
                     const dData = (shiftData && shiftData[m] && shiftData[m][d]) ? shiftData[m][d] : null;
                     const isHol = isHoliday(currentYear, m, d);
                     let cellStyle = '';
-                    let textCls = isHol ? 'text-red-500 font-bold' : 'opacity-70';
+                    let textCls = isHol ? 'text-red-500 font-bold' : 'opacity-65';
                     if (dData && dData.shift) {
                         const st = getShiftBadgeStyle(dData);
                         cellStyle = `background:${st.bg}; color:${st.text};`;
@@ -2523,10 +2951,10 @@
 
                 const isCurrM = (m === currentMonth);
                 html += `
-                    <div onclick="currentMonth=${m}; selectedMobileDay=1; mobileViewMode='month'; renderApp();" class="inner-box rounded-xl p-2 cursor-pointer transition ${isCurrM ? 'border-2 border-arma-gold' : 'hover:border-arma-gold/50'}">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="text-[11px] font-black uppercase ${isCurrM ? 'text-amber-600 dark:text-arma-gold' : ''}">${MONTHS[m]}</span>
-                            <span class="text-[9px] font-mono opacity-60">${formatTime(calcTotals(m).totalOt)} str</span>
+                    <div onclick="currentMonth=${m}; selectedMobileDay=1; mobileViewMode='month'; renderApp();" class="mobile-surface border rounded-2xl p-2.5 cursor-pointer shadow-xs transition ${isCurrM ? 'ring-2 ring-slate-900 dark:ring-arma-gold' : ''}">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-black uppercase">${MONTHS[m]}</span>
+                            <span class="text-[9px] font-mono opacity-55">${formatTime(calcTotals(m).totalOt)} str</span>
                         </div>
                         <div class="grid grid-cols-7 gap-0.5">
                             ${miniCells}
@@ -2537,7 +2965,7 @@
             container.innerHTML = html;
         }
 
-        function selectMobileDate(y, m, d) {
+        function selectMobileDateAndOpen(y, m, d) {
             if (y < 2026 || y > 2035) return;
             const changedYear = (y !== currentYear);
             const changedMonth = (m !== currentMonth);
@@ -2550,22 +2978,251 @@
                 initYearData(currentYear);
             }
             if (changedYear || changedMonth) renderApp();
-            else renderMobileAll();
+            handleMobileDayTap(d);
         }
 
         /* =========================================================
-           MODAL GESTIONE TURNI PREDEFINITI (PRESET)
+           MODAL DETTAGLIO GIORNO MOBILE (Stile Supershift)
            ========================================================= */
-        function openPresetModal() {
+        function openMobileDayModal(day) {
+            if (!currentCode) return;
+            if (!checkMandatoryFields()) {
+                showToast("Completa Grado, Nome e Sede nelle Impostazioni");
+                switchMobileTab('impostazioni');
+                return;
+            }
+            mobileModalOpenDay = day;
+            renderMobileDayModalContent(day);
+            const modal = document.getElementById('mobile-day-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeMobileDayModal() {
+            mobileModalOpenDay = null;
+            const modal = document.getElementById('mobile-day-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function clearMobileDayFromModal(day) {
+            if (!currentCode) return;
+            shiftData[currentMonth][day] = getEmptyDay();
+            renderDaysTable();
+            renderMobileAll();
+            updateSummaryAndChart();
+            renderLicenzeBox();
+            triggerSave();
+            closeMobileDayModal();
+            showToast("Giorno svuotato");
+        }
+
+        function renderMobileDayModalContent(day) {
+            const container = document.getElementById('mobile-day-modal-content');
+            if (!container) return;
+
+            const dateObj = new Date(currentYear, currentMonth, day);
+            const daysShort = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+            const dateHeaderStr = `${daysShort[dateObj.getDay()]} ${day.toString().padStart(2, '0')} ${MONTHS[currentMonth].toLowerCase()}`;
+            const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
+            const res = calcDayLogic(dayData);
+            const allowedShifts = getAvailableShiftTypes(dayData.shift);
+            const totMins = res.ordMins + res.otMins;
+            const durLabel = totMins > 0 ? `${Math.floor(totMins/60)}h ${(totMins%60).toString().padStart(2,'0')}m` : '0h 00m';
+
+            container.innerHTML = `
+                <div class="bg-slate-200/90 dark:bg-arma-navy px-4 py-3 flex items-center justify-between border-b border-gray-500/15">
+                    <span class="text-sm font-black capitalize">${dateHeaderStr} ${currentYear}</span>
+                    <div class="flex items-center gap-2 text-xs font-mono font-bold">
+                        <span>${durLabel}</span>
+                        ${res.otMins > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-arma-gold">+${formatTime(res.otMins)} str</span>` : ''}
+                    </div>
+                </div>
+
+                <div class="divide-y divide-gray-500/15 text-xs">
+                    <!-- Turno -->
+                    <div class="px-4 py-3 flex items-center justify-between gap-3">
+                        <span class="font-bold opacity-70">Turno</span>
+                        <select class="input-box font-extrabold text-right !py-1.5 !px-3 min-w-[120px]" data-field="shift" data-day="${day}">
+                            ${allowedShifts.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '— Seleziona —' : s}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    ${['RRS', 'RRF'].includes(dayData.shift) ? `
+                    <div class="px-4 py-3 flex items-center justify-between gap-3">
+                        <span class="font-bold opacity-70">Associa Riposo</span>
+                        <select class="input-box font-bold text-purple-600 dark:text-purple-300 !py-1.5 !px-2.5 max-w-[190px]" data-field="linked_rest" data-day="${day}">
+                            <option value="">— Associa —</option>
+                            ${generateRestOptions(currentYear, currentMonth, day, dayData.linked_rest, dayData.shift === 'RRS' ? 'RS' : 'RF')}
+                        </select>
+                    </div>` : ''}
+
+                    ${dayData.shift === 'LO' ? `
+                    <div class="px-4 py-3 flex items-center justify-between gap-3">
+                        <span class="font-bold opacity-70">Anno Licenza</span>
+                        <select class="input-box font-bold text-purple-600 dark:text-purple-300 !py-1.5 !px-2.5" data-field="linked_lo" data-day="${day}">
+                            ${getLoDropdownOptionsHtml(dayData.linked_lo)}
+                        </select>
+                    </div>` : ''}
+
+                    <!-- Orario Inizio -->
+                    <div class="px-4 py-3 flex items-center justify-between gap-3">
+                        <span class="font-bold opacity-70">Inizio Turno</span>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-24 !py-1.5 text-sm" data-field="start" data-day="${day}" data-next="end" value="${dayData.start}">
+                    </div>
+
+                    <!-- Orario Fine -->
+                    <div class="px-4 py-3 flex items-center justify-between gap-3">
+                        <span class="font-bold opacity-70">Fine Turno</span>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-24 !py-1.5 text-sm" data-field="end" data-day="${day}" value="${dayData.end}">
+                    </div>
+
+                    <!-- MOS -->
+                    <div class="px-4 py-3 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="font-bold opacity-75 block">Decurtazione MOS</span>
+                            <span class="text-[10px] opacity-50">-30 min dallo straordinario</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" data-field="mos" data-day="${day}" ${dayData.mos ? 'checked' : ''}>
+                            <div class="w-10 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer peer-checked:bg-arma-gold relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow after:transition-all peer-checked:after:translate-x-4"></div>
+                        </label>
+                    </div>
+
+                    <!-- Straordinari 1-4 -->
+                    <div class="px-4 py-3 flex flex-col gap-2">
+                        <span class="font-bold opacity-70">Fasce Straordinario</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="inner-box rounded-xl px-2 py-1.5 flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold text-amber-600 dark:text-amber-500">Str.1</span>
+                                <div class="flex items-center gap-0.5">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str1_start" data-day="${day}" data-next="str1_end" value="${dayData.str1_start}">
+                                    <span class="opacity-40">-</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str1_end" data-day="${day}" value="${dayData.str1_end}">
+                                </div>
+                            </div>
+                            <div class="inner-box rounded-xl px-2 py-1.5 flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-500">Str.2</span>
+                                <div class="flex items-center gap-0.5">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str2_start" data-day="${day}" data-next="str2_end" value="${dayData.str2_start}">
+                                    <span class="opacity-40">-</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str2_end" data-day="${day}" value="${dayData.str2_end}">
+                                </div>
+                            </div>
+                            <div class="inner-box rounded-xl px-2 py-1.5 flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400">Str.3</span>
+                                <div class="flex items-center gap-0.5">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str3_start" data-day="${day}" data-next="str3_end" value="${dayData.str3_start}">
+                                    <span class="opacity-40">-</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str3_end" data-day="${day}" value="${dayData.str3_end}">
+                                </div>
+                            </div>
+                            <div class="inner-box rounded-xl px-2 py-1.5 flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold text-pink-600 dark:text-pink-400">Str.4</span>
+                                <div class="flex items-center gap-0.5">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str4_start" data-day="${day}" data-next="str4_end" value="${dayData.str4_start}">
+                                    <span class="opacity-40">-</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[48px] !p-0.5 !text-[11px]" data-field="str4_end" data-day="${day}" value="${dayData.str4_end}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Note -->
+                    <div class="px-4 py-3">
+                        <input type="text" class="w-full note-box !py-2 !px-3 text-xs font-medium" placeholder="Note servizio o promemoria..." data-field="note" data-day="${day}" value="${dayData.note || ''}">
+                    </div>
+
+                    <!-- Azione pulisci giorno -->
+                    <div class="px-4 py-2.5 flex items-center justify-between">
+                        <span class="text-[11px] font-mono opacity-60">Ord: ${formatTime(res.ordMins)} • Str: ${formatTime(res.otMins)}</span>
+                        <button type="button" onclick="clearMobileDayFromModal(${day})" class="px-3 py-1.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 font-bold text-xs flex items-center gap-1.5">
+                            <i class="fa-regular fa-trash-can"></i> Pulisci
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            attachInputListeners();
+        }
+
+        /* =========================================================
+           TAB 3: PAGINA TURNI / MODELLI & MODAL EDITOR PRESET
+           ========================================================= */
+        function renderMobileTurniPage() {
+            const list = document.getElementById('mobile-turni-list');
+            if (!list) return;
+            const presets = getPresets().filter(p => !p.dynamic);
+
+            list.innerHTML = presets.map(p => {
+                const dur = (p.start && p.end) ? calcDuration(p.start, p.end) : 0;
+                const sub = (p.start && p.end)
+                    ? `${p.start} - ${p.end} • ${Math.floor(dur/60)}h${dur%60 ? ' '+(dur%60)+'m' : ''}${p.mos ? ' • MOS' : ''}`
+                    : `Tutto il giorno (${p.shift})`;
+
+                return `
+                    <button type="button" onclick="openPresetModal('${p.id}')" class="w-full px-4 py-3 flex items-center justify-between gap-3 active:bg-gray-500/10 transition text-left">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span style="background:${p.color}; color:${getContrastTextColor(p.color)};" class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-xs">
+                                <i class="fa-solid ${p.icon || 'fa-calendar-day'} text-sm"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <span class="block text-sm font-bold leading-tight truncate">${p.label}</span>
+                                <span class="block text-xs opacity-55 font-medium mt-0.5 truncate">${sub}</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-35 flex-shrink-0"></i>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function openPresetModal(editId = '') {
             if (!currentCode) return;
             const modal = document.getElementById('preset-modal');
+            const title = document.getElementById('preset-modal-title');
+            const editInput = document.getElementById('preset-edit-id');
+            const labelEl = document.getElementById('preset-label-input');
             const shiftSelect = document.getElementById('preset-shift-select');
+            const startEl = document.getElementById('preset-start-input');
+            const endEl = document.getElementById('preset-end-input');
+            const mosEl = document.getElementById('preset-mos-input');
+            const delBtn = document.getElementById('btn-delete-preset-modal');
+            const colorInput = document.getElementById('preset-custom-color');
+
             if (shiftSelect) {
                 const allowed = getAvailableShiftTypes().filter(s => s !== '');
                 shiftSelect.innerHTML = allowed.map(s => `<option value="${s}">${s}</option>`).join('');
             }
-            renderPresetColorPicker();
-            renderPresetModalList();
+
+            if (editId) {
+                const p = getPresets().find(x => x.id === editId);
+                if (p) {
+                    if (title) title.innerHTML = '<i class="fa-solid fa-pen"></i> Modifica Turno';
+                    if (editInput) editInput.value = p.id;
+                    if (labelEl) labelEl.value = p.label || '';
+                    if (shiftSelect) shiftSelect.value = p.shift || 'M';
+                    if (startEl) startEl.value = p.start || '';
+                    if (endEl) endEl.value = p.end || '';
+                    if (mosEl) mosEl.checked = !!p.mos;
+                    selectedPresetColor = p.color || '#38BDF8';
+                    selectedPresetIcon = p.icon || 'fa-sun';
+                    if (colorInput) colorInput.value = selectedPresetColor;
+                    if (delBtn) delBtn.classList.remove('hidden');
+                }
+            } else {
+                if (title) title.innerHTML = '<i class="fa-solid fa-layer-group"></i> Nuovo Turno Predefinito';
+                if (editInput) editInput.value = '';
+                if (labelEl) labelEl.value = '';
+                if (shiftSelect) shiftSelect.value = 'M';
+                if (startEl) startEl.value = '08:00';
+                if (endEl) endEl.value = '14:00';
+                if (mosEl) mosEl.checked = false;
+                selectedPresetColor = '#38BDF8';
+                selectedPresetIcon = 'fa-sun';
+                if (colorInput) colorInput.value = selectedPresetColor;
+                if (delBtn) delBtn.classList.add('hidden');
+            }
+
+            renderPresetPickers();
             if (modal) modal.classList.remove('hidden');
         }
 
@@ -2574,219 +3231,126 @@
             if (modal) modal.classList.add('hidden');
         }
 
-        function renderPresetColorPicker() {
-            const wrap = document.getElementById('preset-color-picker');
-            if (!wrap) return;
-            wrap.innerHTML = PRESET_COLOR_PALETTE.map(c => `
-                <button type="button" onclick="selectedPresetColor='${c.hex}'; renderPresetColorPicker();"
-                    style="background:${c.hex};"
-                    class="w-6 h-6 rounded-full transition ${selectedPresetColor === c.hex ? 'ring-2 ring-offset-2 ring-arma-gold scale-110' : 'opacity-75 hover:opacity-100'}"
-                    title="${c.name}"></button>
-            `).join('');
+        function selectCustomHexColor(hex) {
+            selectedPresetColor = hex;
+            renderPresetPickers();
         }
 
-        function renderPresetModalList() {
-            const listEl = document.getElementById('preset-modal-list');
-            if (!listEl) return;
-            const presets = getPresets().filter(p => !p.dynamic);
-            listEl.innerHTML = presets.map(p => `
-                <div class="inner-box px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span style="background:${p.color}; color:${p.textColor || '#FFFFFF'};" class="px-2 py-0.5 rounded-lg font-mono font-black text-xs min-w-[38px] text-center">${p.label}</span>
-                        <div class="text-[11px] truncate">
-                            <span class="font-bold">Cat: ${p.shift}</span>
-                            ${(p.start && p.end) ? `<span class="opacity-70 font-mono ml-1">${p.start}-${p.end}</span>` : ''}
-                            ${p.mos ? '<span class="text-[9px] ml-1 text-amber-600 dark:text-arma-gold font-bold">MOS</span>' : ''}
-                        </div>
-                    </div>
-                    <button type="button" onclick="deleteCustomPreset('${p.id}')" class="text-red-500 hover:text-red-400 px-1.5 py-0.5 text-sm font-bold" title="Elimina">&times;</button>
-                </div>
-            `).join('');
+        function renderPresetPickers() {
+            const iconWrap = document.getElementById('preset-icon-picker');
+            const colorWrap = document.getElementById('preset-color-picker');
+
+            if (iconWrap) {
+                iconWrap.innerHTML = PRESET_ICONS.map(ic => `
+                    <button type="button" onclick="selectedPresetIcon='${ic}'; renderPresetPickers();"
+                        style="${selectedPresetIcon === ic ? `background:${selectedPresetColor}; color:${getContrastTextColor(selectedPresetColor)};` : ''}"
+                        class="w-8 h-8 rounded-full flex items-center justify-center transition ${selectedPresetIcon === ic ? 'scale-110 shadow' : 'inner-box opacity-65'}">
+                        <i class="fa-solid ${ic} text-xs"></i>
+                    </button>
+                `).join('');
+            }
+            if (colorWrap) {
+                colorWrap.innerHTML = PRESET_COLORS.map(hex => `
+                    <button type="button" onclick="selectedPresetColor='${hex}'; document.getElementById('preset-custom-color').value='${hex}'; renderPresetPickers();"
+                        style="background:${hex};"
+                        class="w-6 h-6 rounded-full transition ${selectedPresetColor.toLowerCase() === hex.toLowerCase() ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-arma-gold scale-110' : 'opacity-80'}"></button>
+                `).join('');
+            }
         }
 
-        function addCustomPreset() {
+        function savePresetFromModal() {
             if (!currentCode) return;
-            const labelEl = document.getElementById('preset-label-input');
-            const shiftEl = document.getElementById('preset-shift-select');
-            const startEl = document.getElementById('preset-start-input');
-            const endEl = document.getElementById('preset-end-input');
-            const mosEl = document.getElementById('preset-mos-input');
-
-            const shift = shiftEl ? shiftEl.value : 'M';
-            const label = ((labelEl ? labelEl.value : '').trim() || shift).toUpperCase().slice(0, 6);
-            const start = cleanTimeFormat(startEl ? startEl.value : '');
-            const end = cleanTimeFormat(endEl ? endEl.value : '');
-            const mos = mosEl ? mosEl.checked : false;
-            const colorObj = PRESET_COLOR_PALETTE.find(c => c.hex === selectedPresetColor) || PRESET_COLOR_PALETTE[0];
+            const editId = document.getElementById('preset-edit-id')?.value || '';
+            const shift = document.getElementById('preset-shift-select')?.value || 'M';
+            const rawLabel = (document.getElementById('preset-label-input')?.value || '').trim();
+            const label = (rawLabel || shift).slice(0, 12);
+            const start = cleanTimeFormat(document.getElementById('preset-start-input')?.value || '');
+            const end = cleanTimeFormat(document.getElementById('preset-end-input')?.value || '');
+            const mos = !!document.getElementById('preset-mos-input')?.checked;
 
             if (!allData.config) allData.config = {};
             if (!Array.isArray(allData.config.presets) || allData.config.presets.length === 0) {
                 allData.config.presets = getDefaultPresets();
             }
 
-            allData.config.presets.push({
-                id: 'usr_' + Date.now(),
-                label,
-                shift,
-                start,
-                end,
-                mos,
-                color: colorObj.hex,
-                textColor: colorObj.text
-            });
+            const newObj = {
+                id: editId || ('usr_' + Date.now()),
+                label, shift, start, end, mos,
+                color: selectedPresetColor,
+                icon: selectedPresetIcon
+            };
 
-            if (labelEl) labelEl.value = '';
-            if (startEl) startEl.value = '';
-            if (endEl) endEl.value = '';
-            if (mosEl) mosEl.checked = false;
+            if (editId) {
+                const idx = allData.config.presets.findIndex(p => p.id === editId);
+                if (idx >= 0) allData.config.presets[idx] = newObj;
+                else allData.config.presets.push(newObj);
+            } else {
+                allData.config.presets.push(newObj);
+            }
 
-            renderPresetModalList();
-            renderMobilePresetBar();
+            closePresetModal();
+            renderMobileTurniPage();
+            if (mobileQuickMode) renderMobileQuickDock();
             triggerSave();
-            showToast(`Turno rapido "${label}" salvato!`);
+            showToast(`Turno "${label}" salvato!`);
         }
 
-        function deleteCustomPreset(id) {
-            if (!currentCode || !allData.config || !Array.isArray(allData.config.presets)) return;
-            allData.config.presets = allData.config.presets.filter(p => p.id !== id);
-            renderPresetModalList();
-            renderMobilePresetBar();
+        function deleteEditingPreset() {
+            const editId = document.getElementById('preset-edit-id')?.value || '';
+            if (!editId || !allData.config || !Array.isArray(allData.config.presets)) return;
+            allData.config.presets = allData.config.presets.filter(p => p.id !== editId);
+            closePresetModal();
+            renderMobileTurniPage();
+            if (mobileQuickMode) renderMobileQuickDock();
             triggerSave();
+            showToast("Turno eliminato");
         }
 
         function resetDefaultPresets() {
             if (!currentCode) return;
             if (!allData.config) allData.config = {};
             allData.config.presets = getDefaultPresets();
-            renderPresetModalList();
-            renderMobilePresetBar();
+            renderMobileTurniPage();
+            if (mobileQuickMode) renderMobileQuickDock();
             triggerSave();
             showToast("Turni predefiniti ripristinati");
         }
 
-        function renderMobileSelectedDayCard() {
-            const container = document.getElementById('mobile-selected-day-card');
-            if (!container) return;
+        /* =========================================================
+           TAB 4: PAGINA IMPOSTAZIONI MOBILE
+           ========================================================= */
+        function renderMobileSettingsPage() {
+            const patrono = getPatronoConfig();
+            const sedeEl = document.getElementById('mob-sede-value');
+            if (sedeEl) {
+                sedeEl.innerText = patrono && patrono.citta
+                    ? `${patrono.citta} (Patrono: ${patrono.giorno}/${patrono.mese})`
+                    : 'Non impostata (tocca per configurare)';
+            }
 
-            const day = selectedMobileDay;
-            const dateObj = new Date(currentYear, currentMonth, day);
-            const daysOfWeek = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
-            const dayOfWeek = daysOfWeek[dateObj.getDay()];
-            const isHol = isHoliday(currentYear, currentMonth, day);
-            const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
-            const res = calcDayLogic(dayData);
-            const allowedShifts = getAvailableShiftTypes(dayData.shift);
+            const chipsWrap = document.getElementById('mob-year-chips');
+            if (chipsWrap) {
+                chipsWrap.innerHTML = AVAILABLE_YEARS.map(yr => `
+                    <button type="button" onclick="selectMobileYear(${yr})"
+                        class="px-3.5 py-1.5 rounded-xl font-mono text-xs font-extrabold flex-shrink-0 transition ${
+                            yr === currentYear
+                                ? 'bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 shadow-sm'
+                                : 'inner-box opacity-70'
+                        }">${yr}</button>
+                `).join('');
+            }
 
-            let rowStyle = 'row-normale';
-            if (dayData.shift === 'SSE') rowStyle = 'row-sse';
-            else if (dayData.shift === 'RRS') rowStyle = 'row-rrs';
-            else if (isHol) rowStyle = 'row-festivo'; 
-            else if (ABSENCE_SHIFTS.includes(dayData.shift)) rowStyle = 'row-assenza';
+            updateMobileThemeButtons(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateBiometricButtons();
+            updateUserDisplay();
+        }
 
-            container.innerHTML = `
-                <div class="glass-card flex flex-col gap-2.5 p-3 rounded-2xl ${rowStyle}">
-                    <div class="flex justify-between items-center pb-2 border-b border-gray-500/20">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xl font-black ${isHol ? 'text-red-500' : 'text-amber-600 dark:text-arma-gold'}">${day}</span>
-                            <div class="flex flex-col">
-                                <span class="text-xs font-bold uppercase ${isHol ? 'text-red-500' : ''}">${dayOfWeek}</span>
-                                <span class="text-[9px] opacity-60">${MONTHS[currentMonth]} ${currentYear}</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-3 inner-box px-2.5 py-1 rounded-xl">
-                            <div class="text-right">
-                                <span class="text-[8px] uppercase font-bold opacity-60 block">Ord</span>
-                                <span class="text-xs font-bold font-mono">${res.ordMins ? formatTime(res.ordMins) : '00:00'}</span>
-                            </div>
-                            <div class="border-l border-gray-500/20 h-5"></div>
-                            <div class="text-right">
-                                <span class="text-[8px] uppercase font-bold text-amber-700 dark:text-arma-gold block">Straord</span>
-                                <span class="text-xs font-bold font-mono text-amber-600 dark:text-arma-gold">${res.otMins ? formatTime(res.otMins) : '00:00'}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select class="input-box font-extrabold w-28 text-center shadow-sm cursor-pointer !rounded-xl text-amber-700 dark:text-arma-gold border-arma-gold/40" data-field="shift" data-day="${day}">
-                            ${allowedShifts.map(s => `<option value="${s}" ${dayData.shift === s ? 'selected' : ''}>${s === '' ? '- Turno -' : s}</option>`).join('')}
-                        </select>
-
-                        ${['RRS', 'RRF'].includes(dayData.shift) ? `
-                            <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-32 text-[10px] font-bold h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_rest" data-day="${day}">
-                                <option value="">- Associa -</option>
-                                ${generateRestOptions(currentYear, currentMonth, day, dayData.linked_rest, dayData.shift === 'RRS' ? 'RS' : 'RF')}
-                            </select>
-                        ` : ''}
-
-                        ${dayData.shift === 'LO' ? `
-                            <select class="input-box text-purple-700 dark:text-purple-300 border-purple-500/40 w-28 text-[10px] font-bold h-[28px] shadow-sm cursor-pointer !rounded-xl" data-field="linked_lo" data-day="${day}">
-                                ${getLoDropdownOptionsHtml(dayData.linked_lo)}
-                            </select>
-                        ` : ''}
-
-                        <div class="flex items-center gap-1 inner-box rounded-xl px-2 py-1 flex-shrink-0">
-                            <span class="text-[10px] font-bold opacity-70">Ord:</span>
-                            <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[58px] !py-0.5 !px-1" data-field="start" data-day="${day}" data-next="end" value="${dayData.start}">
-                            <span class="opacity-40 text-xs">-</span>
-                            <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[58px] !py-0.5 !px-1" data-field="end" data-day="${day}" value="${dayData.end}">
-                        </div>
-
-                        <div class="flex items-center gap-1.5 px-2 py-1 inner-box rounded-xl flex-shrink-0">
-                            <span class="text-[10px] font-bold opacity-70">MOS:</span>
-                            <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" class="sr-only peer" data-field="mos" data-day="${day}" ${dayData.mos ? 'checked' : ''}>
-                                <div class="w-7 h-4 bg-gray-400 dark:bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-arma-gold"></div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <input type="text" class="note-box w-full italic placeholder-amber-700/40 dark:placeholder-amber-400/40 font-medium" placeholder="Note servizio o promemoria per oggi..." data-field="note" data-day="${day}" value="${dayData.note || ''}">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-1.5 pt-1">
-                        <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-amber-600 dark:text-amber-500">Str.1</span>
-                            <div class="flex items-center gap-0.5">
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str1_start" data-day="${day}" data-next="str1_end" value="${dayData.str1_start}">
-                                <span class="opacity-40 text-[9px]">-</span>
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str1_end" data-day="${day}" value="${dayData.str1_end}">
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-emerald-600 dark:text-emerald-500">Str.2</span>
-                            <div class="flex items-center gap-0.5">
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str2_start" data-day="${day}" data-next="str2_end" value="${dayData.str2_start}">
-                                <span class="opacity-40 text-[9px]">-</span>
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str2_end" data-day="${day}" value="${dayData.str2_end}">
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-purple-600 dark:text-purple-400">Str.3</span>
-                            <div class="flex items-center gap-0.5">
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str3_start" data-day="${day}" data-next="str3_end" value="${dayData.str3_start}">
-                                <span class="opacity-40 text-[9px]">-</span>
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str3_end" data-day="${day}" value="${dayData.str3_end}">
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-1 inner-box rounded-lg px-2 py-1">
-                            <span class="text-[9px] font-bold text-pink-600 dark:text-pink-400">Str.4</span>
-                            <div class="flex items-center gap-0.5">
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str4_start" data-day="${day}" data-next="str4_end" value="${dayData.str4_start}">
-                                <span class="opacity-40 text-[9px]">-</span>
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="00:00" maxlength="5" class="input-box time-box w-[52px] !p-0 !text-[10px]" data-field="str4_end" data-day="${day}" value="${dayData.str4_end}">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            attachInputListeners();
-            checkMandatoryFields();
+        function selectMobileYear(yr) {
+            const ySel = document.getElementById('year-select');
+            if (ySel) ySel.value = yr.toString();
+            changeYear(yr);
+            renderMobileSettingsPage();
+            showToast(`Anno impostato su ${yr}`);
         }
 
         function renderDaysTable() {
@@ -3002,11 +3566,14 @@
                 }
             }
 
-            renderMobileAll(parseInt(day) !== parseInt(selectedMobileDay));
+            renderMobileAll();
+            if (mobileModalOpenDay !== null && parseInt(day) === parseInt(mobileModalOpenDay)) {
+                renderMobileDayModalContent(parseInt(day));
+            }
         }
 
         function attachInputListeners() {
-            const inputs = document.querySelectorAll('#days-container input, #days-container select, #mobile-selected-day-card input, #mobile-selected-day-card select');
+            const inputs = document.querySelectorAll('#days-container input, #days-container select, #mobile-day-modal-content input, #mobile-day-modal-content select');
             inputs.forEach(input => {
                 const day = input.getAttribute('data-day');
                 const field = input.getAttribute('data-field');
@@ -3499,6 +4066,7 @@
                         shiftData[currentMonth][day] = getEmptyDay();
                         renderDaysTable();
                         renderMobileAll();
+                        if (mobileModalOpenDay !== null) renderMobileDayModalContent(mobileModalOpenDay);
                         updateSummaryAndChart();
                         renderLicenzeBox();
                         triggerSave();
