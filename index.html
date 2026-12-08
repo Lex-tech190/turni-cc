@@ -536,9 +536,9 @@
                 <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl inner-box flex items-center justify-center transition hover:border-arma-gold" title="Cambia Tema Chiaro/Scuro">
                     <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
                 </button>
-                <div class="text-[11px] font-bold flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10">
+                <div id="desktop-sync-badge" class="text-[11px] font-bold flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 transition-colors">
                     <span id="cloud-dot" class="w-2 h-2 bg-emerald-500 rounded-full blink-sync"></span>
-                    <span>Cloud</span>
+                    <span id="desktop-sync-label">Cloud</span>
                 </div>
                 <button type="button" onclick="doLogout()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-red-600 hover:text-white text-xs font-bold transition flex items-center gap-1.5" title="Esci dal profilo">
                     <i class="fa-solid fa-power-off text-[11px]"></i> Esci
@@ -761,6 +761,12 @@
                         </div>
                     </div>
 
+                    <!-- Avviso compatto Modalità Offline (visibile solo senza connessione) -->
+                    <div id="offline-mode-banner" class="hidden flex-shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 flex items-center justify-between gap-2 text-[11px]">
+                        <span class="font-bold truncate"><i class="fa-solid fa-wifi-slash mr-1.5"></i>Modalità Offline: i dati restano salvati sul dispositivo</span>
+                        <span id="offline-pending-pill" class="hidden px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-extrabold text-[10px] flex-shrink-0">In attesa sync</span>
+                    </div>
+
                     <!-- Promemoria compatto se mancano Grado/Nome/Sede -->
                     <div id="mobile-setup-hint" class="hidden flex-shrink-0 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 flex items-center justify-between gap-2 text-xs">
                         <span class="font-semibold truncate"><i class="fa-solid fa-circle-info mr-1.5"></i>Completa Grado, Cognome/Nome e Sede per iniziare a compilare</span>
@@ -916,9 +922,9 @@
                             <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
                         </button>
 
-                        <div class="px-4 py-3 flex items-center justify-between">
+                        <div class="px-4 py-3 flex items-center justify-between gap-2">
                             <span class="text-xs font-bold opacity-75">Stato Sincronizzazione</span>
-                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                            <span id="mobile-sync-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                 <span class="w-2 h-2 bg-emerald-500 rounded-full blink-sync"></span> Cloud Attivo
                             </span>
                         </div>
@@ -1177,7 +1183,68 @@
             return BASE_SHIFT_TYPES;
         }
 
+        function registerOfflineServiceWorker() {
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('Service Worker non registrato:', err);
+                });
+            }
+        }
+
+        function updateSyncStatusUI(state) {
+            const deskBadge = document.getElementById('desktop-sync-badge');
+            const deskDot = document.getElementById('cloud-dot');
+            const deskLabel = document.getElementById('desktop-sync-label');
+            const mobStatus = document.getElementById('mobile-sync-status');
+            const offBanner = document.getElementById('offline-mode-banner');
+            const offPending = document.getElementById('offline-pending-pill');
+            const hasDirty = currentCode && localStorage.getItem('memoriale_dirty_' + currentCode) === '1';
+
+            if (state === 'offline') {
+                if (deskBadge) deskBadge.className = 'text-[11px] font-bold flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/15 transition-colors';
+                if (deskDot) deskDot.className = 'w-2 h-2 bg-amber-500 rounded-full';
+                if (deskLabel) deskLabel.innerText = hasDirty ? 'Offline (In attesa)' : 'Offline';
+                if (mobStatus) mobStatus.innerHTML = `<span class="w-2 h-2 bg-amber-500 rounded-full"></span> ${hasDirty ? 'Offline (Modifiche locali)' : 'Offline (Locale)'}`;
+                if (mobStatus) mobStatus.className = 'text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5';
+                if (offBanner) offBanner.classList.remove('hidden');
+                if (offPending) offPending.classList.toggle('hidden', !hasDirty);
+            } else if (state === 'syncing') {
+                if (deskBadge) deskBadge.className = 'text-[11px] font-bold flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-sky-500/40 text-sky-700 dark:text-sky-300 bg-sky-500/15 transition-colors';
+                if (deskDot) deskDot.className = 'w-2 h-2 bg-sky-500 rounded-full blink-sync';
+                if (deskLabel) deskLabel.innerText = 'Sincronizzo...';
+                if (mobStatus) mobStatus.innerHTML = '<span class="w-2 h-2 bg-sky-500 rounded-full blink-sync"></span> Sincronizzo...';
+                if (mobStatus) mobStatus.className = 'text-xs font-bold text-sky-600 dark:text-sky-400 flex items-center gap-1.5';
+                if (offBanner) offBanner.classList.add('hidden');
+            } else {
+                if (deskBadge) deskBadge.className = 'text-[11px] font-bold flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 transition-colors';
+                if (deskDot) deskDot.className = 'w-2 h-2 bg-emerald-500 rounded-full blink-sync';
+                if (deskLabel) deskLabel.innerText = 'Cloud';
+                if (mobStatus) mobStatus.innerHTML = '<span class="w-2 h-2 bg-emerald-500 rounded-full blink-sync"></span> Cloud Attivo';
+                if (mobStatus) mobStatus.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5';
+                if (offBanner) offBanner.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('online', async () => {
+            if (!currentCode) return;
+            const hasDirty = localStorage.getItem('memoriale_dirty_' + currentCode) === '1';
+            if (hasDirty && isDataLoadedFromCloud) {
+                showToast("Connessione tornata: sincronizzo le modifiche...");
+                await syncToCloudNow(false);
+            } else {
+                updateSyncStatusUI('online');
+                showToast("Connessione Internet ripristinata!");
+            }
+        });
+
+        window.addEventListener('offline', () => {
+            if (!currentCode) return;
+            updateSyncStatusUI('offline');
+            showToast("Modalità Offline attiva: salvataggio locale attivo");
+        });
+
         window.onload = async function() {
+            registerOfflineServiceWorker();
             initTheme();
             await checkBiometricSupport();
             lockAppUI();
@@ -1603,9 +1670,106 @@
             return isFormValid;
         }
 
+        function saveLocalCache(code, dataObj, markDirty = false) {
+            if (!code) return;
+            try {
+                const jsonStr = JSON.stringify(dataObj, (key, val) => val === undefined ? "" : val);
+                localStorage.setItem('memoriale_cache_' + code, jsonStr);
+                if (markDirty) {
+                    localStorage.setItem('memoriale_dirty_' + code, '1');
+                } else {
+                    localStorage.removeItem('memoriale_dirty_' + code);
+                }
+            } catch (e) {
+                console.warn("Salvataggio locale non riuscito:", e);
+            }
+        }
+
+        function loadLocalCache(code) {
+            if (!code) return null;
+            try {
+                const raw = localStorage.getItem('memoriale_cache_' + code);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === 'object') ? parsed : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function syncToCloudNow(silent = false) {
+            if (!currentCode || !isDataLoadedFromCloud) return false;
+            saveLocalCache(currentCode, allData, true);
+
+            if (!navigator.onLine) {
+                updateSyncStatusUI('offline');
+                if (!silent) showToast("Salvato offline sul dispositivo!");
+                return false;
+            }
+
+            updateSyncStatusUI('syncing');
+            const jsonString = JSON.stringify(allData, (key, val) => val === undefined ? "" : val);
+            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users/${currentCode}?updateMask.fieldPaths=memorialeJson&key=${firebaseConfig.apiKey}`;
+            const payload = { fields: { memorialeJson: { stringValue: jsonString } } };
+
+            try {
+                const res = await fetch(url, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    saveLocalCache(currentCode, allData, false);
+                    updateSyncStatusUI('online');
+                    if (!silent) showToast("Sincronizzato sul Cloud!");
+                    return true;
+                } else {
+                    updateSyncStatusUI('offline');
+                    if (!silent) showToast("Salvato offline (errore Cloud)");
+                    return false;
+                }
+            } catch (e) {
+                updateSyncStatusUI('offline');
+                if (!silent) showToast("Salvato offline sul dispositivo!");
+                return false;
+            }
+        }
+
         async function loadProfileData(code) {
-            showToast("Sincronizzazione Cloud in corso...");
             isDataLoadedFromCloud = false;
+            const localCached = loadLocalCache(code);
+            const hasPendingOfflineEdits = localStorage.getItem('memoriale_dirty_' + code) === '1';
+
+            // Caricamento istantaneo dalla cache locale se presente
+            if (localCached) {
+                allData = localCached;
+                initYearData(currentYear);
+                renderApp();
+            }
+
+            // Se offline: usa subito i dati locali senza azzerare nulla
+            if (!navigator.onLine) {
+                if (!localCached) allData = {};
+                isDataLoadedFromCloud = true;
+                initYearData(currentYear);
+                renderApp();
+                updateSyncStatusUI('offline');
+                showToast(localCached ? "Modalità Offline: caricati dati dal dispositivo" : "Modalità Offline: nessun dato locale trovato");
+                return;
+            }
+
+            // Se ci sono modifiche fatte offline non ancora inviate, le sincronizziamo subito sul Cloud
+            if (hasPendingOfflineEdits && localCached) {
+                allData = localCached;
+                isDataLoadedFromCloud = true;
+                initYearData(currentYear);
+                renderApp();
+                await syncToCloudNow(false);
+                return;
+            }
+
+            updateSyncStatusUI('syncing');
+            showToast("Sincronizzazione Cloud in corso...");
 
             const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users/${code}?key=${firebaseConfig.apiKey}`;
             try {
@@ -1622,44 +1786,36 @@
                     } else {
                         allData = {};
                     }
+                    saveLocalCache(code, allData, false);
+                    updateSyncStatusUI('online');
+                    showToast("Dati Cloud Sincronizzati!");
                 } else {
-                    allData = {};
+                    allData = localCached || {};
+                    updateSyncStatusUI(localCached ? 'offline' : 'online');
                 }
             } catch(err) {
-                console.warn("Errore Cloud:", err);
-                allData = {};
+                console.warn("Errore Cloud, uso cache locale:", err);
+                allData = localCached || {};
+                updateSyncStatusUI('offline');
+                showToast(localCached ? "Rete assente: caricati dati offline" : "Errore di rete");
             }
 
             isDataLoadedFromCloud = true;
             initYearData(currentYear);
             renderApp();
-            showToast("Dati Cloud Sincronizzati!");
         }
 
         function triggerSave() {
+            if (!currentCode || !isDataLoadedFromCloud) return;
+            // Salva istantaneamente in locale prima del debounce così non si perde mai nulla offline
+            saveLocalCache(currentCode, allData, true);
+            if (!navigator.onLine) {
+                updateSyncStatusUI('offline');
+            }
             clearTimeout(saveTimeout);
-            saveTimeout = setTimeout(async () => {
-                if (!currentCode || !isDataLoadedFromCloud) return;
-
-                const jsonString = JSON.stringify(allData, (key, val) => val === undefined ? "" : val);
-                const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users/${currentCode}?updateMask.fieldPaths=memorialeJson&key=${firebaseConfig.apiKey}`;
-                const payload = { fields: { memorialeJson: { stringValue: jsonString } } };
-
-                try {
-                    const res = await fetch(url, {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (res.ok) {
-                        showToast("Sincronizzato sul Cloud!");
-                    } else {
-                        showToast("Errore salvataggio Cloud");
-                    }
-                } catch(e) {
-                    showToast("Errore di rete");
-                }
-            }, 300); 
+            saveTimeout = setTimeout(() => {
+                syncToCloudNow(false);
+            }, 350);
         }
 
         function getUserInfo() {
