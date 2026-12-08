@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lex190-agenda-v1';
+const CACHE_NAME = 'lex190-agenda-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
