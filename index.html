@@ -581,6 +581,9 @@
                 <button type="button" id="desk-tab-impostazioni" onclick="switchMobileTab('impostazioni')" class="px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
                     <i class="fa-solid fa-user-gear text-xs"></i> Impostazioni
                 </button>
+                <button type="button" id="desk-tab-admin" onclick="switchMobileTab('admin')" class="hidden px-4 py-1.5 rounded-xl text-xs font-bold items-center gap-2 transition">
+                    <i class="fa-solid fa-shield-halved text-xs"></i> Admin
+                </button>
             </nav>
 
             <!-- Azioni Rapide Destra -->
@@ -1044,7 +1047,7 @@
 
                         <div class="px-4 py-3 flex items-center justify-between gap-2">
                             <span class="text-xs font-bold opacity-75">Versione App</span>
-                            <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.1</span>
+                            <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.2</span>
                         </div>
                     </div>
                 </div>
@@ -1052,6 +1055,69 @@
                 <button type="button" onclick="doLogout()" class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2 mt-1">
                     <i class="fa-solid fa-power-off text-xs"></i> Esci dal Profilo
                 </button>
+            </section>
+
+            <!-- =========================================================
+                 VISTA TAB 5: PANNELLO ADMIN (Solo per Codice Admin)
+                 ========================================================= -->
+            <section id="mobile-admin-section" class="hidden w-full lg:max-w-5xl lg:mx-auto flex-col gap-4 px-2.5 pt-3 lg:pt-2 pb-6">
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <div class="border-l-4 border-arma-gold pl-2.5">
+                        <h2 class="text-2xl mob-heading-font font-extrabold tracking-tight leading-none">Pannello Admin</h2>
+                        <p class="text-xs opacity-60 font-medium mt-0.5">Utenti attivi, sedi, ultimo accesso e versione app</p>
+                    </div>
+                    <button type="button" id="btn-admin-refresh" onclick="loadAdminUsers(true)" class="px-3.5 py-2 rounded-2xl bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 font-extrabold text-xs shadow-sm active:scale-95 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate text-xs"></i> Aggiorna
+                    </button>
+                </div>
+
+                <!-- KPI Riepilogo -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-55 block">Utenti</span>
+                        <span id="admin-kpi-total" class="text-2xl mob-heading-font font-black leading-tight mt-0.5 block">0</span>
+                    </div>
+                    <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block">Attivi Oggi</span>
+                        <span id="admin-kpi-today" class="text-2xl mob-heading-font font-black text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5 block">0</span>
+                    </div>
+                    <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.2</span></span>
+                        <span id="admin-kpi-updated" class="text-2xl mob-heading-font font-black text-amber-600 dark:text-arma-gold leading-tight mt-0.5 block">0</span>
+                    </div>
+                </div>
+
+                <!-- Filtro Rapido -->
+                <div class="mobile-surface border rounded-2xl px-3 py-2 flex items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-magnifying-glass text-xs opacity-45"></i>
+                    <input type="text" id="admin-filter-input" autocomplete="off" placeholder="Filtra per grado, cognome, nome, sede o versione..."
+                        class="flex-1 bg-transparent text-xs sm:text-sm font-semibold focus:outline-none"
+                        oninput="renderAdminUsersList()">
+                </div>
+
+                <!-- Stato caricamento / errore -->
+                <div id="admin-status-msg" class="hidden text-xs text-center opacity-65 py-6">Caricamento utenti da Cloud...</div>
+
+                <!-- Tabella Desktop (>= md) -->
+                <div id="admin-table-wrap" class="hidden md:block mobile-surface border rounded-3xl overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100/80 dark:bg-slate-800/70 border-b border-gray-500/15 text-[10px] uppercase tracking-wider opacity-70">
+                                    <th class="py-3 px-4 font-extrabold">Grado</th>
+                                    <th class="py-3 px-4 font-extrabold">Cognome e Nome</th>
+                                    <th class="py-3 px-4 font-extrabold">Sede di Servizio</th>
+                                    <th class="py-3 px-4 font-extrabold">Ultimo Accesso</th>
+                                    <th class="py-3 px-4 font-extrabold text-right">Versione App</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody" class="divide-y divide-gray-500/15"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Schede Smartphone (< md) -->
+                <div id="admin-users-cards" class="md:hidden flex flex-col gap-2"></div>
             </section>
         </main>
     </div>
@@ -1092,6 +1158,10 @@
         <button type="button" onclick="switchMobileTab('impostazioni')" id="tab-btn-impostazioni" class="flex flex-col items-center justify-center py-1 rounded-xl transition">
             <i class="fa-solid fa-user-gear text-[17px]"></i>
             <span class="text-[10px] font-bold mt-0.5">Impostazioni</span>
+        </button>
+        <button type="button" onclick="switchMobileTab('admin')" id="tab-btn-admin" class="hidden flex-col items-center justify-center py-1 rounded-xl transition">
+            <i class="fa-solid fa-shield-halved text-[17px]"></i>
+            <span class="text-[10px] font-bold mt-0.5">Admin</span>
         </button>
     </nav>
 
@@ -1311,8 +1381,10 @@
     </div>
 
     <script>
-        const APP_VERSION = 'v12.1';
+        const APP_VERSION = 'v12.2';
         const APP_BUILD_DATE = '08/12/2026';
+        // Inserisci qui il tuo Codice Personale (maiuscolo o minuscolo) per abilitare la scheda ADMIN
+        const ADMIN_CODES = ['519794WA'];
 
         const firebaseConfig = {
             apiKey: "AIzaSyDdAKESFQhXFmkjd1niesQJ3MAZfIH9M4U",
@@ -1679,16 +1751,44 @@
             }
         }
 
+        function isAdminUser() {
+            if (!currentCode) return false;
+            const norm = currentCode.trim().toUpperCase();
+            return ADMIN_CODES.some(c => (c || '').trim().toUpperCase() === norm && norm !== '' && norm !== 'INSERISCI_QUI_IL_TUO_CODICE');
+        }
+
+        function updateAdminNavVisibility() {
+            const isAdm = isAdminUser();
+            const deskBtn = document.getElementById('desk-tab-admin');
+            const mobBtn = document.getElementById('tab-btn-admin');
+            const mobNav = document.getElementById('mobile-bottom-nav');
+
+            if (deskBtn) {
+                deskBtn.classList.toggle('hidden', !isAdm);
+                deskBtn.classList.toggle('flex', isAdm);
+            }
+            if (mobBtn) {
+                mobBtn.classList.toggle('hidden', !isAdm);
+                mobBtn.classList.toggle('flex', isAdm);
+            }
+            if (mobNav) {
+                mobNav.classList.toggle('grid-cols-5', isAdm);
+                mobNav.classList.toggle('grid-cols-4', !isAdm);
+            }
+        }
+
         function switchMobileTab(tab) {
             const isDesktop = window.innerWidth >= 1024;
             // Su PC il Riepilogo è sempre nella sidebar laterale della vista Calendario
             if (isDesktop && tab === 'sidebar') tab = 'days';
+            if (tab === 'admin' && !isAdminUser()) tab = 'days';
             activeMobileTab = tab;
 
             const sidebar = document.getElementById('main-sidebar');
             const daysSec = document.getElementById('days-section');
             const turniSec = document.getElementById('mobile-turni-section');
             const impSec = document.getElementById('mobile-impostazioni-section');
+            const adminSec = document.getElementById('mobile-admin-section');
 
             if (tab !== 'days' && mobileQuickMode) {
                 mobileQuickMode = false;
@@ -1721,11 +1821,16 @@
                 impSec.classList.toggle('hidden', tab !== 'impostazioni');
                 impSec.classList.toggle('flex', tab === 'impostazioni');
             }
+            if (adminSec) {
+                adminSec.classList.toggle('hidden', tab !== 'admin');
+                adminSec.classList.toggle('flex', tab === 'admin');
+            }
 
             // Stile attivo Barra Inferiore Mobile
-            ['days', 'sidebar', 'turni', 'impostazioni'].forEach(t => {
+            ['days', 'sidebar', 'turni', 'impostazioni', 'admin'].forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 if (!btn) return;
+                if (t === 'admin' && !isAdminUser()) return;
                 if (t === tab) {
                     btn.className = 'flex flex-col items-center justify-center py-1 rounded-xl bg-arma-navy text-arma-gold dark:bg-arma-gold/20 dark:text-arma-gold shadow-xs transition';
                 } else {
@@ -1734,9 +1839,10 @@
             });
 
             // Stile attivo Barra Superiore Desktop
-            ['days', 'turni', 'impostazioni'].forEach(t => {
+            ['days', 'turni', 'impostazioni', 'admin'].forEach(t => {
                 const dBtn = document.getElementById(`desk-tab-${t}`);
                 if (!dBtn) return;
+                if (t === 'admin' && !isAdminUser()) return;
                 if (t === tab) {
                     dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 bg-arma-navy text-arma-gold dark:bg-arma-gold dark:text-slate-950 shadow-sm transition';
                 } else {
@@ -1744,10 +1850,12 @@
                 }
             });
 
+            updateAdminNavVisibility();
             updateMobileQuickDockVisibility();
             renderMobileRiepilogoYearChips();
             if (tab === 'turni') renderMobileTurniPage();
             if (tab === 'impostazioni') renderMobileSettingsPage();
+            if (tab === 'admin') loadAdminUsers(false);
             if (tab !== 'days' || isDesktop) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1823,6 +1931,7 @@
             document.getElementById('patrono-main-btn').disabled = true;
 
             updateBiometricButtons();
+            updateAdminNavVisibility();
             updateMobileQuickDockVisibility();
         }
 
@@ -1850,6 +1959,7 @@
             document.getElementById('patrono-main-btn').disabled = false;
 
             updateBiometricButtons();
+            updateAdminNavVisibility();
             checkMandatoryFields();
             switchMobileTab(activeMobileTab || 'days');
         }
@@ -1924,8 +2034,18 @@
             }
         }
 
+        function recordUserAccessMeta() {
+            if (!allData || typeof allData !== 'object') return;
+            allData.meta = {
+                lastAccess: new Date().toISOString(),
+                appVersion: APP_VERSION,
+                device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Mobile' : 'PC'
+            };
+        }
+
         async function syncToCloudNow(silent = false) {
             if (!currentCode || !isDataLoadedFromCloud) return false;
+            recordUserAccessMeta();
             saveLocalCache(currentCode, allData, true);
 
             if (!navigator.onLine) {
@@ -1999,9 +2119,11 @@
             showToast("Sincronizzazione Cloud in corso...");
 
             const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users/${code}?key=${firebaseConfig.apiKey}`;
+            let docExistsOnCloud = false;
             try {
                 const res = await fetch(url);
                 if (res.ok) {
+                    docExistsOnCloud = true;
                     const data = await res.json();
                     if (data && data.fields && data.fields.memorialeJson && data.fields.memorialeJson.stringValue) {
                         const cloudParsed = JSON.parse(data.fields.memorialeJson.stringValue);
@@ -2030,6 +2152,11 @@
             isDataLoadedFromCloud = true;
             initYearData(currentYear);
             renderApp();
+
+            // Registra silenziosamente ultimo accesso e versione app per i profili esistenti
+            if (navigator.onLine && (docExistsOnCloud || (allData.userInfo && (allData.userInfo.nome || allData.userInfo.grado)))) {
+                syncToCloudNow(true);
+            }
         }
 
         function triggerSave() {
@@ -5388,6 +5515,197 @@
                 }
             }
         });
+
+        /* =========================================================
+           PANNELLO ADMIN (Solo Codice Admin)
+           ========================================================= */
+        let adminUsersCache = [];
+        let adminUsersLoadedOnce = false;
+
+        function escapeHtmlText(str) {
+            return (str || '').toString()
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatAdminDate(isoStr) {
+            if (!isoStr) return { text: 'Mai rilevato', isToday: false, ts: 0 };
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return { text: '—', isToday: false, ts: 0 };
+            const now = new Date();
+            const isToday = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+            const dd = d.getDate().toString().padStart(2, '0');
+            const mm = (d.getMonth() + 1).toString().padStart(2, '0');
+            const yyyy = d.getFullYear();
+            const hh = d.getHours().toString().padStart(2, '0');
+            const min = d.getMinutes().toString().padStart(2, '0');
+            return {
+                text: isToday ? `Oggi, ${hh}:${min}` : `${dd}/${mm}/${yyyy} ${hh}:${min}`,
+                isToday,
+                ts: d.getTime()
+            };
+        }
+
+        async function loadAdminUsers(force = false) {
+            if (!isAdminUser()) return;
+            if (adminUsersLoadedOnce && !force && adminUsersCache.length > 0) {
+                renderAdminUsersList();
+                return;
+            }
+
+            const statusEl = document.getElementById('admin-status-msg');
+            const btnRef = document.getElementById('btn-admin-refresh');
+            const kpiCurrVer = document.getElementById('admin-kpi-curr-ver');
+            if (kpiCurrVer) kpiCurrVer.innerText = APP_VERSION;
+
+            if (!navigator.onLine) {
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.innerText = 'Connessione assente: impossibile aggiornare la lista utenti.';
+                }
+                return;
+            }
+
+            if (statusEl) {
+                statusEl.classList.remove('hidden');
+                statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Caricamento utenti da Firebase...';
+            }
+            if (btnRef) btnRef.disabled = true;
+
+            try {
+                const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users?pageSize=300&key=${firebaseConfig.apiKey}`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Errore lettura database');
+                const data = await res.json();
+                const list = [];
+
+                if (data && Array.isArray(data.documents)) {
+                    for (const doc of data.documents) {
+                        let parsed = {};
+                        if (doc.fields && doc.fields.memorialeJson && doc.fields.memorialeJson.stringValue) {
+                            try {
+                                parsed = JSON.parse(doc.fields.memorialeJson.stringValue) || {};
+                            } catch (e) {}
+                        }
+                        const uInfo = parsed.userInfo || {};
+                        const patrono = (parsed.config && parsed.config.patrono) ? parsed.config.patrono : {};
+                        const meta = parsed.meta || {};
+                        const rawLast = meta.lastAccess || doc.updateTime || '';
+                        const dtInfo = formatAdminDate(rawLast);
+
+                        list.push({
+                            grado: (uInfo.grado || '').trim() || '—',
+                            nome: (uInfo.nome || '').trim() || 'Profilo senza nome',
+                            sede: (patrono.citta || '').trim() || 'Non impostata',
+                            lastAccessText: dtInfo.text,
+                            isToday: dtInfo.isToday,
+                            lastTs: dtInfo.ts,
+                            appVersion: meta.appVersion || 'Precedente',
+                            device: meta.device || ''
+                        });
+                    }
+                }
+
+                list.sort((a, b) => b.lastTs - a.lastTs);
+                adminUsersCache = list;
+                adminUsersLoadedOnce = true;
+
+                if (statusEl) statusEl.classList.add('hidden');
+                renderAdminUsersList();
+                if (force) showToast(`Lista aggiornata (${list.length} utenti)`);
+            } catch (err) {
+                console.error('Errore Admin load:', err);
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.innerText = 'Errore durante il caricamento degli utenti. Riprova tra poco.';
+                }
+            } finally {
+                if (btnRef) btnRef.disabled = false;
+            }
+        }
+
+        function renderAdminUsersList() {
+            const tbody = document.getElementById('admin-users-tbody');
+            const cardsWrap = document.getElementById('admin-users-cards');
+            const totalEl = document.getElementById('admin-kpi-total');
+            const todayEl = document.getElementById('admin-kpi-today');
+            const updEl = document.getElementById('admin-kpi-updated');
+            const q = (document.getElementById('admin-filter-input')?.value || '').trim().toLowerCase();
+
+            const totalUsers = adminUsersCache.length;
+            const todayUsers = adminUsersCache.filter(u => u.isToday).length;
+            const updatedUsers = adminUsersCache.filter(u => u.appVersion === APP_VERSION).length;
+
+            if (totalEl) totalEl.innerText = totalUsers.toString();
+            if (todayEl) todayEl.innerText = todayUsers.toString();
+            if (updEl) updEl.innerText = updatedUsers.toString();
+
+            const filtered = q
+                ? adminUsersCache.filter(u => `${u.grado} ${u.nome} ${u.sede} ${u.appVersion}`.toLowerCase().includes(q))
+                : adminUsersCache;
+
+            if (tbody) {
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center opacity-50 italic">Nessun utente trovato.</td></tr>';
+                } else {
+                    tbody.innerHTML = filtered.map(u => {
+                        const isCurrVer = u.appVersion === APP_VERSION;
+                        const verClass = isCurrVer
+                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                            : 'bg-slate-500/10 opacity-75 border border-gray-500/20';
+                        return `
+                            <tr class="hover:bg-gray-500/5 transition-colors">
+                                <td class="py-3 px-4 font-extrabold text-amber-700 dark:text-arma-gold whitespace-nowrap">${escapeHtmlText(u.grado)}</td>
+                                <td class="py-3 px-4 font-bold">${escapeHtmlText(u.nome)}</td>
+                                <td class="py-3 px-4 opacity-80">${escapeHtmlText(u.sede)}</td>
+                                <td class="py-3 px-4 mob-mono-font whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full ${u.isToday ? 'bg-emerald-500' : 'bg-slate-400/60'}"></span>
+                                        <span class="${u.isToday ? 'font-bold text-emerald-700 dark:text-emerald-400' : 'opacity-75'}">${escapeHtmlText(u.lastAccessText)}</span>
+                                    </span>
+                                </td>
+                                <td class="py-3 px-4 text-right whitespace-nowrap">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-lg mob-mono-font text-[10.5px] font-extrabold ${verClass}">${escapeHtmlText(u.appVersion)}</span>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (cardsWrap) {
+                if (filtered.length === 0) {
+                    cardsWrap.innerHTML = '<div class="mobile-surface border rounded-2xl p-6 text-center text-xs opacity-50 italic">Nessun utente trovato.</div>';
+                } else {
+                    cardsWrap.innerHTML = filtered.map(u => {
+                        const isCurrVer = u.appVersion === APP_VERSION;
+                        const verClass = isCurrVer
+                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                            : 'bg-slate-500/10 opacity-75 border border-gray-500/20';
+                        return `
+                            <div class="mobile-surface border rounded-2xl p-3 shadow-xs flex flex-col gap-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <span class="text-[11px] font-extrabold text-amber-700 dark:text-arma-gold uppercase tracking-wide">${escapeHtmlText(u.grado)}</span>
+                                        <span class="block text-sm font-extrabold leading-tight truncate">${escapeHtmlText(u.nome)}</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-lg mob-mono-font text-[10px] font-extrabold flex-shrink-0 ${verClass}">${escapeHtmlText(u.appVersion)}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 text-[11px] pt-1.5 border-t border-gray-500/15">
+                                    <span class="opacity-70 truncate"><i class="fa-solid fa-location-dot text-amber-500 mr-1"></i>${escapeHtmlText(u.sede)}</span>
+                                    <span class="mob-mono-font flex-shrink-0 inline-flex items-center gap-1 ${u.isToday ? 'font-bold text-emerald-600 dark:text-emerald-400' : 'opacity-65'}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${u.isToday ? 'bg-emerald-500' : 'bg-slate-400/60'}"></span>
+                                        ${escapeHtmlText(u.lastAccessText)}
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
     </script>
 </body>
 </html>
