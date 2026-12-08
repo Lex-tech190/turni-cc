@@ -774,12 +774,9 @@
                         <button type="button" onclick="switchMobileTab('impostazioni')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-[11px] flex-shrink-0">Impostazioni</button>
                     </div>
 
-                    <!-- 1. VISTA MESE (Griglia Supershift pulita) -->
-                    <div id="mobile-view-month" class="mobile-surface border rounded-3xl overflow-hidden shadow-sm">
-                        <div class="grid grid-cols-7 text-center text-[11px] font-bold py-2 border-b border-gray-500/15 opacity-60">
-                            <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
-                        </div>
-                        <div id="mobile-month-calendar" class="grid grid-cols-7"></div>
+                    <!-- 1. VISTA MESE (Scorrimento continuo multi-mese stile Supershift) -->
+                    <div id="mobile-view-month" class="flex flex-col gap-3">
+                        <div id="mobile-month-calendar" class="flex flex-col gap-3"></div>
                     </div>
 
                     <!-- 2. VISTA SETTIMANA -->
@@ -797,7 +794,7 @@
                     </div>
 
                     <!-- 4. VISTA ANNO -->
-                    <div id="mobile-view-year" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-2.5 px-0.5"></div>
+                    <div id="mobile-view-year" class="hidden flex-col gap-4 px-0.5"></div>
                 </div>
 
                 <!-- VISTA DESKTOP: Elenco giorni esteso (100% invariata) -->
@@ -1154,7 +1151,17 @@
         let mobileModalOpenDay = null;
         let selectedPresetColor = '#38BDF8';
         let selectedPresetIcon = 'fa-sun';
-        const PRESET_ICONS = ['fa-sun', 'fa-cloud-sun', 'fa-moon', 'fa-mug-hot', 'fa-umbrella-beach', 'fa-shield-halved', 'fa-star', 'fa-briefcase', 'fa-hand-holding-heart', 'fa-triangle-exclamation'];
+        let mobileMonthsCount = 6;
+        let mobileWeeksCount = 6;
+        let mobileAgendaDaysCount = 60;
+        const PRESET_ICONS = [
+            'fa-sun', 'fa-cloud-sun', 'fa-cloud-moon', 'fa-moon', 'fa-mug-hot',
+            'fa-bed', 'fa-umbrella-beach', 'fa-plane', 'fa-shield-halved', 'fa-car-side',
+            'fa-motorcycle', 'fa-walkie-talkie', 'fa-building-shield', 'fa-scale-balanced', 'fa-file-signature',
+            'fa-briefcase', 'fa-hand-holding-heart', 'fa-kit-medical', 'fa-stethoscope', 'fa-star',
+            'fa-award', 'fa-clock', 'fa-bolt', 'fa-triangle-exclamation', 'fa-graduation-cap',
+            'fa-dumbbell', 'fa-house', 'fa-utensils', 'fa-calendar-check', 'fa-ban'
+        ];
         const PRESET_COLORS = ['#38BDF8', '#A855F7', '#F97316', '#1E3A8A', '#EF4444', '#10B981', '#D4AF37', '#EC4899', '#14B8A6', '#6366F1', '#84CC16', '#64748B'];
         const BASE_SHIFT_TYPES = ['', 'M', 'P', 'S', 'N', 'RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'SSE'];
         const ABSENCE_SHIFTS = ['RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'L104']; 
@@ -1961,10 +1968,46 @@
             return (endMins + 1440) - startMins;
         }
 
+        const holidaysCacheByYear = {};
+        function getHolidaysForYear(yr) {
+            const patrono = getPatronoConfig();
+            const key = `${yr}_${patrono.citta || ''}_${patrono.mese || '01'}_${patrono.giorno || '01'}`;
+            if (holidaysCacheByYear[key]) return holidaysCacheByYear[key];
+            const fixedNational = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
+            const patronoDate = `${(patrono.mese || '01').toString().padStart(2, '0')}-${(patrono.giorno || '01').toString().padStart(2, '0')}`;
+            const list = [...fixedNational, ...calcEaster(yr)];
+            if (patrono.citta && !list.includes(patronoDate)) list.push(patronoDate);
+            holidaysCacheByYear[key] = list;
+            return list;
+        }
+
         function isHoliday(yearToCheck, monthIndex, day) {
             const dateStr = `${(monthIndex + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-            if (dynamicHolidays.includes(dateStr)) return true;
+            if (getHolidaysForYear(yearToCheck).includes(dateStr)) return true;
             return new Date(yearToCheck, monthIndex, day).getDay() === 0;
+        }
+
+        function ensureYearData(year) {
+            const yr = parseInt(year, 10);
+            if (isNaN(yr) || yr < 2026 || yr > 2035) return;
+            if (!allData[yr]) {
+                allData[yr] = {};
+                for (let m = 0; m < 12; m++) {
+                    allData[yr][m] = {};
+                    const dim = new Date(yr, m + 1, 0).getDate();
+                    for (let d = 1; d <= dim; d++) allData[yr][m][d] = getEmptyDay();
+                }
+            } else {
+                for (let m = 0; m < 12; m++) {
+                    if (!allData[yr][m]) allData[yr][m] = {};
+                    const dim = new Date(yr, m + 1, 0).getDate();
+                    for (let d = 1; d <= dim; d++) {
+                        if (!allData[yr][m][d]) allData[yr][m][d] = getEmptyDay();
+                    }
+                }
+            }
+            if (!allData.licenze) allData.licenze = {};
+            if (!allData.licenze[yr]) allData.licenze[yr] = getDefaultLicenzeConfig(yr);
         }
 
         function hasDayWorkedShift(dayObj) {
@@ -2150,9 +2193,32 @@
             return counts;
         }
 
+        function countLoUsedForTarget(targetYearNum, fromYearNum = 2026, toYearNum = 2099) {
+            const targetStr = targetYearNum.toString();
+            let total = 0;
+            for (let yStr in allData) {
+                const y = parseInt(yStr, 10);
+                if (isNaN(y) || y < fromYearNum || y > toYearNum) continue;
+                const yData = allData[yStr];
+                if (!yData) continue;
+                for (let m = 0; m < 12; m++) {
+                    if (!yData[m]) continue;
+                    for (let d in yData[m]) {
+                        const dayObj = yData[m][d];
+                        if (!dayObj || dayObj.shift !== 'LO') continue;
+                        const linked = dayObj.linked_lo;
+                        const effectiveTarget = (!linked || linked === 'curr') ? yStr : linked.toString();
+                        if (effectiveTarget === targetStr) total++;
+                    }
+                }
+            }
+            return total;
+        }
+
         function getYearLoStats(year) {
             const yNum = parseInt(year) || currentYear;
-            const counts = countYearShifts(yNum);
+            const prev2 = yNum - 2;
+            const prev1 = yNum - 1;
             const cfg = (allData.licenze && allData.licenze[yNum]) ? allData.licenze[yNum] : getDefaultLicenzeConfig(yNum);
             let loPrev2Spet = 0;
             let loPrev1Spet = 0;
@@ -2161,20 +2227,26 @@
                 loPrev2Spet = parseInt(cfg.lo_2024 !== undefined ? cfg.lo_2024 : 0) || 0;
                 loPrev1Spet = parseInt(cfg.lo_2025 !== undefined ? cfg.lo_2025 : 5) || 0;
             } else if (yNum === 2027) {
-                loPrev2Spet = parseInt(cfg.lo_2025 !== undefined ? cfg.lo_2025 : 0) || 0;
-                loPrev1Spet = parseInt(cfg.lo_2026 !== undefined ? cfg.lo_2026 : 0) || 0;
+                const prevStats = getYearLoStats(2026);
+                const carry2025 = Math.max(0, prevStats.loPrev1Spet - countLoUsedForTarget(2025, 2026, 2026));
+                const carry2026 = Math.max(0, prevStats.loCurrSpet - countLoUsedForTarget(2026, 2026, 2026));
+                loPrev2Spet = (cfg.lo_2025 !== undefined && parseInt(cfg.lo_2025) > 0) ? parseInt(cfg.lo_2025) : carry2025;
+                loPrev1Spet = (cfg.lo_2026 !== undefined && parseInt(cfg.lo_2026) > 0) ? parseInt(cfg.lo_2026) : carry2026;
             } else {
                 const prevStats = getYearLoStats(yNum - 1);
-                loPrev1Spet = Math.max(0, prevStats.loCurrRes);
-                loPrev2Spet = Math.max(0, prevStats.loPrev1Res);
+                loPrev2Spet = Math.max(0, prevStats.loPrev1Spet - countLoUsedForTarget(prev2, yNum - 1, yNum - 1));
+                loPrev1Spet = Math.max(0, prevStats.loCurrSpet - countLoUsedForTarget(prev1, yNum - 1, yNum - 1));
             }
 
             const loCurrSpet = parseInt(cfg.lo_curr !== undefined ? cfg.lo_curr : 45);
-            const loPrev2Usate = counts.LO_prev2 || 0;
+
+            // Conta i giorni LO fruiti/programmati nell'anno selezionato e negli anni successivi
+            // così da azzerare subito la rimanenza anche se programmata nei mesi dell'anno seguente
+            const loPrev2Usate = countLoUsedForTarget(prev2, yNum, 2099);
             const loPrev2Res = loPrev2Spet - loPrev2Usate;
-            const loPrev1Usate = counts.LO_prev1 || 0;
+            const loPrev1Usate = countLoUsedForTarget(prev1, yNum, 2099);
             const loPrev1Res = loPrev1Spet - loPrev1Usate;
-            const loCurrUsate = counts.LO_curr || 0;
+            const loCurrUsate = countLoUsedForTarget(yNum, yNum, 2099);
             const loCurrRes = loCurrSpet - loCurrUsate;
 
             return {
@@ -2633,7 +2705,7 @@
             }
             if (vYear) {
                 vYear.classList.toggle('hidden', mobileViewMode !== 'year');
-                vYear.classList.toggle('grid', mobileViewMode === 'year');
+                vYear.classList.toggle('flex', mobileViewMode === 'year');
             }
 
             if (mobileViewMode === 'month') renderMobileCalendarGrid();
@@ -2730,7 +2802,23 @@
             if (selectedMobileDay < daysInMonth) {
                 selectedMobileDay++;
             } else {
-                showToast("Fine mese raggiunta!");
+                let nextM = currentMonth + 1;
+                let nextY = currentYear;
+                if (nextM > 11) { nextM = 0; nextY++; }
+                if (nextY <= 2035) {
+                    currentYear = nextY;
+                    currentMonth = nextM;
+                    selectedMobileDay = 1;
+                    const ySel = document.getElementById('year-select');
+                    if (ySel) ySel.value = currentYear.toString();
+                    initYearData(currentYear);
+                    renderMonthSelector();
+                    renderDaysTable();
+                    updateSummaryAndChart();
+                    renderLicenzeBox();
+                } else {
+                    showToast("Fine calendario raggiunta!");
+                }
             }
             renderMobileAll();
         }
@@ -2744,93 +2832,160 @@
             }
         }
 
+        function loadMoreMobileMonths(delta) {
+            if (delta < 0) {
+                mobileNavigate(-1);
+            } else {
+                mobileMonthsCount = Math.min(24, mobileMonthsCount + 6);
+                renderMobileCalendarGrid();
+            }
+        }
+
+        function loadMoreMobileWeeks(delta) {
+            if (delta < 0) {
+                mobileNavigate(-1);
+            } else {
+                mobileWeeksCount = Math.min(26, mobileWeeksCount + 6);
+                renderMobileWeekView();
+            }
+        }
+
+        function loadMoreMobileAgenda(delta) {
+            if (delta < 0) {
+                mobileNavigate(-1);
+            } else {
+                mobileAgendaDaysCount = Math.min(365, mobileAgendaDaysCount + 30);
+                renderMobileAgendaView();
+            }
+        }
+
         function renderMobileCalendarGrid() {
-            const grid = document.getElementById('mobile-month-calendar');
-            if (!grid) return;
-            grid.innerHTML = '';
+            const container = document.getElementById('mobile-month-calendar');
+            if (!container) return;
+            container.innerHTML = '';
 
-            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-            const firstDayIndex = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
-            const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
             const now = new Date();
-            const isRealCurrMonth = (now.getFullYear() === currentYear && now.getMonth() === currentMonth);
+            let html = '';
 
-            // Giorni finali mese precedente (sbaditi come Supershift)
-            for (let i = firstDayIndex - 1; i >= 0; i--) {
-                const prevDayNum = prevMonthDays - i;
-                const dObj = new Date(currentYear, currentMonth - 1, prevDayNum);
-                const wkHtml = (i === firstDayIndex - 1) ? `<span class="absolute top-1 left-1 text-[8px] opacity-35 font-mono">${getISOWeekNumber(dObj)}</span>` : '';
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'ss-grid-cell opacity-30 pointer-events-none';
-                emptyCell.innerHTML = `${wkHtml}<span class="text-xs font-semibold text-center mt-0.5">${prevDayNum}</span>`;
-                grid.appendChild(emptyCell);
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dateObj = new Date(currentYear, currentMonth, day);
-                const dow = dateObj.getDay();
-                const isMonday = (dow === 1);
-                const isWeekend = (dow === 0 || dow === 6);
-                const isHol = isHoliday(currentYear, currentMonth, day);
-                const isToday = isRealCurrMonth && (day === now.getDate());
-                const isSelectedRapid = mobileQuickMode && (day === selectedMobileDay);
-                const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
-                const res = calcDayLogic(dayData);
-                const hasNote = !!(dayData.note && dayData.note.trim());
-
-                const cell = document.createElement('div');
-                let bgCls = '';
-                if (isToday) bgCls = 'ss-today-cell';
-                else if (isHol && dow !== 0) bgCls = 'ss-holiday-bg';
-                else if (isWeekend) bgCls = 'ss-weekend-bg';
-
-                cell.className = `ss-grid-cell ${bgCls} ${isSelectedRapid ? 'ss-selected-rapid' : ''}`;
-                cell.onclick = () => handleMobileDayTap(day);
-
-                const wkHtml = isMonday ? `<span class="absolute top-1 left-1 text-[8px] opacity-40 font-mono">${getISOWeekNumber(dateObj)}</span>` : '';
-
-                let shiftPillHtml = '';
-                if (dayData.shift) {
-                    const st = getShiftBadgeStyle(dayData);
-                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="w-full text-center text-[9.5px] font-bold px-0.5 py-[2px] rounded-[4px] truncate leading-tight mt-1 shadow-2xs">${st.label}</div>`;
-                }
-
-                let otLineHtml = '';
-                if (res.otMins > 0) {
-                    const otH = (res.otMins / 60);
-                    const otLabel = Number.isInteger(otH) ? `${otH}` : formatTime(res.otMins);
-                    otLineHtml = `<div class="flex items-center gap-0.5 mt-1 px-0.5 text-[9px] font-semibold opacity-80 leading-none">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-arma-gold flex-shrink-0"></span>
-                        <span class="truncate font-mono">${otLabel}</span>
-                    </div>`;
-                }
-
-                let noteBadgeHtml = '';
-                if (hasNote) {
-                    noteBadgeHtml = `<div class="w-full text-center text-[8.5px] font-bold px-0.5 py-[1.5px] rounded-[4px] bg-purple-600 text-white truncate leading-tight mt-0.5">${dayData.note}</div>`;
-                }
-
-                cell.innerHTML = `
-                    ${wkHtml}
-                    <span class="text-[13px] font-bold text-center leading-tight mt-0.5 ${!isToday && isHol ? 'text-red-500' : ''}">${day}</span>
-                    ${shiftPillHtml}
-                    ${otLineHtml}
-                    ${noteBadgeHtml}
+            // Pulsante rapido per mese precedente
+            if (!(currentYear === 2026 && currentMonth === 0)) {
+                html += `
+                    <button type="button" onclick="loadMoreMobileMonths(-1)" class="w-full py-2 rounded-2xl mobile-surface border text-xs font-bold opacity-70 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-chevron-up text-[10px]"></i> Mese precedente
+                    </button>
                 `;
-                grid.appendChild(cell);
             }
 
-            // Completamento ultima settimana con giorni mese successivo
-            const totalCells = firstDayIndex + daysInMonth;
-            const remainder = totalCells % 7;
-            if (remainder !== 0) {
-                for (let n = 1; n <= (7 - remainder); n++) {
-                    const nextCell = document.createElement('div');
-                    nextCell.className = 'ss-grid-cell opacity-30 pointer-events-none';
-                    nextCell.innerHTML = `<span class="text-xs font-semibold text-center mt-0.5">${n}</span>`;
-                    grid.appendChild(nextCell);
+            let mIter = currentMonth;
+            let yIter = currentYear;
+
+            for (let offset = 0; offset < mobileMonthsCount; offset++) {
+                if (yIter > 2035) break;
+                ensureYearData(yIter);
+
+                const daysInMonth = new Date(yIter, mIter + 1, 0).getDate();
+                const firstDayIndex = (new Date(yIter, mIter, 1).getDay() + 6) % 7;
+                const prevMonthDays = new Date(yIter, mIter, 0).getDate();
+                const isRealCurrMonth = (now.getFullYear() === yIter && now.getMonth() === mIter);
+
+                let cellsHtml = '';
+
+                for (let i = firstDayIndex - 1; i >= 0; i--) {
+                    const prevDayNum = prevMonthDays - i;
+                    const dObj = new Date(yIter, mIter - 1, prevDayNum);
+                    const wkHtml = (i === firstDayIndex - 1) ? `<span class="absolute top-1 left-1 text-[8px] opacity-35 font-mono">${getISOWeekNumber(dObj)}</span>` : '';
+                    cellsHtml += `<div class="ss-grid-cell opacity-30 pointer-events-none">${wkHtml}<span class="text-xs font-semibold text-center mt-0.5">${prevDayNum}</span></div>`;
                 }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateObj = new Date(yIter, mIter, day);
+                    const dow = dateObj.getDay();
+                    const isMonday = (dow === 1);
+                    const isWeekend = (dow === 0 || dow === 6);
+                    const isHol = isHoliday(yIter, mIter, day);
+                    const isToday = isRealCurrMonth && (day === now.getDate());
+                    const isSelectedRapid = mobileQuickMode && (yIter === currentYear && mIter === currentMonth && day === selectedMobileDay);
+                    const dayData = (allData[yIter] && allData[yIter][mIter] && allData[yIter][mIter][day]) ? allData[yIter][mIter][day] : getEmptyDay();
+                    const res = calcDayLogic(dayData);
+                    const hasNote = !!(dayData.note && dayData.note.trim());
+
+                    let bgCls = '';
+                    if (isToday) bgCls = 'ss-today-cell';
+                    else if (isHol && dow !== 0) bgCls = 'ss-holiday-bg';
+                    else if (isWeekend) bgCls = 'ss-weekend-bg';
+
+                    const wkHtml = isMonday ? `<span class="absolute top-1 left-1 text-[8px] opacity-40 font-mono">${getISOWeekNumber(dateObj)}</span>` : '';
+
+                    let shiftPillHtml = '';
+                    if (dayData.shift) {
+                        const st = getShiftBadgeStyle(dayData);
+                        shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="w-full text-center text-[9.5px] font-bold px-0.5 py-[2px] rounded-[4px] truncate leading-tight mt-1 shadow-2xs">${st.label}</div>`;
+                    }
+
+                    let otLineHtml = '';
+                    if (res.otMins > 0) {
+                        const otH = (res.otMins / 60);
+                        const otLabel = Number.isInteger(otH) ? `${otH}` : formatTime(res.otMins);
+                        otLineHtml = `<div class="flex items-center gap-0.5 mt-1 px-0.5 text-[9px] font-semibold opacity-80 leading-none">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-arma-gold flex-shrink-0"></span>
+                            <span class="truncate font-mono">${otLabel}</span>
+                        </div>`;
+                    }
+
+                    let noteBadgeHtml = '';
+                    if (hasNote) {
+                        noteBadgeHtml = `<div class="w-full text-center text-[8.5px] font-bold px-0.5 py-[1.5px] rounded-[4px] bg-purple-600 text-white truncate leading-tight mt-0.5">${dayData.note}</div>`;
+                    }
+
+                    cellsHtml += `
+                        <div onclick="selectMobileDateAndOpen(${yIter}, ${mIter}, ${day})" class="ss-grid-cell ${bgCls} ${isSelectedRapid ? 'ss-selected-rapid' : ''}">
+                            ${wkHtml}
+                            <span class="text-[13px] font-bold text-center leading-tight mt-0.5 ${!isToday && isHol ? 'text-red-500' : ''}">${day}</span>
+                            ${shiftPillHtml}
+                            ${otLineHtml}
+                            ${noteBadgeHtml}
+                        </div>
+                    `;
+                }
+
+                const totalCells = firstDayIndex + daysInMonth;
+                const remainder = totalCells % 7;
+                if (remainder !== 0) {
+                    for (let n = 1; n <= (7 - remainder); n++) {
+                        cellsHtml += `<div class="ss-grid-cell opacity-30 pointer-events-none"><span class="text-xs font-semibold text-center mt-0.5">${n}</span></div>`;
+                    }
+                }
+
+                const showSubHeader = offset > 0;
+                html += `
+                    <div class="flex flex-col gap-1.5">
+                        ${showSubHeader ? `
+                        <div class="flex items-baseline justify-between px-2 pt-2">
+                            <h3 class="text-xl font-black tracking-tight">${MONTHS_FULL[mIter]}</h3>
+                            <span class="text-xs font-mono font-bold opacity-50">${yIter}</span>
+                        </div>` : ''}
+                        <div class="mobile-surface border rounded-3xl overflow-hidden shadow-sm">
+                            <div class="grid grid-cols-7 text-center text-[11px] font-bold py-2 border-b border-gray-500/15 opacity-60">
+                                <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
+                            </div>
+                            <div class="grid grid-cols-7">${cellsHtml}</div>
+                        </div>
+                    </div>
+                `;
+
+                mIter++;
+                if (mIter > 11) { mIter = 0; yIter++; }
             }
+
+            if (yIter <= 2035) {
+                html += `
+                    <button type="button" onclick="loadMoreMobileMonths(1)" class="w-full py-2.5 rounded-2xl mobile-surface border text-xs font-extrabold text-amber-600 dark:text-arma-gold active:scale-[0.99] transition flex items-center justify-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i> Carica mesi successivi
+                    </button>
+                `;
+            }
+
+            container.innerHTML = html;
         }
 
         function renderMobileWeekView() {
@@ -2839,47 +2994,75 @@
 
             const selDate = new Date(currentYear, currentMonth, selectedMobileDay);
             const mondayOffset = (selDate.getDay() + 6) % 7;
+            const firstMonday = new Date(currentYear, currentMonth, selectedMobileDay - mondayOffset);
             const daysShort = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
-            let html = '';
 
-            for (let i = 0; i < 7; i++) {
-                const dObj = new Date(currentYear, currentMonth, selectedMobileDay - mondayOffset + i);
-                const y = dObj.getFullYear();
-                const m = dObj.getMonth();
-                const d = dObj.getDate();
-                const isSameMonth = (y === currentYear && m === currentMonth);
-                const isSelectedRapid = mobileQuickMode && isSameMonth && (d === selectedMobileDay);
-                const isHol = (y >= 2026 && y <= 2035) ? isHoliday(y, m, d) : (dObj.getDay() === 0);
-                const dayData = (allData[y] && allData[y][m] && allData[y][m][d]) ? allData[y][m][d] : getEmptyDay();
-                const res = calcDayLogic(dayData);
-                const st = getShiftBadgeStyle(dayData);
+            let html = `
+                <button type="button" onclick="loadMoreMobileWeeks(-1)" class="w-full py-2 rounded-2xl mobile-surface border text-xs font-bold opacity-70 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-chevron-up text-[10px]"></i> Settimana precedente
+                </button>
+            `;
+
+            for (let w = 0; w < mobileWeeksCount; w++) {
+                const wkStart = new Date(firstMonday.getFullYear(), firstMonday.getMonth(), firstMonday.getDate() + (w * 7));
+                if (wkStart.getFullYear() > 2035) break;
+                const wkEnd = new Date(wkStart.getFullYear(), wkStart.getMonth(), wkStart.getDate() + 6);
+                const wkNum = getISOWeekNumber(wkStart);
 
                 html += `
-                    <div onclick="selectMobileDateAndOpen(${y}, ${m}, ${d})" class="mobile-surface border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-xs cursor-pointer active:scale-[0.99] transition ${isSelectedRapid ? 'ring-2 ring-blue-500 dark:ring-arma-gold' : ''} ${!isSameMonth ? 'opacity-55' : ''}">
-                        <div class="flex items-center gap-3 min-w-0 flex-1">
-                            <div class="w-9 text-center flex-shrink-0">
-                                <span class="block text-[10px] uppercase font-bold ${isHol ? 'text-red-500' : 'opacity-55'}">${daysShort[dObj.getDay()]}</span>
-                                <span class="text-lg font-black leading-none ${isHol ? 'text-red-500' : ''}">${d}</span>
-                            </div>
-                            ${dayData.shift
-                                ? `<span style="background:${st.bg}; color:${st.text};" class="px-2.5 py-1 rounded-xl font-bold text-xs min-w-[60px] text-center flex-shrink-0 shadow-2xs">${st.label}</span>`
-                                : `<span class="px-2.5 py-1 rounded-xl bg-gray-500/10 opacity-45 font-bold text-xs min-w-[60px] text-center flex-shrink-0">—</span>`
-                            }
-                            <div class="flex flex-col min-w-0 flex-1">
-                                <div class="text-xs font-bold font-mono flex items-center gap-1.5">
-                                    <span>${(dayData.start && dayData.end) ? `${dayData.start} - ${dayData.end}` : (dayData.shift ? 'Tutto il giorno' : 'Libero')}</span>
-                                    ${dayData.mos ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-arma-gold font-extrabold">MOS</span>' : ''}
-                                </div>
-                                ${dayData.note ? `<span class="text-[11px] opacity-65 truncate mt-0.5">${dayData.note}</span>` : ''}
-                            </div>
-                        </div>
-                        <div class="text-right flex-shrink-0">
-                            ${res.otMins ? `<span class="text-xs font-black font-mono text-amber-600 dark:text-arma-gold block">+${formatTime(res.otMins)}</span>` : ''}
-                            ${res.ordMins ? `<span class="text-[10px] font-mono opacity-55 block">${formatTime(res.ordMins)}</span>` : ''}
-                        </div>
+                    <div class="flex items-center justify-between px-2 pt-2">
+                        <span class="text-xs font-black uppercase tracking-wide opacity-75">Settimana ${wkNum}</span>
+                        <span class="text-[11px] font-mono font-bold opacity-50">${wkStart.getDate()} ${MONTHS[wkStart.getMonth()]} - ${wkEnd.getDate()} ${MONTHS[wkEnd.getMonth()]} ${wkEnd.getFullYear()}</span>
                     </div>
                 `;
+
+                for (let i = 0; i < 7; i++) {
+                    const dObj = new Date(wkStart.getFullYear(), wkStart.getMonth(), wkStart.getDate() + i);
+                    const y = dObj.getFullYear();
+                    const m = dObj.getMonth();
+                    const d = dObj.getDate();
+                    if (y < 2026 || y > 2035) continue;
+                    ensureYearData(y);
+
+                    const isSelectedRapid = mobileQuickMode && (y === currentYear && m === currentMonth && d === selectedMobileDay);
+                    const isHol = isHoliday(y, m, d);
+                    const dayData = (allData[y] && allData[y][m] && allData[y][m][d]) ? allData[y][m][d] : getEmptyDay();
+                    const res = calcDayLogic(dayData);
+                    const st = getShiftBadgeStyle(dayData);
+
+                    html += `
+                        <div onclick="selectMobileDateAndOpen(${y}, ${m}, ${d})" class="mobile-surface border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-xs cursor-pointer active:scale-[0.99] transition ${isSelectedRapid ? 'ring-2 ring-blue-500 dark:ring-arma-gold' : ''}">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="w-9 text-center flex-shrink-0">
+                                    <span class="block text-[10px] uppercase font-bold ${isHol ? 'text-red-500' : 'opacity-55'}">${daysShort[dObj.getDay()]}</span>
+                                    <span class="text-lg font-black leading-none ${isHol ? 'text-red-500' : ''}">${d}</span>
+                                </div>
+                                ${dayData.shift
+                                    ? `<span style="background:${st.bg}; color:${st.text};" class="px-2.5 py-1 rounded-xl font-bold text-xs min-w-[60px] text-center flex-shrink-0 shadow-2xs">${st.label}</span>`
+                                    : `<span class="px-2.5 py-1 rounded-xl bg-gray-500/10 opacity-45 font-bold text-xs min-w-[60px] text-center flex-shrink-0">—</span>`
+                                }
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <div class="text-xs font-bold font-mono flex items-center gap-1.5">
+                                        <span>${(dayData.start && dayData.end) ? `${dayData.start} - ${dayData.end}` : (dayData.shift ? 'Tutto il giorno' : 'Libero')}</span>
+                                        ${dayData.mos ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-arma-gold font-extrabold">MOS</span>' : ''}
+                                    </div>
+                                    ${dayData.note ? `<span class="text-[11px] opacity-65 truncate mt-0.5">${dayData.note}</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                ${res.otMins ? `<span class="text-xs font-black font-mono text-amber-600 dark:text-arma-gold block">+${formatTime(res.otMins)}</span>` : ''}
+                                ${res.ordMins ? `<span class="text-[10px] font-mono opacity-55 block">${formatTime(res.ordMins)}</span>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
             }
+
+            html += `
+                <button type="button" onclick="loadMoreMobileWeeks(1)" class="w-full py-2.5 rounded-2xl mobile-surface border text-xs font-extrabold text-amber-600 dark:text-arma-gold active:scale-[0.99] transition flex items-center justify-center gap-1.5 shadow-xs mt-1">
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i> Carica settimane successive
+                </button>
+            `;
             container.innerHTML = html;
         }
 
@@ -2889,23 +3072,51 @@
             if (filterBtn) filterBtn.innerText = `Solo compilati: ${mobileAgendaOnlyFilled ? 'ON' : 'OFF'}`;
             if (!list) return;
 
-            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             const daysShort = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+            const startDate = new Date(currentYear, currentMonth, 1);
             let html = '';
+            let lastMonthKey = '';
+            let renderedCount = 0;
 
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dayData = (shiftData && shiftData[currentMonth] && shiftData[currentMonth][day]) ? shiftData[currentMonth][day] : getEmptyDay();
+            if (!(currentYear === 2026 && currentMonth === 0)) {
+                html += `
+                    <button type="button" onclick="loadMoreMobileAgenda(-1)" class="w-full py-2 rounded-2xl mobile-surface border text-xs font-bold opacity-70 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-chevron-up text-[10px]"></i> Mese precedente
+                    </button>
+                `;
+            }
+
+            for (let i = 0; i < mobileAgendaDaysCount; i++) {
+                const dObj = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+                const y = dObj.getFullYear();
+                const m = dObj.getMonth();
+                const day = dObj.getDate();
+                if (y > 2035) break;
+                ensureYearData(y);
+
+                const dayData = (allData[y] && allData[y][m] && allData[y][m][day]) ? allData[y][m][day] : getEmptyDay();
                 const isFilled = !!(dayData.shift || dayData.start || dayData.note);
                 if (mobileAgendaOnlyFilled && !isFilled) continue;
 
-                const dObj = new Date(currentYear, currentMonth, day);
-                const isHol = isHoliday(currentYear, currentMonth, day);
-                const isSelectedRapid = mobileQuickMode && (day === selectedMobileDay);
+                const monthKey = `${y}-${m}`;
+                if (monthKey !== lastMonthKey) {
+                    lastMonthKey = monthKey;
+                    html += `
+                        <div class="flex items-baseline justify-between px-2 pt-2">
+                            <span class="text-sm font-black uppercase tracking-wide">${MONTHS_FULL[m]}</span>
+                            <span class="text-xs font-mono font-bold opacity-50">${y}</span>
+                        </div>
+                    `;
+                }
+
+                const isHol = isHoliday(y, m, day);
+                const isSelectedRapid = mobileQuickMode && (y === currentYear && m === currentMonth && day === selectedMobileDay);
                 const res = calcDayLogic(dayData);
                 const st = getShiftBadgeStyle(dayData);
+                renderedCount++;
 
                 html += `
-                    <div onclick="handleMobileDayTap(${day})" class="mobile-surface border rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-xs cursor-pointer ${isSelectedRapid ? 'ring-2 ring-blue-500 dark:ring-arma-gold' : ''}">
+                    <div onclick="selectMobileDateAndOpen(${y}, ${m}, ${day})" class="mobile-surface border rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-xs cursor-pointer ${isSelectedRapid ? 'ring-2 ring-blue-500 dark:ring-arma-gold' : ''}">
                         <div class="flex items-center gap-2.5 min-w-0 flex-1">
                             <span class="w-12 text-xs font-black flex-shrink-0 ${isHol ? 'text-red-500' : ''}">${day} <span class="text-[10px] uppercase opacity-60">${daysShort[dObj.getDay()]}</span></span>
                             ${dayData.shift
@@ -2922,7 +3133,17 @@
                 `;
             }
 
-            list.innerHTML = html || '<p class="text-xs opacity-50 italic text-center py-6">Nessun giorno compilato in questo mese.</p>';
+            if (renderedCount === 0) {
+                html += '<p class="text-xs opacity-50 italic text-center py-6">Nessun giorno compilato nel periodo visualizzato.</p>';
+            }
+
+            html += `
+                <button type="button" onclick="loadMoreMobileAgenda(1)" class="w-full py-2.5 rounded-2xl mobile-surface border text-xs font-extrabold text-amber-600 dark:text-arma-gold active:scale-[0.99] transition flex items-center justify-center gap-1.5 shadow-xs mt-1">
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i> Carica giorni successivi
+                </button>
+            `;
+
+            list.innerHTML = html;
         }
 
         function renderMobileYearView() {
@@ -2930,39 +3151,77 @@
             if (!container) return;
 
             let html = '';
-            for (let m = 0; m < 12; m++) {
-                const daysInM = new Date(currentYear, m + 1, 0).getDate();
-                const firstIdx = (new Date(currentYear, m, 1).getDay() + 6) % 7;
-                let miniCells = '';
-                for (let i = 0; i < firstIdx; i++) miniCells += '<span></span>';
+            // Mostra tutti gli anni dal 2026 al 2035 in scorrimento continuo verticale
+            for (const yr of AVAILABLE_YEARS) {
+                ensureYearData(yr);
+                let monthsGridHtml = '';
 
-                for (let d = 1; d <= daysInM; d++) {
-                    const dData = (shiftData && shiftData[m] && shiftData[m][d]) ? shiftData[m][d] : null;
-                    const isHol = isHoliday(currentYear, m, d);
-                    let cellStyle = '';
-                    let textCls = isHol ? 'text-red-500 font-bold' : 'opacity-65';
-                    if (dData && dData.shift) {
-                        const st = getShiftBadgeStyle(dData);
-                        cellStyle = `background:${st.bg}; color:${st.text};`;
-                        textCls = 'font-black';
+                for (let m = 0; m < 12; m++) {
+                    const daysInM = new Date(yr, m + 1, 0).getDate();
+                    const firstIdx = (new Date(yr, m, 1).getDay() + 6) % 7;
+                    let miniCells = '';
+                    for (let i = 0; i < firstIdx; i++) miniCells += '<span></span>';
+
+                    for (let d = 1; d <= daysInM; d++) {
+                        const dData = (allData[yr] && allData[yr][m] && allData[yr][m][d]) ? allData[yr][m][d] : null;
+                        const isHol = isHoliday(yr, m, d);
+                        let cellStyle = '';
+                        let textCls = isHol ? 'text-red-500 font-bold' : 'opacity-65';
+                        if (dData && dData.shift) {
+                            const st = getShiftBadgeStyle(dData);
+                            cellStyle = `background:${st.bg}; color:${st.text};`;
+                            textCls = 'font-black';
+                        }
+                        miniCells += `<span style="${cellStyle}" class="text-[8px] leading-4 text-center rounded ${textCls}">${d}</span>`;
                     }
-                    miniCells += `<span style="${cellStyle}" class="text-[8px] leading-4 text-center rounded ${textCls}">${d}</span>`;
+
+                    const isCurrM = (yr === currentYear && m === currentMonth);
+                    monthsGridHtml += `
+                        <div onclick="jumpFromYearView(${yr}, ${m})" class="mobile-surface border rounded-2xl p-2 cursor-pointer shadow-xs transition ${isCurrM ? 'ring-2 ring-slate-900 dark:ring-arma-gold' : ''}">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-black uppercase">${MONTHS[m]}</span>
+                            </div>
+                            <div class="grid grid-cols-7 gap-0.5">
+                                ${miniCells}
+                            </div>
+                        </div>
+                    `;
                 }
 
-                const isCurrM = (m === currentMonth);
+                const isCurrY = (yr === currentYear);
                 html += `
-                    <div onclick="currentMonth=${m}; selectedMobileDay=1; mobileViewMode='month'; renderApp();" class="mobile-surface border rounded-2xl p-2.5 cursor-pointer shadow-xs transition ${isCurrM ? 'ring-2 ring-slate-900 dark:ring-arma-gold' : ''}">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs font-black uppercase">${MONTHS[m]}</span>
-                            <span class="text-[9px] font-mono opacity-55">${formatTime(calcTotals(m).totalOt)} str</span>
+                    <div id="mobile-year-block-${yr}" class="flex flex-col gap-2">
+                        <div class="flex items-center justify-between px-1.5 pt-1">
+                            <h3 class="text-2xl font-black tracking-tight ${isCurrY ? 'text-amber-600 dark:text-arma-gold' : ''}">${yr}</h3>
+                            ${isCurrY ? '<span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-arma-gold/20 text-amber-700 dark:text-arma-gold">Anno attivo</span>' : ''}
                         </div>
-                        <div class="grid grid-cols-7 gap-0.5">
-                            ${miniCells}
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            ${monthsGridHtml}
                         </div>
                     </div>
                 `;
             }
             container.innerHTML = html;
+
+            // Scorre automaticamente all'anno attualmente selezionato
+            setTimeout(() => {
+                const targetEl = document.getElementById(`mobile-year-block-${currentYear}`);
+                if (targetEl && mobileViewMode === 'year') {
+                    targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+                }
+            }, 30);
+        }
+
+        function jumpFromYearView(yr, m) {
+            currentYear = yr;
+            currentMonth = m;
+            selectedMobileDay = 1;
+            mobileViewMode = 'month';
+            const ySel = document.getElementById('year-select');
+            if (ySel) ySel.value = currentYear.toString();
+            initYearData(currentYear);
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function selectMobileDateAndOpen(y, m, d) {
@@ -2977,7 +3236,12 @@
                 if (ySel) ySel.value = currentYear.toString();
                 initYearData(currentYear);
             }
-            if (changedYear || changedMonth) renderApp();
+            if (changedYear || changedMonth) {
+                renderMonthSelector();
+                renderDaysTable();
+                updateSummaryAndChart();
+                renderLicenzeBox();
+            }
             handleMobileDayTap(d);
         }
 
