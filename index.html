@@ -477,7 +477,7 @@
                 padding-bottom: 0 !important;
             }
             #mobile-calendar-wrapper {
-                height: calc(100dvh - env(safe-area-inset-top, 0px) - 78px);
+                height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 78px);
                 overflow: hidden;
             }
             #mobile-cal-stage {
@@ -1044,7 +1044,7 @@
 
                         <div class="px-4 py-3 flex items-center justify-between gap-2">
                             <span class="text-xs font-bold opacity-75">Versione App</span>
-                            <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.0</span>
+                            <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.1</span>
                         </div>
                     </div>
                 </div>
@@ -1058,7 +1058,7 @@
 
     <!-- Tasto Compilazione Rapida Flottante (Stile Originale Squircle) -->
     <button type="button" id="btn-mobile-pencil" onclick="toggleMobileQuickMode()"
-        class="fixed right-4 lg:right-6 bottom-[82px] lg:bottom-6 w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-arma-navy dark:bg-arma-gold text-arma-gold dark:text-slate-950 border border-arma-gold/40 shadow-xl flex items-center justify-center z-40 active:scale-90 hover:scale-105 transition" title="Inserimento Rapido 1-Tocco">
+        class="fixed right-3.5 lg:right-6 bottom-[calc(env(safe-area-inset-bottom,0px)+80px)] lg:bottom-6 w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-arma-navy dark:bg-arma-gold text-arma-gold dark:text-slate-950 border border-arma-gold/40 shadow-xl flex items-center justify-center z-[45] active:scale-90 hover:scale-105 transition" title="Inserimento Rapido 1-Tocco">
         <i class="fa-solid fa-pen-to-square text-base"></i>
     </button>
 
@@ -1311,7 +1311,7 @@
     </div>
 
     <script>
-        const APP_VERSION = 'v12.0';
+        const APP_VERSION = 'v12.1';
         const APP_BUILD_DATE = '08/12/2026';
 
         const firebaseConfig = {
@@ -2934,16 +2934,20 @@
             return results;
         }
 
-        function addMemoForDate(y, m, d, titleInputId = 'modal-memo-title', timeInputId = 'modal-memo-time', freqSelectId = 'modal-memo-freq') {
+        function addMemoForDate(y, m, d, titleInputId = 'modal-memo-title', detailInputId = 'modal-memo-details', timeInputId = 'modal-memo-time', freqSelectId = 'modal-memo-freq') {
             if (!currentCode) return;
             const titleEl = document.getElementById(titleInputId);
+            const detailEl = document.getElementById(detailInputId);
             const timeEl = document.getElementById(timeInputId);
             const freqEl = document.getElementById(freqSelectId);
-            const title = (titleEl ? titleEl.value : '').trim();
-            if (!title) {
-                showToast("Scrivi un testo per il memo");
+            const rawTitle = (titleEl ? titleEl.value : '').trim();
+            const rawDetails = (detailEl ? detailEl.value : '').trim();
+            if (!rawTitle && !rawDetails) {
+                showToast("Inserisci almeno un titolo o un dettaglio per il memo");
                 return;
             }
+            const title = (rawTitle || rawDetails.slice(0, 18)).slice(0, 24);
+            const details = rawDetails.slice(0, 300);
             const time = cleanTimeFormat(timeEl ? timeEl.value : '');
             const freq = freqEl ? freqEl.value : 'none';
             const key = getMemoDateKey(y, m, d);
@@ -2952,7 +2956,8 @@
                 if (!Array.isArray(allData.recurringMemos)) allData.recurringMemos = [];
                 allData.recurringMemos.push({
                     id: 'rmemo_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-                    title: title.slice(0, 80),
+                    title,
+                    details,
                     time,
                     color: selectedMemoColor,
                     freq,
@@ -2965,13 +2970,15 @@
                 if (!Array.isArray(allData.memos[key])) allData.memos[key] = [];
                 allData.memos[key].push({
                     id: 'memo_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-                    title: title.slice(0, 80),
+                    title,
+                    details,
                     time,
                     color: selectedMemoColor
                 });
             }
 
             if (titleEl) titleEl.value = '';
+            if (detailEl) detailEl.value = '';
             if (timeEl) timeEl.value = '';
             if (freqEl) freqEl.value = 'none';
 
@@ -3270,11 +3277,12 @@
                     if (!Array.isArray(list)) continue;
                     const [yr, mo, dy] = dateKey.split('-').map(Number);
                     list.forEach(memo => {
-                        if ((memo.title || '').toLowerCase().includes(q)) {
+                        const memoHay = `${memo.title || ''} ${memo.details || ''}`.toLowerCase();
+                        if (memoHay.includes(q)) {
                             matches.push({
                                 y: yr, m: mo - 1, d: dy,
                                 kind: 'Memo',
-                                title: memo.title,
+                                title: memo.details ? `${memo.title} — ${memo.details}` : memo.title,
                                 sub: `${dy} ${MONTHS[mo - 1]} ${yr}` + (memo.time ? ` • ${memo.time}` : ''),
                                 color: memo.color || '#0EA5E9'
                             });
@@ -3286,11 +3294,12 @@
             // 3. Ricerca in Memo ricorrenti
             if (Array.isArray(allData.recurringMemos)) {
                 allData.recurringMemos.forEach(rm => {
-                    if ((rm.title || '').toLowerCase().includes(q)) {
+                    const rmHay = `${rm.title || ''} ${rm.details || ''}`.toLowerCase();
+                    if (rmHay.includes(q)) {
                         matches.push({
                             y: currentYear, m: rm.freq === 'yearly' ? rm.month : currentMonth, d: rm.day,
                             kind: rm.freq === 'yearly' ? 'Annuale' : 'Mensile',
-                            title: rm.title,
+                            title: rm.details ? `${rm.title} — ${rm.details}` : rm.title,
                             sub: (rm.freq === 'yearly' ? `Ogni ${rm.day} ${MONTHS[rm.month]}` : `Ogni giorno ${rm.day} del mese`) + (rm.time ? ` • ${rm.time}` : ''),
                             color: rm.color || '#0EA5E9'
                         });
@@ -3394,6 +3403,7 @@
                         lines.push(`DTEND;VALUE=DATE:${nextDateStr}`);
                     }
                     lines.push(`SUMMARY:${escIcs('Memo: ' + m.title)}`);
+                    if (m.details) lines.push(`DESCRIPTION:${escIcs(m.details)}`);
                     lines.push('END:VEVENT');
                     eventsCount++;
                 });
@@ -3941,7 +3951,7 @@
                 if (dayMemos.length > 0) {
                     const firstM = dayMemos[0];
                     const mTextCol = getContrastTextColor(firstM.color);
-                    memoHtml = `<div style="background:${firstM.color}; color:${mTextCol};" class="w-full text-center text-[10px] lg:text-[11px] font-bold tracking-[-0.015em] px-1 lg:px-1.5 py-[2.5px] lg:py-1 rounded-[5px] lg:rounded-lg memo-clamp-2 leading-[1.15] mt-1 shadow-2xs">${firstM.title}${dayMemos.length > 1 ? ` +${dayMemos.length - 1}` : ''}</div>`;
+                    memoHtml = `<div style="background:${firstM.color}; color:${mTextCol};" class="w-full text-center text-[10px] lg:text-[11px] font-extrabold tracking-[-0.02em] px-1 lg:px-1.5 py-[2.5px] lg:py-1 rounded-[5px] lg:rounded-lg truncate leading-tight mt-1 shadow-2xs">${firstM.title}${dayMemos.length > 1 ? ` +${dayMemos.length - 1}` : ''}</div>`;
                 } else if (hasNote) {
                     memoHtml = `<div class="w-full text-center text-[10px] lg:text-[11px] font-bold tracking-[-0.015em] px-1 lg:px-1.5 py-[2.5px] lg:py-1 rounded-[5px] lg:rounded-lg bg-purple-600 text-white memo-clamp-2 leading-[1.15] mt-1 shadow-2xs">${dayData.note}</div>`;
                 }
@@ -4055,12 +4065,15 @@
 
             const memoListHtml = dayMemos.length > 0
                 ? dayMemos.map(m => `
-                    <div class="inner-box rounded-xl px-3 py-2 flex items-center justify-between gap-2" style="border-left: 4px solid ${m.color};">
+                    <div class="inner-box rounded-xl px-3 py-2 flex items-start justify-between gap-2" style="border-left: 4px solid ${m.color};">
                         <div class="min-w-0 flex-1">
-                            <span class="block text-xs font-bold truncate">${m.recurring ? '<i class="fa-solid fa-rotate text-[9px] text-sky-500 mr-1" title="Ricorrente"></i>' : ''}${m.title}</span>
-                            ${m.time ? `<span class="text-[10px] mob-mono-font opacity-65"><i class="fa-regular fa-clock mr-1"></i>${m.time}</span>` : ''}
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-xs font-extrabold">${m.recurring ? '<i class="fa-solid fa-rotate text-[9px] text-sky-500 mr-1" title="Ricorrente"></i>' : ''}${m.title}</span>
+                                ${m.time ? `<span class="text-[10px] mob-mono-font opacity-65"><i class="fa-regular fa-clock mr-0.5"></i>${m.time}</span>` : ''}
+                            </div>
+                            ${m.details ? `<p class="text-[11px] opacity-80 leading-snug mt-0.5 break-words">${m.details}</p>` : ''}
                         </div>
-                        <button type="button" onclick="deleteMemoForDate(${currentYear}, ${currentMonth}, ${day}, '${m.id}')" class="text-red-500 px-1.5 py-1 text-xs active:scale-90"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" onclick="deleteMemoForDate(${currentYear}, ${currentMonth}, ${day}, '${m.id}')" class="text-red-500 px-1.5 py-0.5 text-xs active:scale-90 flex-shrink-0"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 `).join('')
                 : '<p class="text-xs opacity-45 italic text-center py-3">Nessun memo personale per questa giornata.</p>';
@@ -4104,7 +4117,7 @@
                     <!-- Aggiunta rapida Memo direttamente in vista Giorno -->
                     <div class="mt-auto pt-2 border-t border-gray-500/15 flex flex-col gap-2">
                         <div class="flex items-center gap-1.5">
-                            <input type="text" id="dayview-memo-title" placeholder="Nuovo memo (es. Visita, Udienza...)" class="flex-1 input-box !py-2 !px-2.5 text-xs font-semibold">
+                            <input type="text" id="dayview-memo-title" maxlength="24" placeholder="Titolo breve (pillola, es. Udienza)" class="flex-1 input-box !py-2 !px-2.5 text-xs font-bold">
                             <input type="text" id="dayview-memo-time" inputmode="numeric" maxlength="5" placeholder="Ora" class="w-14 input-box time-box !py-2 text-xs">
                             <select id="dayview-memo-freq" class="input-box !py-2 !px-1.5 text-[10.5px] font-bold" title="Ricorrenza">
                                 <option value="none">Singolo</option>
@@ -4112,11 +4125,12 @@
                                 <option value="yearly">Annuale</option>
                             </select>
                         </div>
+                        <input type="text" id="dayview-memo-details" maxlength="300" placeholder="Dettagli completi (visibili aprendo il giorno, opzionale)..." class="w-full input-box !py-2 !px-2.5 text-xs font-medium">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-1.5">
                                 ${MEMO_COLORS.map(c => `<button type="button" onclick="selectedMemoColor='${c}'; renderMobileAgendaView();" style="background:${c};" class="w-5 h-5 rounded-full transition ${selectedMemoColor === c ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white scale-110' : 'opacity-70'}"></button>`).join('')}
                             </div>
-                            <button type="button" onclick="addMemoForDate(${currentYear}, ${currentMonth}, ${day}, 'dayview-memo-title', 'dayview-memo-time', 'dayview-memo-freq')" class="px-3.5 py-1.5 rounded-xl bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 font-extrabold text-xs shadow-xs active:scale-95 transition">
+                            <button type="button" onclick="addMemoForDate(${currentYear}, ${currentMonth}, ${day}, 'dayview-memo-title', 'dayview-memo-details', 'dayview-memo-time', 'dayview-memo-freq')" class="px-3.5 py-1.5 rounded-xl bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 font-extrabold text-xs shadow-xs active:scale-95 transition">
                                 <i class="fa-solid fa-plus mr-1"></i>Aggiungi
                             </button>
                         </div>
@@ -4253,12 +4267,15 @@
 
             const memosModalHtml = dayMemos.length > 0
                 ? dayMemos.map(m => `
-                    <div class="inner-box rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2" style="border-left: 3.5px solid ${m.color};">
+                    <div class="inner-box rounded-xl px-2.5 py-2 flex items-start justify-between gap-2" style="border-left: 3.5px solid ${m.color};">
                         <div class="min-w-0 flex-1">
-                            <span class="block text-xs font-bold truncate">${m.recurring ? '<i class="fa-solid fa-rotate text-[9px] text-sky-500 mr-1" title="Ricorrente"></i>' : ''}${m.title}</span>
-                            ${m.time ? `<span class="text-[10px] mob-mono-font opacity-65">${m.time}</span>` : ''}
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-xs font-extrabold">${m.recurring ? '<i class="fa-solid fa-rotate text-[9px] text-sky-500 mr-1" title="Ricorrente"></i>' : ''}${m.title}</span>
+                                ${m.time ? `<span class="text-[10px] mob-mono-font opacity-65"><i class="fa-regular fa-clock mr-0.5"></i>${m.time}</span>` : ''}
+                            </div>
+                            ${m.details ? `<p class="text-[11px] opacity-80 leading-snug mt-0.5 break-words">${m.details}</p>` : ''}
                         </div>
-                        <button type="button" onclick="deleteMemoForDate(${currentYear}, ${currentMonth}, ${day}, '${m.id}')" class="text-red-500 px-1.5 py-0.5 text-xs"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" onclick="deleteMemoForDate(${currentYear}, ${currentMonth}, ${day}, '${m.id}')" class="text-red-500 px-1.5 py-0.5 text-xs flex-shrink-0"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 `).join('')
                 : '<span class="text-[11px] opacity-45 italic">Nessun memo inserito</span>';
@@ -4379,7 +4396,7 @@
                         </span>
                         <div class="flex flex-col gap-1.5">${memosModalHtml}</div>
                         <div class="flex items-center gap-1.5 mt-1">
-                            <input type="text" id="modal-memo-title" placeholder="Aggiungi memo personale..." class="flex-1 input-box !py-1.5 !px-2.5 text-xs font-semibold">
+                            <input type="text" id="modal-memo-title" maxlength="24" placeholder="Titolo breve (pillola, es. Testim.)" class="flex-1 input-box !py-1.5 !px-2.5 text-xs font-bold">
                             <input type="text" id="modal-memo-time" inputmode="numeric" maxlength="5" placeholder="Ora" class="w-14 input-box time-box !py-1.5 text-xs">
                             <select id="modal-memo-freq" class="input-box !py-1.5 !px-1 text-[10px] font-bold" title="Ricorrenza">
                                 <option value="none">Singolo</option>
@@ -4387,11 +4404,12 @@
                                 <option value="yearly">Annuale</option>
                             </select>
                         </div>
+                        <input type="text" id="modal-memo-details" maxlength="300" placeholder="Dettagli memo (visibili aprendo il giorno, opzionale)..." class="w-full input-box !py-1.5 !px-2.5 text-xs font-medium">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-1.5">
                                 ${MEMO_COLORS.map(c => `<button type="button" onclick="selectedMemoColor='${c}'; renderMobileDayModalContent(${day});" style="background:${c};" class="w-5 h-5 rounded-full transition ${selectedMemoColor === c ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white scale-110' : 'opacity-70'}"></button>`).join('')}
                             </div>
-                            <button type="button" onclick="addMemoForDate(${currentYear}, ${currentMonth}, ${day}, 'modal-memo-title', 'modal-memo-time', 'modal-memo-freq')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] shadow-xs active:scale-95 transition">
+                            <button type="button" onclick="addMemoForDate(${currentYear}, ${currentMonth}, ${day}, 'modal-memo-title', 'modal-memo-details', 'modal-memo-time', 'modal-memo-freq')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] shadow-xs active:scale-95 transition">
                                 <i class="fa-solid fa-plus mr-1"></i>Aggiungi Memo
                             </button>
                         </div>
