@@ -3313,8 +3313,7 @@
             ensureYearData(currentYear);
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             const pad = (n) => n.toString().padStart(2, '0');
-            const escIcs = (str) => (str || '').replace(/\/g, '\\').replace(/;/g, '\;').replace(/,/g, '\,').replace(/
-/g, '\n');
+            const escIcs = (str) => (str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
             let lines = [
                 'BEGIN:VCALENDAR',
@@ -3389,8 +3388,7 @@
                 return;
             }
 
-            const blob = new Blob([lines.join('
-')], { type: 'text/calendar;charset=utf-8' });
+            const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
