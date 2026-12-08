@@ -423,13 +423,20 @@
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            padding: 3px 3px 4px 3px;
+            padding: 3px 1.5px 4px 1.5px;
             position: relative;
             cursor: pointer;
             transition: background-color 0.12s ease;
-            border-right: 1px solid rgba(148, 163, 184, 0.16);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            border-right: 1px solid rgba(148, 163, 184, 0.14);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
             overflow: hidden;
+        }
+        .memo-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
         }
         .ss-grid-cell:hover {
             background-color: rgba(212, 175, 55, 0.08);
@@ -452,14 +459,11 @@
             box-shadow: inset 0 2.5px 0 rgba(239, 68, 68, 0.65);
         }
         html.light .ss-today-cell {
-            background-color: rgb(var(--brand-primary)) !important;
-            color: #FFFFFF !important;
-            border-radius: 8px;
+            background-color: rgb(var(--brand-accent) / 0.12) !important;
         }
         html.dark .ss-today-cell {
-            background-color: rgb(var(--brand-accent) / 0.2) !important;
-            box-shadow: inset 0 0 0 2px rgb(var(--brand-accent));
-            border-radius: 8px;
+            background-color: rgb(var(--brand-accent) / 0.14) !important;
+            box-shadow: inset 0 0 0 1.5px rgb(var(--brand-accent) / 0.55);
         }
         .ss-selected-rapid {
             box-shadow: inset 0 0 0 2.5px rgb(var(--brand-accent)) !important;
@@ -627,7 +631,7 @@
     </div>
 
     <!-- Contenuto Applicazione Principale -->
-    <div id="app-screen" class="flex-1 flex flex-col app-locked transition-all duration-300 w-full max-w-[1600px] mx-auto px-1 sm:px-3 mt-1 lg:mt-0">
+    <div id="app-screen" class="flex-1 flex flex-col app-locked transition-all duration-300 w-full max-w-[1600px] mx-auto px-0 lg:px-3 mt-1 lg:mt-0">
         <main class="flex-1 w-full flex flex-col lg:flex-row gap-3 items-start relative">
             
             <!-- Sidebar Riepiloghi (Desktop fisso a sinistra / Mobile Tab Riepilogo) -->
@@ -794,9 +798,9 @@
             <section id="days-section" class="flex-1 min-w-0 mobile-clean-section flex flex-col relative w-full mb-2">
                 <div id="top-l104-banner" class="hidden"></div>
 
-                <div id="mobile-calendar-wrapper" class="flex flex-col px-2 lg:px-1 pt-2.5 lg:pt-0 pb-1 gap-2 lg:gap-3">
+                <div id="mobile-calendar-wrapper" class="flex flex-col px-0.5 lg:px-1 pt-2 lg:pt-0 pb-1 gap-1.5 lg:gap-3">
                     <!-- Testata Originale: Accento verticale oro + Font Outfit + Controlli -->
-                    <div class="flex items-center justify-between flex-shrink-0 px-0.5">
+                    <div class="flex items-center justify-between flex-shrink-0 px-2 lg:px-0.5">
                         <button type="button" onclick="setMobileView(mobileViewMode === 'year' ? 'month' : 'year')" class="flex items-baseline gap-2.5 border-l-4 border-arma-gold pl-2.5 text-left active:opacity-70 transition">
                             <h2 id="ss-month-heading" class="text-[24px] lg:text-[28px] mob-heading-font font-extrabold tracking-tight leading-none">Dicembre</h2>
                             <span id="ss-year-heading" class="text-xs lg:text-sm font-bold opacity-50 mob-mono-font">2026</span>
@@ -821,7 +825,7 @@
                     </div>
 
                     <!-- Selettore Viste: 4 viste su Smartphone, 5 viste (con Elenco) su PC/Desktop -->
-                    <div class="flex-shrink-0">
+                    <div class="flex-shrink-0 px-1.5 lg:px-0">
                         <div class="grid grid-cols-4 lg:grid-cols-5 gap-1 p-1 rounded-xl bg-slate-200/85 dark:bg-slate-800/85">
                             <button type="button" id="mview-btn-year" onclick="setMobileView('year')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Anno</button>
                             <button type="button" id="mview-btn-month" onclick="setMobileView('month')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Mese</button>
@@ -1036,6 +1040,11 @@
                             <span id="mobile-sync-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                 <span class="w-2 h-2 bg-emerald-500 rounded-full blink-sync"></span> Cloud Attivo
                             </span>
+                        </div>
+
+                        <div class="px-4 py-3 flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold opacity-75">Versione App</span>
+                            <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.0</span>
                         </div>
                     </div>
                 </div>
@@ -1302,6 +1311,9 @@
     </div>
 
     <script>
+        const APP_VERSION = 'v12.0';
+        const APP_BUILD_DATE = '08/12/2026';
+
         const firebaseConfig = {
             apiKey: "AIzaSyDdAKESFQhXFmkjd1niesQJ3MAZfIH9M4U",
             projectId: "memoriale-locale"
@@ -1425,7 +1437,13 @@
             showToast("Modalità Offline attiva: salvataggio locale attivo");
         });
 
+        function initAppVersionUI() {
+            const badge = document.getElementById('app-version-badge');
+            if (badge) badge.innerText = `${APP_VERSION} • ${APP_BUILD_DATE}`;
+        }
+
         window.onload = async function() {
+            initAppVersionUI();
             registerOfflineServiceWorker();
             initTheme();
             await checkBiometricSupport();
@@ -3903,8 +3921,8 @@
                 let desktopTimeHtml = '';
                 if (dayData.shift) {
                     const st = getShiftBadgeStyle(dayData);
-                    const icHtml = st.icon ? `<i class="fa-solid ${st.icon} text-[8px] lg:text-[11px] mr-0.5 lg:mr-1.5 opacity-95"></i>` : '';
-                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="shift-pill-soft w-full text-center text-[9.5px] lg:text-xs font-extrabold px-1 lg:px-2 py-[2px] lg:py-1 rounded-md lg:rounded-xl truncate leading-tight mt-0.5 lg:mt-1.5">${icHtml}${st.label}</div>`;
+                    const icHtml = st.icon ? `<i class="hidden lg:inline fa-solid ${st.icon} text-[11px] mr-1.5 opacity-95"></i>` : '';
+                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="shift-pill-soft w-full text-center text-[10.5px] lg:text-xs font-extrabold tracking-[-0.02em] lg:tracking-normal px-0.5 lg:px-2 py-[3px] lg:py-1 rounded-[5px] lg:rounded-xl truncate leading-tight mt-1 lg:mt-1.5">${icHtml}${st.label}</div>`;
                     if (dayData.start && dayData.end) {
                         desktopTimeHtml = `<div class="hidden lg:block text-center text-[10.5px] mob-mono-font font-semibold opacity-75 leading-tight mt-1 truncate">${dayData.start} - ${dayData.end}${dayData.mos ? ' <span class="text-amber-600 dark:text-arma-gold font-bold">M</span>' : ''}</div>`;
                     }
@@ -3912,26 +3930,30 @@
 
                 let otLineHtml = '';
                 if (res.otMins > 0) {
-                    const otH = (res.otMins / 60);
-                    const otLabel = Number.isInteger(otH) ? `${otH}h` : formatTime(res.otMins);
-                    otLineHtml = `<div class="flex items-center justify-center lg:justify-start gap-1 mt-0.5 lg:mt-1 px-0.5 text-[8.5px] lg:text-[11px] font-bold opacity-90 leading-none">
-                        <span class="w-1.5 h-1.5 lg:w-2 lg:h-2 rounded-full bg-amber-500 flex-shrink-0"></span>
-                        <span class="truncate mob-mono-font">+${otLabel}</span>
+                    const otH = res.otMins / 60;
+                    const otCompact = Number.isInteger(otH) ? `${otH}h` : (res.otMins % 30 === 0 ? `${otH.toString().replace('.', ',')}h` : formatTime(res.otMins));
+                    otLineHtml = `<div class="w-full text-center mt-1 px-0.5">
+                        <span class="inline-block w-full py-[1px] lg:py-[2px] px-1 rounded-full border border-slate-300/90 dark:border-slate-600 bg-white/95 dark:bg-slate-800/90 text-[9.5px] lg:text-[11px] font-extrabold mob-mono-font text-amber-700 dark:text-arma-gold leading-tight truncate">+${otCompact}</span>
                     </div>`;
                 }
 
                 let memoHtml = '';
                 if (dayMemos.length > 0) {
                     const firstM = dayMemos[0];
-                    memoHtml = `<div style="border-left: 2.5px solid ${firstM.color}; background: ${firstM.color}22;" class="w-full text-[8px] lg:text-[10.5px] font-semibold px-1 lg:px-1.5 py-[1px] lg:py-[2px] rounded-r-[4px] truncate leading-tight mt-0.5 lg:mt-1">${firstM.title}${dayMemos.length > 1 ? ` +${dayMemos.length - 1}` : ''}</div>`;
+                    const mTextCol = getContrastTextColor(firstM.color);
+                    memoHtml = `<div style="background:${firstM.color}; color:${mTextCol};" class="w-full text-center text-[10px] lg:text-[11px] font-bold tracking-[-0.015em] px-1 lg:px-1.5 py-[2.5px] lg:py-1 rounded-[5px] lg:rounded-lg memo-clamp-2 leading-[1.15] mt-1 shadow-2xs">${firstM.title}${dayMemos.length > 1 ? ` +${dayMemos.length - 1}` : ''}</div>`;
                 } else if (hasNote) {
-                    memoHtml = `<div class="w-full text-center text-[8px] lg:text-[10.5px] font-semibold px-0.5 lg:px-1.5 py-[1px] lg:py-[2px] rounded-[4px] bg-purple-600/85 text-white truncate leading-tight mt-0.5 lg:mt-1">${dayData.note}</div>`;
+                    memoHtml = `<div class="w-full text-center text-[10px] lg:text-[11px] font-bold tracking-[-0.015em] px-1 lg:px-1.5 py-[2.5px] lg:py-1 rounded-[5px] lg:rounded-lg bg-purple-600 text-white memo-clamp-2 leading-[1.15] mt-1 shadow-2xs">${dayData.note}</div>`;
                 }
+
+                const dayNumHtml = isToday
+                    ? `<div class="flex justify-center mt-0.5"><span class="inline-flex items-center justify-center min-w-[26px] lg:min-w-[30px] px-1.5 py-[1px] rounded-full bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 text-[12px] lg:text-[14px] font-black leading-tight shadow-xs">${day}</span></div>`
+                    : `<span class="text-[13px] lg:text-[15px] font-extrabold text-center leading-tight mt-0.5 ${isHol ? 'text-red-500' : ''}">${day}</span>`;
 
                 cellsHtml += `
                     <div onclick="handleMobileDayTap(${day})" class="ss-grid-cell ${bgCls} ${isSelectedRapid ? 'ss-selected-rapid' : ''} ${lastQuickTapDay === day ? 'cell-tap-feedback' : ''}">
                         ${wkHtml}
-                        <span class="text-[12.5px] lg:text-[15px] font-extrabold text-center leading-tight mt-0.5 ${!isToday && isHol ? 'text-red-500' : ''}">${day}</span>
+                        ${dayNumHtml}
                         ${shiftPillHtml}
                         ${desktopTimeHtml}
                         ${otLineHtml}
