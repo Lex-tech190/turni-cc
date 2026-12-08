@@ -316,53 +316,110 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         /* =========================================================
-           STILE ORIGINALE AGENDA SMARTPHONE (< 1024px)
-           Desktop (>= 1024px) resta 100% invariato
+           STILE UNIFICATO SMARTPHONE + PC/DESKTOP (LEX_190)
            ========================================================= */
+        body {
+            font-family: 'DM Sans', sans-serif !important;
+        }
+        .mob-heading-font {
+            font-family: 'Outfit', sans-serif !important;
+        }
+        .mob-mono-font {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+        html.light {
+            background-color: #F1F5F9 !important;
+            color: #0F172A !important;
+        }
+        html.light .mobile-surface {
+            background-color: #FFFFFF;
+            border-color: #E2E8F0;
+        }
+        html.dark .mobile-surface {
+            background-color: #0F172A;
+            border-color: #1E293B;
+        }
+        html.light .mobile-dock-bar {
+            background-color: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+            color: #0F172A;
+        }
+        html.dark .mobile-dock-bar {
+            background-color: rgba(11, 19, 43, 0.96);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+            color: #F8FAFC;
+        }
+        .mobile-clean-section {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        @keyframes swipeSlideUp {
+            from { opacity: 0.35; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes swipeSlideDown {
+            from { opacity: 0.35; transform: translateY(-22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .cal-anim-up { animation: swipeSlideUp 0.18s ease-out; }
+        .cal-anim-down { animation: swipeSlideDown 0.18s ease-out; }
+
+        .ss-grid-cell {
+            min-height: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            padding: 3px 3px 4px 3px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+            border-right: 1px solid rgba(148, 163, 184, 0.16);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            overflow: hidden;
+        }
+        .ss-grid-cell:hover {
+            background-color: rgba(212, 175, 55, 0.08);
+        }
+        .ss-grid-cell:nth-child(7n) {
+            border-right: none;
+        }
+        html.light .ss-weekend-bg {
+            background-color: #F8FAFC;
+        }
+        html.light .ss-holiday-bg {
+            background-color: #FEF2F2;
+        }
+        html.dark .ss-weekend-bg {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        html.dark .ss-holiday-bg {
+            background-color: rgba(239, 68, 68, 0.08);
+        }
+        html.light .ss-today-cell {
+            background-color: #0B132B !important;
+            color: #FFFFFF !important;
+            border-radius: 6px;
+        }
+        html.dark .ss-today-cell {
+            background-color: rgba(212, 175, 55, 0.22) !important;
+            box-shadow: inset 0 0 0 2px #D4AF37;
+            border-radius: 6px;
+        }
+        .ss-selected-rapid {
+            box-shadow: inset 0 0 0 2.5px #D4AF37 !important;
+            border-radius: 6px;
+        }
+
         @media (max-width: 1023px) {
-            body {
-                font-family: 'DM Sans', sans-serif !important;
-            }
             body.mobile-cal-locked {
                 overflow: hidden !important;
                 height: 100dvh !important;
                 padding-bottom: 0 !important;
-            }
-            .mob-heading-font {
-                font-family: 'Outfit', sans-serif !important;
-            }
-            .mob-mono-font {
-                font-family: 'JetBrains Mono', monospace !important;
-            }
-            html.light {
-                background-color: #F1F5F9 !important;
-                color: #0F172A !important;
-            }
-            html.light .mobile-surface {
-                background-color: #FFFFFF;
-                border-color: #E2E8F0;
-            }
-            html.dark .mobile-surface {
-                background-color: #0F172A;
-                border-color: #1E293B;
-            }
-            html.light .mobile-dock-bar {
-                background-color: rgba(255, 255, 255, 0.96);
-                border: 1px solid rgba(15, 23, 42, 0.1);
-                box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
-                color: #0F172A;
-            }
-            html.dark .mobile-dock-bar {
-                background-color: rgba(11, 19, 43, 0.96);
-                border: 1px solid rgba(212, 175, 55, 0.25);
-                box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-                color: #F8FAFC;
-            }
-            .mobile-clean-section {
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
             }
             #mobile-calendar-wrapper {
                 height: calc(100dvh - env(safe-area-inset-top, 0px) - 78px);
@@ -376,82 +433,38 @@
                 display: flex;
                 flex-direction: column;
             }
-            @keyframes swipeSlideUp {
-                from { opacity: 0.35; transform: translateY(22px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            @keyframes swipeSlideDown {
-                from { opacity: 0.35; transform: translateY(-22px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            .cal-anim-up { animation: swipeSlideUp 0.18s ease-out; }
-            .cal-anim-down { animation: swipeSlideDown 0.18s ease-out; }
-
-            .ss-grid-cell {
-                min-height: 0;
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: stretch;
-                padding: 2px 2px 3px 2px;
-                position: relative;
-                cursor: pointer;
-                transition: background-color 0.12s ease;
-                border-right: 1px solid rgba(148, 163, 184, 0.16);
-                border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-                overflow: hidden;
-            }
-            .ss-grid-cell:nth-child(7n) {
-                border-right: none;
-            }
-            html.light .ss-weekend-bg {
-                background-color: #F8FAFC;
-            }
-            html.light .ss-holiday-bg {
-                background-color: #FEF2F2;
-            }
-            html.dark .ss-weekend-bg {
-                background-color: rgba(255, 255, 255, 0.02);
-            }
-            html.dark .ss-holiday-bg {
-                background-color: rgba(239, 68, 68, 0.08);
-            }
-            html.light .ss-today-cell {
-                background-color: #0B132B !important;
-                color: #FFFFFF !important;
-                border-radius: 6px;
-            }
-            html.dark .ss-today-cell {
-                background-color: rgba(212, 175, 55, 0.22) !important;
-                box-shadow: inset 0 0 0 2px #D4AF37;
-                border-radius: 6px;
-            }
-            .ss-selected-rapid {
-                box-shadow: inset 0 0 0 2.5px #D4AF37 !important;
-                border-radius: 6px;
-            }
         }
 
         @media (min-width: 1024px) {
             .sticky-sidebar {
-                display: flex !important;
                 position: sticky;
-                top: 0px;
-                height: calc(100vh - 165px);
-                max-height: calc(100vh - 165px);
+                top: 76px;
+                height: calc(100vh - 90px);
+                max-height: calc(100vh - 90px);
                 overflow-y: auto;
                 padding-right: 4px;
+            }
+            #mobile-cal-stage {
+                display: flex;
+                flex-direction: column;
+            }
+            #mobile-view-month .ss-grid-cell {
+                min-height: 112px;
+                padding: 5px 6px 6px 6px;
+            }
+            #mobile-view-year {
+                min-height: calc(100vh - 210px);
             }
         }
     </style>
 </head>
-<body class="antialiased flex flex-col min-h-screen pt-[env(safe-area-inset-top,0px)] lg:pt-[155px] pb-24 lg:pb-4 font-sans">
+<body class="antialiased flex flex-col min-h-screen pt-[env(safe-area-inset-top,0px)] lg:pt-[74px] pb-24 lg:pb-8 font-sans">
 
     <div class="watermark-bg"></div>
 
-    <!-- SCHERMATA LOGIN DEDICATA SOLO MOBILE (< 1024px) -->
-    <div id="mobile-login-overlay" class="lg:hidden fixed inset-0 z-[80] flex flex-col justify-center items-center p-6 bg-[#F2F2F7] dark:bg-[#060913] transition-colors">
-        <div class="w-full max-w-sm mobile-surface border rounded-3xl p-6 shadow-xl flex flex-col items-center gap-4">
+    <!-- SCHERMATA LOGIN UNIFICATA (SMARTPHONE + PC/DESKTOP) -->
+    <div id="mobile-login-overlay" class="fixed inset-0 z-[80] flex flex-col justify-center items-center p-6 bg-[#F1F5F9] dark:bg-[#060913] transition-colors">
+        <div class="w-full max-w-sm mobile-surface border rounded-3xl p-7 shadow-2xl flex flex-col items-center gap-4">
             <div class="w-16 h-16 rounded-2xl bg-arma-navy text-arma-gold flex items-center justify-center shadow-lg border border-arma-gold/30">
                 <i class="fa-solid fa-lock text-3xl"></i>
             </div>
@@ -483,134 +496,77 @@
         </div>
     </div>
 
-    <!-- Blocco Intestazione Fissa Opaca (SOLO DESKTOP >= 1024px) -->
-    <div class="hidden lg:block fixed top-0 left-0 right-0 z-40 fixed-header-bg pt-[calc(env(safe-area-inset-top,0px)+10px)] border-b border-arma-gold/40 shadow-md">
-        <!-- 1. Banner Autenticazione PIN & Biometria -->
-        <div id="auth-banner" class="bg-arma-navy px-3 py-1.5 text-white">
-            <div class="w-full flex items-center justify-between gap-2 max-w-[1600px] mx-auto">
-                <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-7 h-7 rounded-lg bg-arma-gold/15 border border-arma-gold/30 flex items-center justify-center flex-shrink-0 text-arma-gold">
-                        <i class="fa-solid fa-shield-halved text-xs"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-bold text-xs sm:text-sm leading-tight tracking-wide truncate">Portale Riservato</h3>
-                        <p class="text-[9px] text-slate-300 truncate hidden sm:block">Inserisci il Codice Personale o usa Face ID / Impronta</p>
-                    </div>
+    <!-- BARRA SUPERIORE MINIMALE DESKTOP (>= 1024px) -->
+    <header id="desktop-top-nav" class="hidden lg:flex fixed top-0 left-0 right-0 z-40 h-[62px] mobile-surface border-b shadow-sm backdrop-blur-xl px-5 items-center">
+        <div class="w-full max-w-[1600px] mx-auto flex items-center justify-between gap-4">
+            <!-- Brand & Utente -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-arma-navy text-arma-gold border border-arma-gold/30 flex items-center justify-center shadow-sm flex-shrink-0">
+                    <i class="fa-solid fa-calendar-week text-sm"></i>
                 </div>
-                
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <!-- Controlli da disconnesso -->
-                    <div class="flex items-center gap-1.5" id="login-controls-group">
-                        <!-- Tasto Accesso Biometrico (compare se già configurato sul dispositivo) -->
-                        <button type="button" id="btn-biometric-login" onclick="loginWithBiometrics(); return false;" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition shadow flex items-center gap-1.5" title="Accedi con Face ID o Impronta Digitale">
-                            <i class="fa-solid fa-fingerprint text-xs"></i> <span class="hidden sm:inline">Face ID / Impronta</span><span class="sm:hidden">Biometria</span>
-                        </button>
-
-                        <input type="password" id="user-code-input" placeholder="CODICE..." class="input-box !bg-white/10 !text-white !border-white/20 !py-1 !px-2.5 !text-xs font-mono font-bold w-24 sm:w-32 text-center uppercase tracking-widest placeholder-white/40" onkeydown="if(event.key==='Enter'){ doLogin(); return false; }">
-                        <button type="button" id="btn-login-code" onclick="doLogin(); return false;" class="bg-arma-gold hover:bg-arma-goldHover text-slate-950 font-bold px-3 py-1 rounded-lg text-xs transition shadow flex items-center gap-1">
-                            <i class="fa-solid fa-arrow-right-to-bracket text-[10px]"></i> Accedi
-                        </button>
-                        <button type="button" id="btn-forgot-pin" onclick="openForgotPinModal()" class="text-[10px] text-arma-gold hover:underline font-semibold ml-1 cursor-pointer flex items-center gap-1" title="Recupera PIN dimenticato">
-                            <i class="fa-solid fa-envelope text-[10px]"></i> <span class="hidden sm:inline">PIN dimenticato?</span><span class="sm:hidden">PIN?</span>
-                        </button>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] mob-mono-font font-extrabold tracking-widest uppercase text-amber-600 dark:text-arma-gold leading-none">LEX_190</span>
+                        <span id="table-user-pill" class="hidden text-[10px] font-bold bg-slate-500/10 px-2 py-0.5 rounded-full truncate max-w-[200px]">
+                            <i class="fa-solid fa-id-badge mr-1 text-amber-600 dark:text-arma-gold"></i><span id="table-user-name">Militare</span>
+                        </span>
                     </div>
-
-                    <!-- Controlli da connesso -->
-                    <div class="hidden items-center gap-1.5" id="logged-controls-group">
-                        <button type="button" id="btn-setup-biometric" onclick="toggleBiometricSetup(); return false;" class="hidden bg-white/10 hover:bg-white/20 border border-white/20 text-emerald-300 font-semibold px-2.5 py-1 rounded-lg text-[11px] transition flex items-center gap-1.5" title="Associa Face ID o Impronta a questo dispositivo">
-                            <i class="fa-solid fa-fingerprint text-xs"></i> <span id="biometric-setup-label">Attiva Face ID</span>
-                        </button>
-                        <button type="button" id="btn-logout" onclick="doLogout(); return false;" class="bg-arma-red hover:bg-red-700 text-white font-bold px-3 py-1 rounded-lg text-xs transition shadow flex items-center gap-1">
-                            <i class="fa-solid fa-power-off text-[10px]"></i> ESCI
-                        </button>
-                    </div>
+                    <h1 class="text-sm mob-heading-font font-extrabold tracking-tight leading-tight truncate">Gestione Agenda Personale</h1>
                 </div>
             </div>
-        </div>
 
-        <!-- Avviso compilazione bloccata -->
-        <div id="lock-warning" class="bg-amber-500 text-slate-950 font-bold text-center py-0.5 px-2 text-[11px] shadow-sm flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-lock text-xs"></i>
-            <span id="lock-warning-text">ACCESSO BLOCCATO: Inserisci il tuo Codice Personale in alto.</span>
-        </div>
+            <!-- Navigazione Centrale (Calendario | Turni | Impostazioni) -->
+            <nav class="flex items-center gap-1 p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800/80">
+                <button type="button" id="desk-tab-days" onclick="switchMobileTab('days')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-calendar-week text-xs"></i> Calendario
+                </button>
+                <button type="button" id="desk-tab-turni" onclick="switchMobileTab('turni')" class="px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-swatchbook text-xs"></i> Turni
+                </button>
+                <button type="button" id="desk-tab-impostazioni" onclick="switchMobileTab('impostazioni')" class="px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-user-gear text-xs"></i> Impostazioni
+                </button>
+            </nav>
 
-        <!-- 2. Header Principale Memoriale -->
-        <header class="text-inherit px-2 sm:px-3.5 py-1.5 max-w-[1600px] mx-auto w-full">
-            <div class="glass-panel rounded-2xl px-2.5 sm:px-3.5 py-1.5 flex flex-col justify-between items-stretch gap-1.5 shadow-sm">
-                
-                <!-- Riga Superiore: Titolo + Anno + Profilo -->
-                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 min-w-0 w-full">
-                    
-                    <div class="flex items-center gap-2 min-w-0 flex-1">
-                        <div class="w-8 h-8 rounded-xl bg-arma-gold/15 border border-arma-gold/30 flex items-center justify-center text-arma-gold flex-shrink-0">
-                            <i class="fa-solid fa-calendar-check text-sm sm:text-base"></i>
-                        </div>
-                        <div class="flex flex-col min-w-0">
-                            <span class="text-[8px] tracking-widest text-arma-gold font-mono font-bold uppercase leading-none">LEX_190 // TURNI</span>
-                            <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
-                                <h1 class="text-sm sm:text-base font-black tracking-wider leading-none flex-shrink-0">MEMORIALE</h1>
-                                <select id="year-select" class="input-box !py-0.5 !px-2 text-xs font-bold text-arma-gold cursor-pointer flex-shrink-0" onchange="changeYear(this.value)" disabled>
-                                    <option value="2026">2026</option>
-                                    <option value="2027">2027</option>
-                                    <option value="2028">2028</option>
-                                    <option value="2029">2029</option>
-                                    <option value="2030">2030</option>
-                                    <option value="2031">2031</option>
-                                    <option value="2032">2032</option>
-                                    <option value="2033">2033</option>
-                                    <option value="2034">2034</option>
-                                    <option value="2035">2035</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Box Profilo Utente con Interruttore L.104 opzionale -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 inner-box px-2.5 py-1 rounded-xl min-w-0 flex-1 lg:max-w-[640px]">
-                            <div class="flex items-center gap-1 min-w-0 flex-1">
-                                <i class="fa-solid fa-user-shield text-arma-gold text-[10px] flex-shrink-0" title="Grado e Nominativo"></i>
-                                <input type="text" id="user-grado-input" class="bg-transparent text-amber-600 dark:text-arma-gold font-bold text-xs w-20 sm:w-24 placeholder-gray-400 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0" placeholder="Grado..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled>
-                                <span class="opacity-30 text-xs font-light flex-shrink-0">|</span>
-                                <input type="text" id="user-nome-input" class="bg-transparent font-bold text-xs min-w-0 flex-1 placeholder-gray-400 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Cognome e Nome..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled>
-                            </div>
-                            <div class="flex items-center justify-between sm:justify-start gap-2 border-t sm:border-t-0 sm:border-l border-gray-500/20 pt-1 sm:pt-0 sm:pl-2 flex-shrink-0">
-                                <div class="flex items-center gap-1 min-w-0 flex-1 sm:flex-initial">
-                                    <i class="fa-solid fa-at text-sky-600 dark:text-sky-400 text-[10px] flex-shrink-0" title="Email recupero"></i>
-                                    <input type="email" id="user-email-input" class="bg-transparent font-medium text-[11px] text-sky-600 dark:text-sky-400 w-full sm:w-[140px] placeholder-sky-400/40 focus:outline-none leading-normal disabled:opacity-50 disabled:cursor-not-allowed truncate" placeholder="Email recupero PIN..." onchange="saveUserInfo()" oninput="saveUserInfo()" disabled title="Email per il recupero PIN">
-                                </div>
-                                <!-- Switch Legge 104 -->
-                                <label class="flex items-center gap-1 cursor-pointer border-l border-gray-500/20 pl-2 flex-shrink-0" title="Abilita gestione permessi Legge 104 (3 gg/mese)">
-                                    <input type="checkbox" id="user-l104-toggle" class="sr-only peer" onchange="saveUserInfo(true)" disabled>
-                                    <div class="w-6 h-3.5 bg-gray-500/40 rounded-full peer peer-checked:bg-purple-600 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-2.5 after:w-2.5 after:transition-all peer-checked:after:translate-x-2.5"></div>
-                                    <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400 select-none">L.104</span>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Riga Pulsanti: PDF, Sede, Tema e Cloud Status -->
-                    <div class="flex items-center justify-end gap-1.5 sm:gap-2 flex-shrink-0 border-t lg:border-t-0 border-gray-500/10 pt-1 lg:pt-0">
-                        <button type="button" onclick="generateMonthlyPdf()" class="text-xs bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition shadow-sm active:scale-95 flex-shrink-0" title="Stampa PDF Calendario Mese">
-                            <i class="fa-solid fa-file-pdf text-xs"></i>
-                            <span class="text-[11px] font-semibold">PDF Mese</span>
-                        </button>
-
-                        <button type="button" id="patrono-main-btn" onclick="openPatronoModal()" class="text-xs bg-arma-gold/15 hover:bg-arma-gold/25 text-amber-700 dark:text-arma-gold border border-arma-gold/40 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0" title="Imposta Sede" disabled>
-                            <i class="fa-solid fa-landmark text-xs"></i>
-                            <span class="text-[11px] font-semibold" id="patrono-btn-text">Imposta Sede</span>
-                        </button>
-
-                        <button type="button" onclick="toggleTheme()" class="w-8 h-8 rounded-xl inner-box flex items-center justify-center transition hover:border-arma-gold flex-shrink-0" title="Cambia Tema">
-                            <i id="theme-icon" class="fa-solid fa-sun text-xs text-arma-gold"></i>
-                        </button>
-
-                        <div id="auth-status" class="text-xs font-semibold flex items-center gap-2 inner-box px-2.5 py-1 rounded-xl flex-shrink-0">
-                            <span id="cloud-dot" class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>
-                            <span class="hidden md:inline text-xs font-bold opacity-90" id="status-user-text">Nessun Codice Inserito</span>
-                        </div>
-                    </div>
+            <!-- Azioni Rapide Destra -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button type="button" onclick="generateMonthlyPdf()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs shadow-xs active:scale-95 transition flex items-center gap-1.5" title="Stampa PDF Calendario Mese">
+                    <i class="fa-solid fa-file-pdf text-xs"></i> PDF Mese
+                </button>
+                <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl inner-box flex items-center justify-center transition hover:border-arma-gold" title="Cambia Tema Chiaro/Scuro">
+                    <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
+                </button>
+                <div class="text-[11px] font-bold flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10">
+                    <span id="cloud-dot" class="w-2 h-2 bg-emerald-500 rounded-full blink-sync"></span>
+                    <span>Cloud</span>
                 </div>
+                <button type="button" onclick="doLogout()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-red-600 hover:text-white text-xs font-bold transition flex items-center gap-1.5" title="Esci dal profilo">
+                    <i class="fa-solid fa-power-off text-[11px]"></i> Esci
+                </button>
             </div>
-        </header>
+        </div>
+    </header>
+
+    <!-- Campi compatibilità nascosti per sincronizzazione profili/codice -->
+    <div class="hidden" aria-hidden="true">
+        <input type="password" id="user-code-input">
+        <select id="year-select">
+            <option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option>
+            <option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option>
+            <option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option>
+            <option value="2035">2035</option>
+        </select>
+        <input type="text" id="user-grado-input">
+        <input type="text" id="user-nome-input">
+        <input type="email" id="user-email-input">
+        <input type="checkbox" id="user-l104-toggle">
+        <div id="lock-warning"><span id="lock-warning-text"></span></div>
+        <div id="login-controls-group"></div>
+        <div id="logged-controls-group"></div>
+        <span id="status-user-text"></span>
+        <button id="patrono-main-btn"><span id="patrono-btn-text"></span></button>
+        <span id="patrono-active-pill"></span>
+        <h2 id="table-month-title"></h2>
     </div>
 
     <!-- Contenuto Applicazione Principale -->
@@ -619,22 +575,21 @@
             
             <!-- Sidebar Riepiloghi (Desktop fisso a sinistra / Mobile Tab Riepilogo) -->
             <aside id="main-sidebar" class="hidden lg:flex w-full lg:w-[285px] lg:min-w-[270px] lg:max-w-[300px] flex-shrink-0 flex-col gap-3 custom-scrollbar sticky-sidebar px-2 lg:px-0 pt-3 lg:pt-0">
-                <!-- Intestazione Mobile Riepilogo + Pulsante PDF + Selettore Anno -->
-                <div class="lg:hidden flex flex-col gap-2 px-1 pb-1">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="border-l-4 border-arma-gold pl-2.5">
-                            <h2 class="text-2xl mob-heading-font font-black tracking-tight leading-none">Riepilogo</h2>
-                            <span id="mobile-riepilogo-subtitle" class="text-xs opacity-60 font-semibold">Statistiche, Licenze e Riposi</span>
-                        </div>
-                        <button type="button" onclick="generateMonthlyPdf()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-2xl text-xs shadow-sm active:scale-95 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-pdf text-sm"></i> PDF Mese
-                        </button>
+                <!-- Intestazione Mobile Riepilogo + Pulsante PDF -->
+                <div class="lg:hidden flex items-center justify-between gap-2 px-1">
+                    <div class="border-l-4 border-arma-gold pl-2.5">
+                        <h2 class="text-2xl mob-heading-font font-black tracking-tight leading-none">Riepilogo</h2>
+                        <span id="mobile-riepilogo-subtitle" class="text-xs opacity-60 font-semibold">Statistiche, Licenze e Riposi</span>
                     </div>
-                    <!-- Selettore Anno Rapido direttamente nel Riepilogo -->
-                    <div class="mobile-surface border rounded-2xl px-2.5 py-2 flex items-center gap-2 shadow-xs">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-60 flex-shrink-0">Anno:</span>
-                        <div id="mob-riepilogo-year-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-                    </div>
+                    <button type="button" onclick="generateMonthlyPdf()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-2xl text-xs shadow-sm active:scale-95 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-pdf text-sm"></i> PDF Mese
+                    </button>
+                </div>
+
+                <!-- Selettore Anno Rapido (Mobile + Desktop) -->
+                <div class="mobile-surface border rounded-2xl px-2.5 py-2 flex items-center gap-2 shadow-xs flex-shrink-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-60 flex-shrink-0">Anno:</span>
+                    <div id="mob-riepilogo-year-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
                 </div>
                 
                 <!-- 1. Selettore Mese -->
@@ -757,98 +712,81 @@
                 </div>
             </aside>
 
-            <!-- Sezione Calendario e Giorni -->
-            <section id="days-section" class="flex-1 min-w-0 glass-panel mobile-clean-section rounded-2xl flex flex-col border-t-2 border-arma-gold relative w-full mb-2">
-                <!-- Intestazione Desktop (invariata) -->
-                <div class="hidden lg:flex px-3.5 py-2.5 border-b border-gray-500/20 justify-between items-center z-10 flex-shrink-0">
-                    <div class="flex items-center gap-2">
-                        <h2 class="text-base font-extrabold uppercase tracking-wide" id="table-month-title">Novembre 2026</h2>
-                        <span id="patrono-active-pill" class="text-[10px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full cursor-pointer hover:bg-amber-500/25 transition shadow-sm" onclick="if(currentCode) openPatronoModal()">
-                            <i class="fa-solid fa-location-dot text-amber-500 mr-1"></i>Sede: Non Impostata
-                        </span>
-                        <span id="table-user-pill" class="hidden sm:inline text-[10px] font-bold bg-blue-500/15 text-blue-700 dark:text-sky-400 border border-blue-500/30 px-2 py-0.5 rounded-full">
-                            <i class="fa-solid fa-id-badge mr-1"></i><span id="table-user-name">Militare</span>
-                        </span>
-                    </div>
-                    <span class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/40 shadow-sm flex items-center gap-1.5 badge-sync">
-                        <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full blink-sync"></span> Cloud Attivo
-                    </span>
-                </div>
+            <!-- Sezione Calendario Unificata (Smartphone 4 viste + PC/Desktop 5 viste inclusa Elenco) -->
+            <section id="days-section" class="flex-1 min-w-0 mobile-clean-section flex flex-col relative w-full mb-2">
+                <div id="top-l104-banner" class="hidden"></div>
 
-                <!-- Banner avviso L.104 (SOLO DESKTOP; su mobile gli alert sono solo in Riepilogo) -->
-                <div id="top-l104-banner" class="hidden lg:block px-3 pt-2 empty:hidden"></div>
-
-                <!-- =========================================================
-                     VISTA MOBILE TAB 1: CALENDARIO A PAGINA INTERA (SWIPE A SCATTO)
-                     ========================================================= -->
-                <div id="mobile-calendar-wrapper" class="lg:hidden flex flex-col px-2 pt-2.5 pb-1 gap-2">
+                <div id="mobile-calendar-wrapper" class="flex flex-col px-2 lg:px-1 pt-2.5 lg:pt-0 pb-1 gap-2 lg:gap-3">
                     <!-- Testata Originale: Accento verticale oro + Font Outfit + Controlli -->
                     <div class="flex items-center justify-between flex-shrink-0 px-0.5">
-                        <button type="button" onclick="setMobileView(mobileViewMode === 'year' ? 'month' : 'year')" class="flex items-baseline gap-2 border-l-4 border-arma-gold pl-2.5 text-left active:opacity-70 transition">
-                            <h2 id="ss-month-heading" class="text-[24px] mob-heading-font font-extrabold tracking-tight leading-none">Dicembre</h2>
-                            <span id="ss-year-heading" class="text-xs font-bold opacity-50 mob-mono-font">2026</span>
+                        <button type="button" onclick="setMobileView(mobileViewMode === 'year' ? 'month' : 'year')" class="flex items-baseline gap-2.5 border-l-4 border-arma-gold pl-2.5 text-left active:opacity-70 transition">
+                            <h2 id="ss-month-heading" class="text-[24px] lg:text-[28px] mob-heading-font font-extrabold tracking-tight leading-none">Dicembre</h2>
+                            <span id="ss-year-heading" class="text-xs lg:text-sm font-bold opacity-50 mob-mono-font">2026</span>
                         </button>
 
-                        <div class="flex items-center gap-0.5 mobile-surface border rounded-xl p-0.5 shadow-xs">
-                            <button type="button" onclick="mobileNavigate(-1, 'down')" class="w-8 h-7 rounded-lg flex items-center justify-center active:bg-gray-500/15 transition" title="Precedente">
+                        <div class="flex items-center gap-1 mobile-surface border rounded-xl p-0.5 lg:p-1 shadow-xs">
+                            <button type="button" onclick="mobileNavigate(-1, 'down')" class="w-8 h-7 lg:h-8 rounded-lg flex items-center justify-center hover:bg-gray-500/10 active:bg-gray-500/15 transition" title="Precedente">
                                 <i class="fa-solid fa-chevron-up text-[11px]"></i>
                             </button>
-                            <button type="button" onclick="mobileGoToday()" class="px-2 h-7 rounded-lg text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-arma-gold active:bg-gray-500/15 transition">
+                            <button type="button" onclick="mobileGoToday()" class="px-2.5 h-7 lg:h-8 rounded-lg text-[10px] lg:text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-arma-gold hover:bg-gray-500/10 active:bg-gray-500/15 transition">
                                 Oggi
                             </button>
-                            <button type="button" onclick="mobileNavigate(1, 'up')" class="w-8 h-7 rounded-lg flex items-center justify-center active:bg-gray-500/15 transition" title="Successivo">
+                            <button type="button" onclick="mobileNavigate(1, 'up')" class="w-8 h-7 lg:h-8 rounded-lg flex items-center justify-center hover:bg-gray-500/10 active:bg-gray-500/15 transition" title="Successivo">
                                 <i class="fa-solid fa-chevron-down text-[11px]"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Selettore 1-Tap delle 4 Viste (Anno | Mese | Settimana | Giorno) -->
+                    <!-- Selettore Viste: 4 viste su Smartphone, 5 viste (con Elenco) su PC/Desktop -->
                     <div class="flex-shrink-0">
-                        <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-200/85 dark:bg-slate-800/85">
-                            <button type="button" id="mview-btn-year" onclick="setMobileView('year')" class="py-1.5 rounded-lg text-[11px] font-bold transition">Anno</button>
-                            <button type="button" id="mview-btn-month" onclick="setMobileView('month')" class="py-1.5 rounded-lg text-[11px] font-bold transition">Mese</button>
-                            <button type="button" id="mview-btn-week" onclick="setMobileView('week')" class="py-1.5 rounded-lg text-[11px] font-bold transition">Settimana</button>
-                            <button type="button" id="mview-btn-agenda" onclick="setMobileView('agenda')" class="py-1.5 rounded-lg text-[11px] font-bold transition">Giorno</button>
+                        <div class="grid grid-cols-4 lg:grid-cols-5 gap-1 p-1 rounded-xl bg-slate-200/85 dark:bg-slate-800/85">
+                            <button type="button" id="mview-btn-year" onclick="setMobileView('year')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Anno</button>
+                            <button type="button" id="mview-btn-month" onclick="setMobileView('month')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Mese</button>
+                            <button type="button" id="mview-btn-week" onclick="setMobileView('week')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Settimana</button>
+                            <button type="button" id="mview-btn-agenda" onclick="setMobileView('agenda')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Giorno</button>
+                            <button type="button" id="mview-btn-list" onclick="setMobileView('list')" class="hidden lg:block py-1.5 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-list-ul mr-1.5 text-[11px]"></i>Elenco</button>
                         </div>
                     </div>
 
                     <!-- Promemoria compatto se mancano Grado/Nome/Sede -->
-                    <div id="mobile-setup-hint" class="hidden flex-shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 flex items-center justify-between gap-2 text-xs">
-                        <span class="font-semibold truncate"><i class="fa-solid fa-circle-info mr-1"></i>Completa profilo e sede</span>
-                        <button type="button" onclick="switchMobileTab('impostazioni')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-[10px] flex-shrink-0">Impostazioni</button>
+                    <div id="mobile-setup-hint" class="hidden flex-shrink-0 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 flex items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold truncate"><i class="fa-solid fa-circle-info mr-1.5"></i>Completa Grado, Cognome/Nome e Sede per iniziare a compilare</span>
+                        <button type="button" onclick="switchMobileTab('impostazioni')" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-[11px] flex-shrink-0">Impostazioni</button>
                     </div>
 
-                    <!-- STAGE A PAGINA INTERA CON SWIPE VERTICALE BLOCCATO A SCATTO -->
+                    <!-- STAGE VISTE CALENDARIO -->
                     <div id="mobile-cal-stage">
-                        <!-- 1. VISTA MESE (1 mese intero a tutta altezza, senza anteprima del successivo) -->
+                        <!-- 1. VISTA MESE -->
                         <div id="mobile-view-month" class="flex-1 min-h-0 mobile-surface border rounded-2xl overflow-hidden shadow-sm flex flex-col">
-                            <div class="grid grid-cols-7 text-center text-[10px] font-extrabold tracking-wider py-1.5 border-b border-gray-500/15 opacity-60 flex-shrink-0">
+                            <div class="grid grid-cols-7 text-center text-[10px] lg:text-xs font-extrabold tracking-wider py-1.5 lg:py-2 border-b border-gray-500/15 opacity-60 flex-shrink-0">
                                 <span>LUN</span><span>MAR</span><span>MER</span><span>GIO</span><span>VEN</span><span>SAB</span><span class="text-red-500">DOM</span>
                             </div>
                             <div id="mobile-month-calendar" class="grid grid-cols-7 flex-1 min-h-0"></div>
                         </div>
 
-                        <!-- 2. VISTA SETTIMANA (7 giorni a tutta altezza, 1 settimana per schermata) -->
-                        <div id="mobile-view-week" class="hidden flex-1 min-h-0 flex-col gap-1.5"></div>
+                        <!-- 2. VISTA SETTIMANA -->
+                        <div id="mobile-view-week" class="hidden flex-1 min-h-0 flex-col gap-1.5 lg:gap-2"></div>
 
-                        <!-- 3. VISTA GIORNO / AGENDA (1 giornata intera a tutto schermo con Turno + Memo) -->
+                        <!-- 3. VISTA GIORNO (Turno + Memo Personali) -->
                         <div id="mobile-view-agenda" class="hidden flex-1 min-h-0 flex-col gap-2 overflow-y-auto no-scrollbar pb-2">
-                            <div id="mobile-agenda-list" class="flex flex-col gap-2.5 flex-1"></div>
+                            <div id="mobile-agenda-list" class="flex flex-col lg:grid lg:grid-cols-2 gap-2.5 lg:gap-4 flex-1"></div>
                         </div>
 
-                        <!-- 4. VISTA ANNO (1 anno intero a tutta altezza, 12 mesi in griglia compatta) -->
-                        <div id="mobile-view-year" class="hidden flex-1 min-h-0 grid grid-cols-3 gap-1.5"></div>
+                        <!-- 4. VISTA ANNO -->
+                        <div id="mobile-view-year" class="hidden flex-1 min-h-0 grid grid-cols-3 lg:grid-cols-4 gap-1.5 lg:gap-3"></div>
+
+                        <!-- 5. VISTA ELENCO (Solo PC/Desktop - compilazione rapida da tastiera) -->
+                        <div id="mobile-view-list" class="hidden flex-col gap-2">
+                            <div class="flex flex-col gap-2" id="days-container"></div>
+                        </div>
                     </div>
                 </div>
-
-                <!-- VISTA DESKTOP: Elenco giorni esteso (100% invariata) -->
-                <div class="hidden lg:flex flex-col p-2 sm:p-3 gap-2" id="days-container"></div>
             </section>
 
             <!-- =========================================================
                  VISTA MOBILE TAB 3: TURNI / MODELLI (Stile Supershift)
                  ========================================================= -->
-            <section id="mobile-turni-section" class="hidden lg:hidden w-full flex-col gap-3 px-2.5 pt-3 pb-6">
+            <section id="mobile-turni-section" class="hidden w-full lg:max-w-3xl lg:mx-auto flex-col gap-3 px-2.5 pt-3 lg:pt-2 pb-6">
                 <div class="flex items-center justify-between px-1">
                     <div>
                         <div class="border-l-4 border-arma-gold pl-2.5"><h2 class="text-2xl mob-heading-font font-extrabold tracking-tight leading-none">Turni</h2>
@@ -873,7 +811,7 @@
             <!-- =========================================================
                  VISTA MOBILE TAB 4: IMPOSTAZIONI (Profilo, Sede, L.104, Tema, Face ID)
                  ========================================================= -->
-            <section id="mobile-impostazioni-section" class="hidden lg:hidden w-full flex-col gap-4 px-2.5 pt-3 pb-6">
+            <section id="mobile-impostazioni-section" class="hidden w-full lg:max-w-3xl lg:mx-auto flex-col gap-4 px-2.5 pt-3 lg:pt-2 pb-6">
                 <div class="px-1">
                     <div class="border-l-4 border-arma-gold pl-2.5"><h2 class="text-2xl mob-heading-font font-extrabold tracking-tight leading-none">Impostazioni</h2>
                     <p class="text-xs opacity-60 font-medium mt-0.5">Profilo militare, preferenze e sicurezza</p></div>
@@ -983,12 +921,12 @@
 
     <!-- Tasto Compilazione Rapida Flottante (Stile Originale Squircle) -->
     <button type="button" id="btn-mobile-pencil" onclick="toggleMobileQuickMode()"
-        class="lg:hidden fixed right-4 bottom-[82px] w-12 h-12 rounded-2xl bg-arma-navy dark:bg-arma-gold text-arma-gold dark:text-slate-950 border border-arma-gold/40 shadow-xl flex items-center justify-center z-40 active:scale-90 transition" title="Inserimento Rapido 1-Tocco">
+        class="fixed right-4 lg:right-6 bottom-[82px] lg:bottom-6 w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-arma-navy dark:bg-arma-gold text-arma-gold dark:text-slate-950 border border-arma-gold/40 shadow-xl flex items-center justify-center z-40 active:scale-90 hover:scale-105 transition" title="Inserimento Rapido 1-Tocco">
         <i class="fa-solid fa-pen-to-square text-base"></i>
     </button>
 
     <!-- Dock Compilazione Rapida 1-Tocco -->
-    <div id="mobile-quick-dock-wrap" class="hidden lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+8px)] left-2.5 right-2.5 z-50 flex-col items-end gap-1.5 pointer-events-none">
+    <div id="mobile-quick-dock-wrap" class="hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+8px)] lg:bottom-5 left-2.5 right-2.5 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-full lg:max-w-3xl z-50 flex-col items-end gap-1.5 pointer-events-none">
         <div class="w-full flex items-center justify-between px-1">
             <span id="mobile-quick-target-pill" class="pointer-events-auto px-3 py-1 rounded-xl bg-arma-navy/95 text-arma-gold border border-arma-gold/30 text-[11px] font-bold shadow-lg backdrop-blur">
                 Giorno 1: tocca un turno
@@ -1021,7 +959,7 @@
     </nav>
 
     <!-- Modal Dettaglio Giorno Mobile (stile Supershift overlay con sfondo sfocato) -->
-    <div id="mobile-day-modal" class="hidden lg:hidden fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex flex-col justify-center items-center p-4" onclick="if(event.target===this) closeMobileDayModal()">
+    <div id="mobile-day-modal" class="hidden fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex flex-col justify-center items-center p-4" onclick="if(event.target===this) closeMobileDayModal()">
         <div class="w-full max-w-md flex flex-col gap-3 max-h-[90vh]">
             <div id="mobile-day-modal-content" class="mobile-surface border rounded-3xl shadow-2xl overflow-y-auto custom-scrollbar"></div>
             <button type="button" onclick="closeMobileDayModal()" class="w-full py-3.5 rounded-full mobile-surface border font-extrabold text-sm shadow-xl active:scale-[0.98] transition">
@@ -1391,7 +1329,7 @@
         }
 
         function initTheme() {
-            const defaultTheme = window.innerWidth < 1024 ? 'light' : 'dark';
+            const defaultTheme = 'light';
             const savedTheme = localStorage.getItem('theme') || defaultTheme;
             document.documentElement.className = savedTheme;
             updateThemeIcon(savedTheme);
@@ -1435,26 +1373,38 @@
         }
 
         function switchMobileTab(tab) {
+            const isDesktop = window.innerWidth >= 1024;
+            // Su PC il Riepilogo è sempre nella sidebar laterale della vista Calendario
+            if (isDesktop && tab === 'sidebar') tab = 'days';
             activeMobileTab = tab;
-            if (window.innerWidth >= 1024) return;
 
             const sidebar = document.getElementById('main-sidebar');
             const daysSec = document.getElementById('days-section');
             const turniSec = document.getElementById('mobile-turni-section');
             const impSec = document.getElementById('mobile-impostazioni-section');
-            const pencilBtn = document.getElementById('btn-mobile-pencil');
 
             if (tab !== 'days' && mobileQuickMode) {
                 mobileQuickMode = false;
-                document.body.classList.remove('mobile-cal-locked');
-            updateMobileQuickDockVisibility();
             }
 
-            if (sidebar) {
-                sidebar.classList.toggle('hidden', tab !== 'sidebar');
-                sidebar.classList.toggle('flex', tab === 'sidebar');
-                if (tab === 'sidebar') sidebar.classList.add('w-full');
+            if (isDesktop) {
+                document.body.classList.remove('mobile-cal-locked');
+                // Su desktop la sidebar Riepilogo è visibile affiancata solo sul tab Calendario
+                if (sidebar) {
+                    sidebar.classList.toggle('hidden', tab !== 'days');
+                    sidebar.classList.toggle('flex', tab === 'days');
+                    sidebar.classList.toggle('lg:flex', tab === 'days');
+                }
+            } else {
+                document.body.classList.toggle('mobile-cal-locked', tab === 'days' && !!currentCode);
+                if (sidebar) {
+                    sidebar.classList.toggle('hidden', tab !== 'sidebar');
+                    sidebar.classList.toggle('flex', tab === 'sidebar');
+                    sidebar.classList.remove('lg:flex');
+                    if (tab === 'sidebar') sidebar.classList.add('w-full');
+                }
             }
+
             if (daysSec) daysSec.classList.toggle('hidden', tab !== 'days');
             if (turniSec) {
                 turniSec.classList.toggle('hidden', tab !== 'turni');
@@ -1464,15 +1414,9 @@
                 impSec.classList.toggle('hidden', tab !== 'impostazioni');
                 impSec.classList.toggle('flex', tab === 'impostazioni');
             }
-            if (pencilBtn) {
-                const showPencil = (tab === 'days' && mobileViewMode !== 'year' && !mobileQuickMode && !!currentCode);
-                pencilBtn.classList.toggle('hidden', !showPencil);
-            }
 
-            document.body.classList.toggle('mobile-cal-locked', tab === 'days' && !!currentCode);
-
-            const tabIds = ['days', 'sidebar', 'turni', 'impostazioni'];
-            tabIds.forEach(t => {
+            // Stile attivo Barra Inferiore Mobile
+            ['days', 'sidebar', 'turni', 'impostazioni'].forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 if (!btn) return;
                 if (t === tab) {
@@ -1482,11 +1426,33 @@
                 }
             });
 
-            if (tab === 'sidebar') renderMobileRiepilogoYearChips();
+            // Stile attivo Barra Superiore Desktop
+            ['days', 'turni', 'impostazioni'].forEach(t => {
+                const dBtn = document.getElementById(`desk-tab-${t}`);
+                if (!dBtn) return;
+                if (t === tab) {
+                    dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 bg-arma-navy text-arma-gold dark:bg-arma-gold dark:text-slate-950 shadow-sm transition';
+                } else {
+                    dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 opacity-65 hover:opacity-100 transition';
+                }
+            });
+
+            updateMobileQuickDockVisibility();
+            renderMobileRiepilogoYearChips();
             if (tab === 'turni') renderMobileTurniPage();
             if (tab === 'impostazioni') renderMobileSettingsPage();
-            if (tab !== 'days') window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tab !== 'days' || isDesktop) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        window.addEventListener('resize', () => {
+            if (currentCode) {
+                if (window.innerWidth < 1024 && mobileViewMode === 'list') {
+                    mobileViewMode = 'month';
+                }
+                switchMobileTab(activeMobileTab || 'days');
+                renderMobileAll();
+            }
+        });
 
         function doMobileLogin() {
             const mobInput = document.getElementById('mobile-user-code-input');
@@ -2690,7 +2656,7 @@
 
         function setMobileView(mode) {
             mobileViewMode = mode;
-            if (mode === 'year' && mobileQuickMode) {
+            if ((mode === 'year' || mode === 'list') && mobileQuickMode) {
                 mobileQuickMode = false;
             }
             calSwipeAnimDir = '';
@@ -2715,7 +2681,8 @@
             const bottomNav = document.getElementById('mobile-bottom-nav');
             const quickWrap = document.getElementById('mobile-quick-dock-wrap');
             const pencilBtn = document.getElementById('btn-mobile-pencil');
-            const showQuick = (mobileQuickMode && activeMobileTab === 'days' && mobileViewMode !== 'year' && !!currentCode);
+            const canQuick = (activeMobileTab === 'days' && mobileViewMode !== 'year' && mobileViewMode !== 'list' && !!currentCode);
+            const showQuick = (mobileQuickMode && canQuick);
 
             if (bottomNav) bottomNav.classList.toggle('hidden', showQuick);
             if (quickWrap) {
@@ -2723,7 +2690,7 @@
                 quickWrap.classList.toggle('flex', showQuick);
             }
             if (pencilBtn) {
-                const showPencil = (activeMobileTab === 'days' && mobileViewMode !== 'year' && !showQuick && !!currentCode);
+                const showPencil = (canQuick && !showQuick);
                 pencilBtn.classList.toggle('hidden', !showPencil);
             }
             if (showQuick) renderMobileQuickDock();
@@ -2867,13 +2834,14 @@
                 }
             }
 
-            ['year', 'month', 'week', 'agenda'].forEach(m => {
+            ['year', 'month', 'week', 'agenda', 'list'].forEach(m => {
                 const btn = document.getElementById(`mview-btn-${m}`);
                 if (!btn) return;
+                const extraHide = (m === 'list') ? 'hidden lg:block ' : '';
                 if (m === mobileViewMode) {
-                    btn.className = 'py-1.5 rounded-lg text-[11px] font-black bg-arma-navy text-arma-gold dark:bg-arma-gold dark:text-slate-950 shadow-xs transition';
+                    btn.className = `${extraHide}py-1.5 rounded-lg text-[11px] lg:text-xs font-black bg-arma-navy text-arma-gold dark:bg-arma-gold dark:text-slate-950 shadow-xs transition`;
                 } else {
-                    btn.className = 'py-1.5 rounded-lg text-[11px] font-bold opacity-60 hover:opacity-100 transition';
+                    btn.className = `${extraHide}py-1.5 rounded-lg text-[11px] lg:text-xs font-bold opacity-60 hover:opacity-100 transition`;
                 }
             });
 
@@ -2881,6 +2849,7 @@
             const vWeek = document.getElementById('mobile-view-week');
             const vAgenda = document.getElementById('mobile-view-agenda');
             const vYear = document.getElementById('mobile-view-year');
+            const vList = document.getElementById('mobile-view-list');
 
             if (vMonth) {
                 vMonth.classList.toggle('hidden', mobileViewMode !== 'month');
@@ -2898,6 +2867,10 @@
                 vYear.classList.toggle('hidden', mobileViewMode !== 'year');
                 vYear.classList.toggle('grid', mobileViewMode === 'year');
             }
+            if (vList) {
+                vList.classList.toggle('hidden', mobileViewMode !== 'list');
+                vList.classList.toggle('flex', mobileViewMode === 'list');
+            }
 
             if (mobileViewMode === 'month') {
                 renderMobileCalendarGrid();
@@ -2914,7 +2887,7 @@
             }
 
             updateMobileQuickDockVisibility();
-            if (activeMobileTab === 'sidebar') renderMobileRiepilogoYearChips();
+            renderMobileRiepilogoYearChips();
             if (activeMobileTab === 'turni') renderMobileTurniPage();
             if (activeMobileTab === 'impostazioni') renderMobileSettingsPage();
         }
@@ -3282,7 +3255,7 @@
             if (!container) return;
 
             ensureYearData(currentYear);
-            container.style.gridTemplateRows = 'repeat(4, minmax(0, 1fr))';
+            container.style.gridTemplateRows = window.innerWidth >= 1024 ? 'repeat(3, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))';
             let html = '';
 
             for (let m = 0; m < 12; m++) {
