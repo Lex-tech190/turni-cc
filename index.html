@@ -1047,7 +1047,7 @@
 
                         <div class="px-4 py-3 flex items-center justify-between gap-2">
                             <span class="text-xs font-bold opacity-75">Versione App</span>
-                            <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.2</span>
+                            <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.3</span>
                         </div>
                     </div>
                 </div>
@@ -1082,7 +1082,7 @@
                         <span id="admin-kpi-today" class="text-2xl mob-heading-font font-black text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5 block">0</span>
                     </div>
                     <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.2</span></span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.3</span></span>
                         <span id="admin-kpi-updated" class="text-2xl mob-heading-font font-black text-amber-600 dark:text-arma-gold leading-tight mt-0.5 block">0</span>
                     </div>
                 </div>
@@ -1193,11 +1193,23 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold opacity-70 mb-1">Categoria Base</label>
-                        <select id="preset-shift-select" class="w-full input-box !py-2 font-bold"></select>
+                        <select id="preset-shift-select" onchange="onPresetShiftCategoryChange(this.value)" class="w-full input-box !py-2 font-bold"></select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 items-end">
+                <!-- Flag Tutto il giorno -->
+                <div class="inner-box rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="block text-xs font-bold">Tutto il giorno</span>
+                        <span class="block text-[10px] opacity-60">Nessun orario (es. Riposi, Licenze, Malattia)</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                        <input type="checkbox" id="preset-allday-input" onchange="togglePresetAllDayUI()" class="sr-only peer">
+                        <div class="w-10 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer peer-checked:bg-arma-gold relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow after:transition-all peer-checked:after:translate-x-4"></div>
+                    </label>
+                </div>
+
+                <div id="preset-time-fields" class="grid grid-cols-3 gap-2 items-end">
                     <div>
                         <label class="block text-[11px] font-bold opacity-70 mb-1">Inizio</label>
                         <input type="text" id="preset-start-input" inputmode="numeric" maxlength="5" class="w-full input-box time-box !py-2" placeholder="08:00">
@@ -1381,8 +1393,8 @@
     </div>
 
     <script>
-        const APP_VERSION = 'v12.2';
-        const APP_BUILD_DATE = '08/12/2026';
+        const APP_VERSION = 'v12.3';
+        const APP_BUILD_DATE = '11/12/2026';
         // Inserisci qui il tuo Codice Personale (maiuscolo o minuscolo) per abilitare la scheda ADMIN
         const ADMIN_CODES = ['519794WA'];
 
@@ -1832,7 +1844,7 @@
                 if (!btn) return;
                 if (t === 'admin' && !isAdminUser()) return;
                 if (t === tab) {
-                    btn.className = 'flex flex-col items-center justify-center py-1 rounded-xl bg-arma-navy text-arma-gold dark:bg-arma-gold/20 dark:text-arma-gold shadow-xs transition';
+                    btn.className = 'flex flex-col items-center justify-center py-1 rounded-xl bg-arma-navy text-white dark:bg-arma-gold/20 dark:text-arma-gold shadow-xs transition';
                 } else {
                     btn.className = 'flex flex-col items-center justify-center py-1 rounded-xl opacity-55 hover:opacity-90 transition';
                 }
@@ -1844,7 +1856,7 @@
                 if (!dBtn) return;
                 if (t === 'admin' && !isAdminUser()) return;
                 if (t === tab) {
-                    dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 bg-arma-navy text-arma-gold dark:bg-arma-gold dark:text-slate-950 shadow-sm transition';
+                    dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 bg-arma-navy text-white dark:bg-arma-gold dark:text-slate-950 shadow-sm transition';
                 } else {
                     dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 opacity-65 hover:opacity-100 transition';
                 }
@@ -3313,7 +3325,7 @@
                 dObj.presetColor = preset.color || '';
                 dObj.presetIcon = preset.icon || '';
 
-                if (preset.shift === 'SSE' || clearRestShifts.includes(preset.shift)) {
+                if (preset.allDay || preset.shift === 'SSE' || clearRestShifts.includes(preset.shift)) {
                     dObj.start = ''; dObj.end = ''; dObj.mos = false;
                     dObj.str1_start = ''; dObj.str1_end = '';
                     dObj.str2_start = ''; dObj.str2_end = '';
@@ -3574,14 +3586,14 @@
 
         function getDefaultPresets() {
             return [
-                { id: 'def_M', label: 'Mattina', shift: 'M', start: '08:00', end: '14:00', mos: false, color: '#38BDF8', icon: 'fa-sun' },
-                { id: 'def_P', label: 'Pomeriggio', shift: 'P', start: '12:00', end: '18:00', mos: false, color: '#F97316', icon: 'fa-cloud-sun' },
-                { id: 'def_S', label: 'Sera', shift: 'S', start: '18:00', end: '00:00', mos: false, color: '#6366F1', icon: 'fa-cloud-moon' },
-                { id: 'def_N', label: 'Notte', shift: 'N', start: '00:00', end: '06:00', mos: false, color: '#1E3A8A', icon: 'fa-moon' },
-                { id: 'def_RS', label: 'Riposo', shift: 'RS', start: '', end: '', mos: false, color: '#EF4444', icon: 'fa-mug-hot' },
-                { id: 'def_LO', label: 'LO', shift: 'LO', start: '', end: '', mos: false, color: '#A855F7', icon: 'fa-umbrella-beach' },
-                { id: 'def_RFS', label: 'RFS', shift: 'RFS', start: '', end: '', mos: false, color: '#EC4899', icon: 'fa-star' },
-                { id: 'def_SSE', label: 'SSE', shift: 'SSE', start: '', end: '', mos: false, color: '#10B981', icon: 'fa-shield-halved' }
+                { id: 'def_M', label: 'Mattina', shift: 'M', start: '08:00', end: '14:00', mos: false, allDay: false, color: '#38BDF8', icon: 'fa-sun' },
+                { id: 'def_P', label: 'Pomeriggio', shift: 'P', start: '12:00', end: '18:00', mos: false, allDay: false, color: '#F97316', icon: 'fa-cloud-sun' },
+                { id: 'def_S', label: 'Sera', shift: 'S', start: '18:00', end: '00:00', mos: false, allDay: false, color: '#6366F1', icon: 'fa-cloud-moon' },
+                { id: 'def_N', label: 'Notte', shift: 'N', start: '00:00', end: '06:00', mos: false, allDay: false, color: '#1E3A8A', icon: 'fa-moon' },
+                { id: 'def_RS', label: 'Riposo', shift: 'RS', start: '', end: '', mos: false, allDay: true, color: '#EF4444', icon: 'fa-mug-hot' },
+                { id: 'def_LO', label: 'LO', shift: 'LO', start: '', end: '', mos: false, allDay: true, color: '#A855F7', icon: 'fa-umbrella-beach' },
+                { id: 'def_RFS', label: 'RFS', shift: 'RFS', start: '', end: '', mos: false, allDay: true, color: '#EC4899', icon: 'fa-star' },
+                { id: 'def_SSE', label: 'SSE', shift: 'SSE', start: '', end: '', mos: false, allDay: true, color: '#10B981', icon: 'fa-shield-halved' }
             ];
         }
 
@@ -3942,7 +3954,7 @@
                 dObj.presetColor = preset.color || '';
                 dObj.presetIcon = preset.icon || '';
 
-                if (preset.shift === 'SSE' || clearRestShifts.includes(preset.shift)) {
+                if (preset.allDay || preset.shift === 'SSE' || clearRestShifts.includes(preset.shift)) {
                     dObj.start = ''; dObj.end = ''; dObj.mos = false;
                     dObj.str1_start = ''; dObj.str1_end = '';
                     dObj.str2_start = ''; dObj.str2_end = '';
@@ -4556,8 +4568,9 @@
             const presets = getPresets().filter(p => !p.dynamic);
 
             list.innerHTML = presets.map(p => {
-                const dur = (p.start && p.end) ? calcDuration(p.start, p.end) : 0;
-                const sub = (p.start && p.end)
+                const isAllDay = !!p.allDay || (!p.start && !p.end) || (p.start === '00:00' && p.end === '00:00');
+                const dur = (!isAllDay && p.start && p.end) ? calcDuration(p.start, p.end) : 0;
+                const sub = (!isAllDay && p.start && p.end)
                     ? `${p.start} - ${p.end} • ${Math.floor(dur/60)}h${dur%60 ? ' '+(dur%60)+'m' : ''}${p.mos ? ' • MOS' : ''}`
                     : `Tutto il giorno (${p.shift})`;
 
@@ -4588,6 +4601,7 @@
             const startEl = document.getElementById('preset-start-input');
             const endEl = document.getElementById('preset-end-input');
             const mosEl = document.getElementById('preset-mos-input');
+            const allDayEl = document.getElementById('preset-allday-input');
             const delBtn = document.getElementById('btn-delete-preset-modal');
             const colorInput = document.getElementById('preset-custom-color');
 
@@ -4599,13 +4613,15 @@
             if (editId) {
                 const p = getPresets().find(x => x.id === editId);
                 if (p) {
+                    const isAllDay = !!p.allDay || (!p.start && !p.end) || (p.start === '00:00' && p.end === '00:00');
                     if (title) title.innerHTML = '<i class="fa-solid fa-pen"></i> Modifica Turno';
                     if (editInput) editInput.value = p.id;
                     if (labelEl) labelEl.value = p.label || '';
                     if (shiftSelect) shiftSelect.value = p.shift || 'M';
-                    if (startEl) startEl.value = p.start || '';
-                    if (endEl) endEl.value = p.end || '';
-                    if (mosEl) mosEl.checked = !!p.mos;
+                    if (startEl) startEl.value = isAllDay ? '' : (p.start || '');
+                    if (endEl) endEl.value = isAllDay ? '' : (p.end || '');
+                    if (mosEl) mosEl.checked = isAllDay ? false : !!p.mos;
+                    if (allDayEl) allDayEl.checked = isAllDay;
                     selectedPresetColor = p.color || '#38BDF8';
                     selectedPresetIcon = p.icon || 'fa-sun';
                     if (colorInput) colorInput.value = selectedPresetColor;
@@ -4619,12 +4635,14 @@
                 if (startEl) startEl.value = '08:00';
                 if (endEl) endEl.value = '14:00';
                 if (mosEl) mosEl.checked = false;
+                if (allDayEl) allDayEl.checked = false;
                 selectedPresetColor = '#38BDF8';
                 selectedPresetIcon = 'fa-sun';
                 if (colorInput) colorInput.value = selectedPresetColor;
                 if (delBtn) delBtn.classList.add('hidden');
             }
 
+            togglePresetAllDayUI();
             renderPresetPickers();
             if (modal) modal.classList.remove('hidden');
         }
@@ -4632,6 +4650,32 @@
         function closePresetModal() {
             const modal = document.getElementById('preset-modal');
             if (modal) modal.classList.add('hidden');
+        }
+
+        function togglePresetAllDayUI() {
+            const allDay = !!document.getElementById('preset-allday-input')?.checked;
+            const timeWrap = document.getElementById('preset-time-fields');
+            if (timeWrap) {
+                timeWrap.classList.toggle('hidden', allDay);
+                timeWrap.classList.toggle('grid', !allDay);
+            }
+        }
+
+        function onPresetShiftCategoryChange(shiftVal) {
+            const allDayShifts = ['RS', 'RF', 'RRS', 'RRF', 'RM', 'LO', 'RFS', 'LT', 'RR', '96h', 'R.O.', 'L104', 'SSE'];
+            const allDayEl = document.getElementById('preset-allday-input');
+            const startEl = document.getElementById('preset-start-input');
+            const endEl = document.getElementById('preset-end-input');
+            const shouldBeAllDay = allDayShifts.includes(shiftVal);
+
+            if (allDayEl) allDayEl.checked = shouldBeAllDay;
+            if (!shouldBeAllDay && startEl && endEl && (!startEl.value || startEl.value === '00:00') && (!endEl.value || endEl.value === '00:00')) {
+                if (shiftVal === 'M') { startEl.value = '08:00'; endEl.value = '14:00'; }
+                else if (shiftVal === 'P') { startEl.value = '12:00'; endEl.value = '18:00'; }
+                else if (shiftVal === 'S') { startEl.value = '18:00'; endEl.value = '00:00'; }
+                else if (shiftVal === 'N') { startEl.value = '00:00'; endEl.value = '06:00'; }
+            }
+            togglePresetAllDayUI();
         }
 
         function selectCustomHexColor(hex) {
@@ -4694,9 +4738,10 @@
             const shift = document.getElementById('preset-shift-select')?.value || 'M';
             const rawLabel = (document.getElementById('preset-label-input')?.value || '').trim();
             const label = (rawLabel || shift).slice(0, 12);
-            const start = cleanTimeFormat(document.getElementById('preset-start-input')?.value || '');
-            const end = cleanTimeFormat(document.getElementById('preset-end-input')?.value || '');
-            const mos = !!document.getElementById('preset-mos-input')?.checked;
+            const allDay = !!document.getElementById('preset-allday-input')?.checked;
+            const start = allDay ? '' : cleanTimeFormat(document.getElementById('preset-start-input')?.value || '');
+            const end = allDay ? '' : cleanTimeFormat(document.getElementById('preset-end-input')?.value || '');
+            const mos = allDay ? false : !!document.getElementById('preset-mos-input')?.checked;
 
             if (!allData.config) allData.config = {};
             if (!Array.isArray(allData.config.presets) || allData.config.presets.length === 0) {
@@ -4705,7 +4750,7 @@
 
             const newObj = {
                 id: editId || ('usr_' + Date.now()),
-                label, shift, start, end, mos,
+                label, shift, start, end, mos, allDay,
                 color: selectedPresetColor,
                 icon: selectedPresetIcon
             };
