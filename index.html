@@ -343,14 +343,136 @@
             --brand-accent-hex: #10B981;
         }
 
-        /* Micro-animazioni fluide modali & feedback rapido */
+        /* Micro-animazioni fluide modali, avatar, gradi & navigazione */
+        @keyframes modalBackdropIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes modalBackdropOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
         @keyframes modalPopIn {
-            from { opacity: 0; transform: scale(0.95) translateY(8px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
+            0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+            70% { opacity: 1; transform: scale(1.015) translateY(-1px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes modalPopOut {
+            from { opacity: 1; transform: scale(1) translateY(0); }
+            to { opacity: 0; transform: scale(0.94) translateY(10px); }
+        }
+        .modal-backdrop-anim {
+            animation: modalBackdropIn 0.22s ease-out both;
         }
         .modal-pop-anim {
-            animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
+        .modal-closing {
+            animation: modalBackdropOut 0.18s ease-in forwards !important;
+            pointer-events: none;
+        }
+        .modal-closing .modal-pop-anim {
+            animation: modalPopOut 0.18s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+        }
+
+        /* Galleria 15 gradi: comparsa a cascata + selezione elastica + glow attivo */
+        @keyframes rankGroupIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes rankCardIn {
+            0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes rankCardPicked {
+            0% { transform: scale(0.92); }
+            45% { transform: scale(1.1); }
+            100% { transform: scale(1.02); }
+        }
+        @keyframes activeRankGlow {
+            0%, 100% { box-shadow: 0 0 0 1px rgb(var(--brand-accent) / 0.55), 0 0 10px rgb(var(--brand-accent) / 0.2); }
+            50% { box-shadow: 0 0 0 2px rgb(var(--brand-accent) / 0.8), 0 0 16px rgb(var(--brand-accent) / 0.35); }
+        }
+        @keyframes checkBadgePop {
+            0% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+            70% { opacity: 1; transform: scale(1.15) rotate(6deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        .rank-group-anim {
+            animation: rankGroupIn 0.22s ease-out both;
+            animation-delay: calc(var(--g, 0) * 55ms);
+        }
+        .rank-card-anim {
+            animation: rankCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(var(--i, 0) * 24ms);
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .rank-card-anim:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+        .rank-card-anim:active {
+            transform: scale(0.92);
+        }
+        .rank-card-active {
+            animation: rankCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both, activeRankGlow 2.4s ease-in-out 0.35s infinite;
+            animation-delay: calc(var(--i, 0) * 24ms), 0.35s;
+        }
+        .rank-card-picked {
+            animation: rankCardPicked 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+            border-color: rgb(var(--brand-accent)) !important;
+            background-color: rgb(var(--brand-accent) / 0.22) !important;
+            box-shadow: 0 0 0 2px rgb(var(--brand-accent) / 0.65), 0 6px 18px rgb(var(--brand-accent) / 0.35) !important;
+            z-index: 2;
+        }
+        .rank-check-badge {
+            animation: checkBadgePop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Animazione cambio avatar + alone dorato sull'anteprima */
+        @keyframes avatarSwapPop {
+            0% { opacity: 0.35; transform: scale(0.76) rotate(-6deg); }
+            60% { opacity: 1; transform: scale(1.09) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        @keyframes avatarRingFlash {
+            0% { box-shadow: 0 0 0 0 rgb(var(--brand-accent) / 0.7); }
+            100% { box-shadow: 0 0 0 14px rgb(var(--brand-accent) / 0); }
+        }
+        .avatar-swap-anim {
+            animation: avatarSwapPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .avatar-ring-flash {
+            animation: avatarSwapPop 0.38s cubic-bezier(0.22, 1, 0.36, 1), avatarRingFlash 0.55s ease-out;
+        }
+
+        /* Transizione cambio scheda & dock inserimento rapido */
+        @keyframes sectionFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-enter-anim {
+            animation: sectionFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes dockSlideUp {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .dock-enter-anim > div {
+            animation: dockSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .dock-enter-anim > div:last-child {
+            animation-delay: 35ms;
+        }
+        #btn-mobile-pencil {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        #btn-mobile-pencil i {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #btn-mobile-pencil:hover i {
+            transform: rotate(-8deg) scale(1.06);
+        }
+
         @keyframes cellTapPulse {
             0% { transform: scale(0.96); }
             55% { transform: scale(1.02); }
@@ -358,6 +480,16 @@
         }
         .cell-tap-feedback {
             animation: cellTapPulse 0.22s ease-out;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .modal-backdrop-anim, .modal-pop-anim, .modal-closing, .modal-closing .modal-pop-anim,
+            .rank-group-anim, .rank-card-anim, .rank-card-active, .rank-card-picked, .rank-check-badge,
+            .avatar-swap-anim, .avatar-ring-flash, .tab-enter-anim, .dock-enter-anim > div,
+            .cell-tap-feedback, .cal-anim-up, .cal-anim-down {
+                animation: none !important;
+                transition: none !important;
+            }
         }
         .shift-pill-soft {
             background-image: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.08) 100%);
@@ -1084,7 +1216,7 @@
                                 <span class="text-[10px] opacity-50">Tocca per vedere le novità</span>
                             </div>
                             <span class="flex items-center gap-1.5">
-                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.6</span>
+                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.7</span>
                                 <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
                             </span>
                         </button>
@@ -1121,7 +1253,7 @@
                         <span id="admin-kpi-today" class="text-2xl mob-heading-font font-black text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5 block">0</span>
                     </div>
                     <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.6</span></span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.7</span></span>
                         <span id="admin-kpi-updated" class="text-2xl mob-heading-font font-black text-amber-600 dark:text-arma-gold leading-tight mt-0.5 block">0</span>
                     </div>
                 </div>
@@ -1205,7 +1337,7 @@
     </nav>
 
     <!-- Modal Dettaglio Giorno Mobile (stile Supershift overlay con sfondo sfocato) -->
-    <div id="mobile-day-modal" class="hidden fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex flex-col justify-center items-center p-4" onclick="if(event.target===this) closeMobileDayModal()">
+    <div id="mobile-day-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex flex-col justify-center items-center p-4" onclick="if(event.target===this) closeMobileDayModal()">
         <div class="w-full max-w-md flex flex-col gap-3 max-h-[90vh]">
             <div id="mobile-day-modal-content" class="mobile-surface border rounded-3xl shadow-2xl overflow-y-auto custom-scrollbar modal-pop-anim"></div>
             <button type="button" onclick="closeMobileDayModal()" class="w-full py-3.5 rounded-full mobile-surface border font-extrabold text-sm shadow-xl active:scale-[0.98] transition">
@@ -1215,7 +1347,7 @@
     </div>
 
     <!-- Modal Crea / Modifica Turno Predefinito (Tutti i colori + Icone) -->
-    <div id="preset-modal" class="hidden fixed inset-0 z-[95] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closePresetModal()">
+    <div id="preset-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[95] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closePresetModal()">
         <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[90vh] flex flex-col modal-pop-anim">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center">
                 <h3 id="preset-modal-title" class="font-bold text-sm tracking-wide flex items-center gap-2 text-arma-gold">
@@ -1351,7 +1483,7 @@
     </div>
 
     <!-- Modal Ricerca Globale (Turni, Note e Memo su tutti gli anni) -->
-    <div id="global-search-modal" class="hidden fixed inset-0 z-[96] bg-black/65 backdrop-blur-sm flex justify-center items-start pt-10 sm:pt-16 p-4" onclick="if(event.target===this) closeGlobalSearchModal()">
+    <div id="global-search-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[96] bg-black/65 backdrop-blur-sm flex justify-center items-start pt-10 sm:pt-16 p-4" onclick="if(event.target===this) closeGlobalSearchModal()">
         <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[82vh] modal-pop-anim">
             <div class="bg-arma-navy text-white px-4 py-3 flex items-center gap-2.5 border-b border-arma-gold/30">
                 <i class="fa-solid fa-magnifying-glass text-arma-gold text-sm"></i>
@@ -1367,7 +1499,7 @@
     </div>
 
     <!-- Modal Rotazione / Ciclo Turni Automatico -->
-    <div id="rotation-modal" class="hidden fixed inset-0 z-[96] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRotationModal()">
+    <div id="rotation-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[96] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRotationModal()">
         <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[90vh] modal-pop-anim">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-arma-gold/30">
                 <h3 class="font-bold text-sm tracking-wide flex items-center gap-2 text-arma-gold">
@@ -1424,7 +1556,7 @@
     </div>
 
     <!-- Modal Selezione Stemma Grado (Popup Avatar) -->
-    <div id="rank-avatar-modal" class="hidden fixed inset-0 z-[98] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRankAvatarModal()">
+    <div id="rank-avatar-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[98] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRankAvatarModal()">
         <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-pop-anim border-arma-gold/30">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-arma-gold/30 flex-shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -1451,7 +1583,7 @@
     </div>
 
     <!-- Modal Novità Aggiornamenti (Changelog) -->
-    <div id="changelog-modal" class="hidden fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeChangelogModal()">
+    <div id="changelog-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeChangelogModal()">
         <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-pop-anim border-arma-gold/30">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-arma-gold/30">
                 <div class="flex items-center gap-2.5">
@@ -1459,7 +1591,7 @@
                         <i class="fa-solid fa-bullhorn text-xs"></i>
                     </span>
                     <div>
-                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.6</h3>
+                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.7</h3>
                         <span id="changelog-modal-subtitle" class="block text-[10px] text-white/65 mob-mono-font">Aggiornamento disponibile</span>
                     </div>
                 </div>
@@ -1476,7 +1608,7 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-16 lg:bottom-5 right-5 glass-panel px-4 py-3 rounded-2xl shadow-lg transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 border border-arma-gold/30">
+    <div id="toast" class="fixed bottom-16 lg:bottom-5 right-5 glass-panel px-4 py-3 rounded-2xl shadow-lg transform translate-y-24 scale-95 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-[110] flex items-center gap-3 border border-arma-gold/30 pointer-events-none">
         <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs">
             <i class="fa-solid fa-cloud-arrow-up"></i>
         </div>
@@ -1484,9 +1616,18 @@
     </div>
 
     <script>
-        const APP_VERSION = 'v12.6';
+        const APP_VERSION = 'v12.7';
         const APP_BUILD_DATE = '29/12/2026';
         const APP_CHANGELOG = [
+            {
+                version: 'v12.7',
+                date: '29/12/2026',
+                items: [
+                    "Animazioni fluide sul popup stemmi: apertura e chiusura animate con dissolvenza dello sfondo e comparsa a cascata dei 15 gradi.",
+                    "Feedback di selezione con rimbalzo morbido, spunta dorata animata sul grado attivo e flash luminoso sull'anteprima quando cambi stemma o foto.",
+                    "Transizioni più morbide su cambio scheda, dock rapido 1-tocco, avvisi Toast e finestre popup, rispettando l'impostazione di sistema Riduci movimento."
+                ]
+            },
             {
                 version: 'v12.6',
                 date: '29/12/2026',
@@ -1922,6 +2063,7 @@
             // Su PC il Riepilogo è sempre nella sidebar laterale della vista Calendario
             if (isDesktop && tab === 'sidebar') tab = 'days';
             if (tab === 'admin' && !isAdminUser()) tab = 'days';
+            const isTabChange = (activeMobileTab !== tab);
             activeMobileTab = tab;
 
             const sidebar = document.getElementById('main-sidebar');
@@ -1996,6 +2138,16 @@
             if (tab === 'turni') renderMobileTurniPage();
             if (tab === 'impostazioni') renderMobileSettingsPage();
             if (tab === 'admin') loadAdminUsers(false);
+            if (currentCode && isTabChange) {
+                const targetMap = { days: daysSec, sidebar: sidebar, turni: turniSec, impostazioni: impSec, admin: adminSec };
+                const activeEl = targetMap[tab];
+                if (activeEl) {
+                    activeEl.classList.remove('tab-enter-anim');
+                    void activeEl.offsetWidth;
+                    activeEl.classList.add('tab-enter-anim');
+                    setTimeout(() => activeEl.classList.remove('tab-enter-anim'), 260);
+                }
+            }
             if (tab !== 'days' || isDesktop) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -2037,7 +2189,7 @@
             changelogPendingAck = false;
             const clm = document.getElementById('changelog-modal');
             if (clm) clm.classList.add('hidden');
-            closeRankAvatarModal();
+            closeRankAvatarModal(true);
             closeMobileDayModal();
             allData = {};
             document.getElementById('user-code-input').value = '';
@@ -2447,13 +2599,34 @@
             el.innerHTML = renderAvatarInnerHtml(info, sizeCls, iconCls);
         }
 
-        function updateAvatarUI() {
+        let rankModalCloseTimer = null;
+        let rankSelectTimer = null;
+        let pendingRankToast = '';
+
+        function pulseAvatarElement(el, withRingFlash = false) {
+            if (!el) return;
+            const cls = withRingFlash ? 'avatar-ring-flash' : 'avatar-swap-anim';
+            el.classList.remove('avatar-swap-anim', 'avatar-ring-flash');
+            void el.offsetWidth;
+            el.classList.add(cls);
+            clearTimeout(el._animTimer);
+            el._animTimer = setTimeout(() => {
+                el.classList.remove('avatar-swap-anim', 'avatar-ring-flash');
+            }, withRingFlash ? 600 : 420);
+        }
+
+        function updateAvatarUI(animate = false) {
             const user = getUserInfo();
             const info = currentCode ? resolveAvatarInfo(user.avatar, user.grado, user.nome) : { type: 'initials', initials: '', label: 'Icona predefinita', id: '' };
 
+            const deskEl = document.getElementById('desk-header-avatar');
+            const mobEl = document.getElementById('mob-header-avatar');
+            const riepEl = document.getElementById('mob-riepilogo-avatar');
+            const prevEl = document.getElementById('settings-avatar-preview');
+
             // 1. Desktop barra alta (40x40)
             applyAvatarToButton(
-                document.getElementById('desk-header-avatar'),
+                deskEl,
                 info,
                 'w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden hover:scale-105 active:scale-95 transition cursor-pointer',
                 'bg-transparent drop-shadow-sm',
@@ -2465,7 +2638,7 @@
 
             // 2. Smartphone barra alta calendario (32x32)
             applyAvatarToButton(
-                document.getElementById('mob-header-avatar'),
+                mobEl,
                 info,
                 'lg:hidden w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden active:scale-90 transition',
                 'bg-transparent drop-shadow-sm',
@@ -2477,7 +2650,7 @@
 
             // 3. Smartphone Riepilogo (44x44)
             applyAvatarToButton(
-                document.getElementById('mob-riepilogo-avatar'),
+                riepEl,
                 info,
                 'w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden active:scale-95 transition',
                 'bg-transparent drop-shadow-sm',
@@ -2489,7 +2662,7 @@
 
             // 4. Impostazioni anteprima grande (72x72 cliccabile -> apre popup gradi)
             applyAvatarToButton(
-                document.getElementById('settings-avatar-preview'),
+                prevEl,
                 info,
                 'w-[72px] h-[72px] rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition',
                 'bg-transparent drop-shadow-md',
@@ -2498,6 +2671,13 @@
                 'text-2xl',
                 'fa-user text-2xl'
             );
+
+            if (animate) {
+                pulseAvatarElement(deskEl, false);
+                pulseAvatarElement(mobEl, false);
+                pulseAvatarElement(riepEl, false);
+                pulseAvatarElement(prevEl, true);
+            }
 
             const lblEl = document.getElementById('settings-avatar-label');
             if (lblEl) lblEl.innerText = info.label;
@@ -2509,47 +2689,82 @@
             if (modalRemBtn) modalRemBtn.classList.toggle('hidden', info.type === 'initials');
 
             const rankModal = document.getElementById('rank-avatar-modal');
-            if (rankModal && !rankModal.classList.contains('hidden')) {
+            if (rankModal && !rankModal.classList.contains('hidden') && !rankModal.classList.contains('modal-closing')) {
                 renderRankAvatarPicker(info.type === 'preset' ? info.id : '');
             }
         }
 
         function openRankAvatarModal() {
             if (!currentCode) return;
+            clearTimeout(rankModalCloseTimer);
+            clearTimeout(rankSelectTimer);
+            pendingRankToast = '';
             const user = getUserInfo();
             const info = resolveAvatarInfo(user.avatar, user.grado, user.nome);
             renderRankAvatarPicker(info.type === 'preset' ? info.id : '');
             const modalRemBtn = document.getElementById('btn-modal-remove-avatar');
             if (modalRemBtn) modalRemBtn.classList.toggle('hidden', info.type === 'initials');
             const modal = document.getElementById('rank-avatar-modal');
-            if (modal) modal.classList.remove('hidden');
+            if (modal) {
+                modal.classList.remove('modal-closing');
+                modal.classList.remove('hidden');
+            }
         }
 
-        function closeRankAvatarModal() {
+        function closeRankAvatarModal(immediate = false) {
             const modal = document.getElementById('rank-avatar-modal');
-            if (modal) modal.classList.add('hidden');
+            if (!modal || modal.classList.contains('hidden')) return;
+            clearTimeout(rankModalCloseTimer);
+            clearTimeout(rankSelectTimer);
+            if (immediate) {
+                pendingRankToast = '';
+                modal.classList.remove('modal-closing');
+                modal.classList.add('hidden');
+                return;
+            }
+            if (pendingRankToast) {
+                const msg = pendingRankToast;
+                pendingRankToast = '';
+                modal.classList.add('modal-closing');
+                updateAvatarUI(true);
+                showToast(msg);
+                rankModalCloseTimer = setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('modal-closing');
+                }, 190);
+                return;
+            }
+            if (modal.classList.contains('modal-closing')) return;
+            modal.classList.add('modal-closing');
+            rankModalCloseTimer = setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('modal-closing');
+            }, 190);
         }
 
         function renderRankAvatarPicker(activeId) {
             const wrap = document.getElementById('modal-rank-avatar-grid');
             if (!wrap) return;
             const groups = ['App. e Car.', 'Sovrintendenti', 'Ispettori'];
-            wrap.innerHTML = groups.map(grp => {
+            let cardIdx = 0;
+            wrap.innerHTML = groups.map((grp, gIdx) => {
                 const items = RANK_AVATARS.filter(r => r.group === grp);
                 const gridCols = grp === 'Sovrintendenti' ? 'grid-cols-4 sm:grid-cols-5' : (grp === 'Ispettori' ? 'grid-cols-3 sm:grid-cols-6' : 'grid-cols-5');
                 return `
-                    <div>
+                    <div class="rank-group-anim" style="--g:${gIdx}">
                         <span class="block text-[9.5px] uppercase tracking-wider font-extrabold opacity-45 mb-1.5">${grp}</span>
-                        <div class="grid ${gridCols} gap-1.5">
+                        <div class="grid ${gridCols} gap-1.5 pt-0.5">
                             ${items.map(r => {
                                 const isActive = (r.id === activeId);
+                                const idx = cardIdx++;
                                 return `
-                                    <button type="button" onclick="selectRankAvatar('${r.id}')" title="${escapeHtmlText(r.label)}"
-                                        class="flex flex-col items-center gap-1 p-1.5 rounded-2xl border transition active:scale-95 ${
+                                    <button type="button" data-rank-id="${r.id}" onclick="selectRankAvatar('${r.id}', this)" title="${escapeHtmlText(r.label)}" style="--i:${idx}"
+                                        class="relative flex flex-col items-center gap-1 p-1.5 rounded-2xl border ${
                                             isActive
-                                                ? 'border-arma-gold bg-arma-gold/15 ring-1 ring-arma-gold/60 shadow-xs'
-                                                : 'border-transparent hover:bg-gray-500/10'
+                                                ? 'rank-card-active border-arma-gold bg-arma-gold/15'
+                                                : 'rank-card-anim border-transparent hover:bg-gray-500/10 hover:border-gray-500/20'
                                         }">
+                                        ${isActive ? `<span class="rank-check-badge absolute -top-1 -right-1 w-4 h-4 rounded-full bg-arma-gold text-slate-950 flex items-center justify-center shadow-sm"><i class="fa-solid fa-check text-[8px]"></i></span>` : ''}
                                         <img src="${r.src}" alt="${escapeHtmlText(r.label)}" class="w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-sm select-none pointer-events-none" draggable="false">
                                         <span class="text-[9px] font-bold leading-tight text-center truncate w-full ${isActive ? 'text-amber-700 dark:text-arma-gold font-extrabold' : 'opacity-70'}">${escapeHtmlText(r.shortLabel)}</span>
                                     </button>
@@ -2561,16 +2776,31 @@
             }).join('');
         }
 
-        function selectRankAvatar(rankId) {
+        function selectRankAvatar(rankId, btnEl) {
             if (!currentCode) return;
             const rank = getRankAvatarById(rankId);
             if (!rank) return;
             const prev = getUserInfo();
             allData.userInfo = { ...prev, avatar: `preset:${rank.id}` };
-            closeRankAvatarModal();
-            updateAvatarUI();
+            clearTimeout(rankSelectTimer);
+
+            const targetBtn = btnEl || document.querySelector(`#modal-rank-avatar-grid button[data-rank-id="${rankId}"]`);
+            if (targetBtn) {
+                document.querySelectorAll('#modal-rank-avatar-grid .rank-card-picked').forEach(b => b.classList.remove('rank-card-picked'));
+                targetBtn.classList.add('rank-card-picked');
+                if (!targetBtn.querySelector('.rank-check-badge')) {
+                    const badge = document.createElement('span');
+                    badge.className = 'rank-check-badge absolute -top-1 -right-1 w-4 h-4 rounded-full bg-arma-gold text-slate-950 flex items-center justify-center shadow-sm';
+                    badge.innerHTML = '<i class="fa-solid fa-check text-[8px]"></i>';
+                    targetBtn.appendChild(badge);
+                }
+            }
+
             triggerSave();
-            showToast(`Avatar impostato: ${rank.label}`);
+            pendingRankToast = `Avatar impostato: ${rank.label}`;
+            rankSelectTimer = setTimeout(() => {
+                closeRankAvatarModal();
+            }, 170);
         }
 
         function removeUserAvatar() {
@@ -2578,7 +2808,7 @@
             const prev = getUserInfo();
             allData.userInfo = { ...prev, avatar: '' };
             closeRankAvatarModal();
-            updateAvatarUI();
+            updateAvatarUI(true);
             triggerSave();
             showToast('Avatar rimosso (ripristinate iniziali)');
         }
@@ -2626,7 +2856,7 @@
 
                     const prev = getUserInfo();
                     allData.userInfo = { ...prev, avatar: dataUrl };
-                    updateAvatarUI();
+                    updateAvatarUI(true);
                     triggerSave();
                     showToast('Foto profilo aggiornata!');
                 };
@@ -2644,7 +2874,7 @@
         let changelogPendingAck = false;
 
         function getChangelogEntriesSince(seenVersion) {
-            if (!seenVersion) return APP_CHANGELOG.filter(e => e.version === 'v12.6' || e.version === 'v12.5');
+            if (!seenVersion) return APP_CHANGELOG.filter(e => e.version === 'v12.7' || e.version === 'v12.6' || e.version === 'v12.5');
             const idx = APP_CHANGELOG.findIndex(e => e.version === seenVersion);
             if (idx === -1) return [APP_CHANGELOG[0]];
             if (idx === 0) return [];
@@ -4182,8 +4412,15 @@
 
             if (bottomNav) bottomNav.classList.toggle('hidden', showQuick);
             if (quickWrap) {
+                const wasHidden = quickWrap.classList.contains('hidden');
                 quickWrap.classList.toggle('hidden', !showQuick);
                 quickWrap.classList.toggle('flex', showQuick);
+                if (showQuick && wasHidden) {
+                    quickWrap.classList.remove('dock-enter-anim');
+                    void quickWrap.offsetWidth;
+                    quickWrap.classList.add('dock-enter-anim');
+                    setTimeout(() => quickWrap.classList.remove('dock-enter-anim'), 340);
+                }
             }
             if (pencilBtn) {
                 const showPencil = (canQuick && !showQuick);
@@ -5810,13 +6047,17 @@
             });
         }
 
+        let toastHideTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toast');
             if(!toast) return;
             const toastMsg = document.getElementById('toast-msg');
             if(toastMsg) toastMsg.innerText = message;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2500);
+            clearTimeout(toastHideTimer);
+            toast.classList.remove('translate-y-24', 'scale-95', 'opacity-0');
+            toastHideTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'scale-95', 'opacity-0');
+            }, 2500);
         }
 
         function generateMonthlyPdf() {
