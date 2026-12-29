@@ -482,11 +482,175 @@
             animation: cellTapPulse 0.22s ease-out;
         }
 
+        /* Login sblocco fluido + shake input vuoto */
+        #mobile-login-overlay {
+            transition: opacity 0.24s ease-out;
+        }
+        #mobile-login-overlay.login-exiting {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mobile-login-overlay.login-exiting > div {
+            transform: scale(1.04) translateY(-8px);
+            opacity: 0;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease-out;
+        }
+        #mobile-login-overlay > div {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease-out;
+        }
+        @keyframes inputShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(3px); }
+        }
+        .input-shake {
+            animation: inputShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            border-color: #EF4444 !important;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.28) !important;
+        }
+        @keyframes lockPop {
+            0% { transform: scale(0.86) rotate(-10deg); }
+            55% { transform: scale(1.12) rotate(6deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .lock-pop-anim {
+            animation: lockPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Rotazione icona tema */
+        @keyframes iconSpinSwap {
+            0% { transform: rotate(-110deg) scale(0.7); opacity: 0.4; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+        .icon-spin-swap {
+            display: inline-block;
+            animation: iconSpinSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Pillola attiva scorrevole (Barra Desktop + Selettore Viste) */
+        .sliding-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 0;
+            opacity: 0;
+            transform: translateX(0);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+            will-change: transform, width;
+        }
+        .sliding-pill-desk {
+            border-radius: 0.75rem;
+            background-color: rgb(var(--brand-primary));
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+        }
+        html.dark .sliding-pill-desk {
+            background-color: rgb(var(--brand-accent));
+        }
+        .sliding-pill-view {
+            border-radius: 0.5rem;
+            background-color: rgb(var(--brand-primary));
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        html.dark .sliding-pill-view {
+            background-color: rgb(var(--brand-accent));
+        }
+
+        /* Transizione orizzontale cambio vista calendario */
+        @keyframes viewSlideFromRight {
+            from { opacity: 0.35; transform: translateX(18px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes viewSlideFromLeft {
+            from { opacity: 0.35; transform: translateX(-18px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .cal-anim-left { animation: viewSlideFromRight 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .cal-anim-right { animation: viewSlideFromLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Vista Anno: 12 mini-mesi a cascata */
+        @keyframes yearCardIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .year-card-anim {
+            animation: yearCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(var(--m, 0) * 15ms);
+        }
+
+        /* Inserimento rapido 1-tocco: pop pillola & cursore giorno attivo */
+        @keyframes shiftPillPop {
+            0% { transform: scale(0.76); opacity: 0.6; }
+            60% { transform: scale(1.09); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .shift-pill-pop {
+            animation: shiftPillPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes rapidCursorPulse {
+            0%, 100% { box-shadow: inset 0 0 0 2.5px rgb(var(--brand-accent)); }
+            50% { box-shadow: inset 0 0 0 2.5px rgb(var(--brand-accent) / 0.55), inset 0 0 12px rgb(var(--brand-accent) / 0.22); }
+        }
+        .ss-selected-rapid {
+            animation: rapidCursorPulse 1.8s ease-in-out infinite;
+        }
+
+        /* Liste (Turni, Ricerca, Admin): cascata rapida limitata ai primi 10 elementi */
+        @keyframes listItemIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .list-item-anim {
+            animation: listItemIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(var(--i, 0) * 18ms);
+        }
+
+        /* Bottom sheet su smartphone (< 640px) senza animare backdrop-blur */
+        @keyframes sheetSlideIn {
+            from { opacity: 0.55; transform: translateY(100%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes sheetSlideOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0.4; transform: translateY(100%); }
+        }
+        @media (max-width: 639px) {
+            .modal-sheet-mobile {
+                align-items: flex-end !important;
+                justify-content: flex-end !important;
+                padding: 0 !important;
+            }
+            .modal-sheet-mobile .modal-sheet-card {
+                max-width: 100% !important;
+                width: 100% !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                max-height: 90dvh !important;
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            .modal-sheet-mobile .modal-sheet-float {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0.75rem 0.75rem calc(env(safe-area-inset-bottom, 0px) + 0.75rem) 0.75rem;
+                max-height: 94dvh !important;
+            }
+            .modal-sheet-mobile .modal-pop-anim {
+                animation: sheetSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+            .modal-sheet-mobile.modal-closing .modal-pop-anim {
+                animation: sheetSlideOut 0.18s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .modal-backdrop-anim, .modal-pop-anim, .modal-closing, .modal-closing .modal-pop-anim,
             .rank-group-anim, .rank-card-anim, .rank-card-active, .rank-card-picked, .rank-check-badge,
             .avatar-swap-anim, .avatar-ring-flash, .tab-enter-anim, .dock-enter-anim > div,
-            .cell-tap-feedback, .cal-anim-up, .cal-anim-down {
+            .cell-tap-feedback, .cal-anim-up, .cal-anim-down, .cal-anim-left, .cal-anim-right,
+            .year-card-anim, .shift-pill-pop, .ss-selected-rapid, .list-item-anim,
+            .input-shake, .lock-pop-anim, .icon-spin-swap,
+            #mobile-login-overlay, #mobile-login-overlay > div, .sliding-pill {
                 animation: none !important;
                 transition: none !important;
             }
@@ -652,8 +816,8 @@
     <!-- SCHERMATA LOGIN UNIFICATA (SMARTPHONE + PC/DESKTOP) -->
     <div id="mobile-login-overlay" class="fixed inset-0 z-[80] flex flex-col justify-center items-center p-6 bg-[#F1F5F9] dark:bg-[#060913] transition-colors">
         <div class="w-full max-w-sm mobile-surface border rounded-3xl p-7 shadow-2xl flex flex-col items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-arma-navy text-arma-gold flex items-center justify-center shadow-lg border border-arma-gold/30">
-                <i class="fa-solid fa-lock text-3xl"></i>
+            <div id="mobile-login-lock-wrap" class="w-16 h-16 rounded-2xl bg-arma-navy text-arma-gold flex items-center justify-center shadow-lg border border-arma-gold/30">
+                <i id="mobile-login-lock-icon" class="fa-solid fa-lock text-3xl"></i>
             </div>
             <div class="text-center">
                 <span class="text-[11px] mob-mono-font font-bold tracking-widest uppercase text-amber-600 dark:text-arma-gold">LEX_190</span>
@@ -703,17 +867,18 @@
             </div>
 
             <!-- Navigazione Centrale (Calendario | Turni | Impostazioni) -->
-            <nav class="flex items-center gap-1 p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800/80">
-                <button type="button" id="desk-tab-days" onclick="switchMobileTab('days')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition">
+            <nav id="desktop-nav-bar" class="relative flex items-center gap-1 p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800/80">
+                <div id="desk-nav-pill" class="sliding-pill sliding-pill-desk pointer-events-none" aria-hidden="true"></div>
+                <button type="button" id="desk-tab-days" onclick="switchMobileTab('days')" class="relative z-10 px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-colors">
                     <i class="fa-solid fa-calendar-week text-xs"></i> Calendario
                 </button>
-                <button type="button" id="desk-tab-turni" onclick="switchMobileTab('turni')" class="px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                <button type="button" id="desk-tab-turni" onclick="switchMobileTab('turni')" class="relative z-10 px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors">
                     <i class="fa-solid fa-swatchbook text-xs"></i> Turni
                 </button>
-                <button type="button" id="desk-tab-impostazioni" onclick="switchMobileTab('impostazioni')" class="px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                <button type="button" id="desk-tab-impostazioni" onclick="switchMobileTab('impostazioni')" class="relative z-10 px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors">
                     <i class="fa-solid fa-user-gear text-xs"></i> Impostazioni
                 </button>
-                <button type="button" id="desk-tab-admin" onclick="switchMobileTab('admin')" class="hidden px-4 py-1.5 rounded-xl text-xs font-bold items-center gap-2 transition">
+                <button type="button" id="desk-tab-admin" onclick="switchMobileTab('admin')" class="relative z-10 hidden px-4 py-1.5 rounded-xl text-xs font-bold items-center gap-2 transition-colors">
                     <i class="fa-solid fa-shield-halved text-xs"></i> Admin
                 </button>
             </nav>
@@ -969,12 +1134,13 @@
 
                     <!-- Selettore Viste: 4 viste su Smartphone, 5 viste (con Elenco) su PC/Desktop -->
                     <div class="flex-shrink-0 px-1.5 lg:px-0">
-                        <div class="grid grid-cols-4 lg:grid-cols-5 gap-1 p-1 rounded-xl bg-slate-200/85 dark:bg-slate-800/85">
-                            <button type="button" id="mview-btn-year" onclick="setMobileView('year')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Anno</button>
-                            <button type="button" id="mview-btn-month" onclick="setMobileView('month')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Mese</button>
-                            <button type="button" id="mview-btn-week" onclick="setMobileView('week')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Settimana</button>
-                            <button type="button" id="mview-btn-agenda" onclick="setMobileView('agenda')" class="py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition">Giorno</button>
-                            <button type="button" id="mview-btn-list" onclick="setMobileView('list')" class="hidden lg:block py-1.5 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-list-ul mr-1.5 text-[11px]"></i>Elenco</button>
+                        <div id="mview-selector-bar" class="relative grid grid-cols-4 lg:grid-cols-5 gap-1 p-1 rounded-xl bg-slate-200/85 dark:bg-slate-800/85">
+                            <div id="mview-active-pill" class="sliding-pill sliding-pill-view pointer-events-none" aria-hidden="true"></div>
+                            <button type="button" id="mview-btn-year" onclick="setMobileView('year')" class="relative z-10 py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition-colors">Anno</button>
+                            <button type="button" id="mview-btn-month" onclick="setMobileView('month')" class="relative z-10 py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition-colors">Mese</button>
+                            <button type="button" id="mview-btn-week" onclick="setMobileView('week')" class="relative z-10 py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition-colors">Settimana</button>
+                            <button type="button" id="mview-btn-agenda" onclick="setMobileView('agenda')" class="relative z-10 py-1.5 rounded-lg text-[11px] lg:text-xs font-bold transition-colors">Giorno</button>
+                            <button type="button" id="mview-btn-list" onclick="setMobileView('list')" class="relative z-10 hidden lg:block py-1.5 rounded-lg text-xs font-bold transition-colors"><i class="fa-solid fa-list-ul mr-1.5 text-[11px]"></i>Elenco</button>
                         </div>
                     </div>
 
@@ -1216,7 +1382,7 @@
                                 <span class="text-[10px] opacity-50">Tocca per vedere le novità</span>
                             </div>
                             <span class="flex items-center gap-1.5">
-                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.7</span>
+                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.8</span>
                                 <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
                             </span>
                         </button>
@@ -1253,7 +1419,7 @@
                         <span id="admin-kpi-today" class="text-2xl mob-heading-font font-black text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5 block">0</span>
                     </div>
                     <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.7</span></span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.8</span></span>
                         <span id="admin-kpi-updated" class="text-2xl mob-heading-font font-black text-amber-600 dark:text-arma-gold leading-tight mt-0.5 block">0</span>
                     </div>
                 </div>
@@ -1337,9 +1503,9 @@
     </nav>
 
     <!-- Modal Dettaglio Giorno Mobile (stile Supershift overlay con sfondo sfocato) -->
-    <div id="mobile-day-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex flex-col justify-center items-center p-4" onclick="if(event.target===this) closeMobileDayModal()">
-        <div class="w-full max-w-md flex flex-col gap-3 max-h-[90vh]">
-            <div id="mobile-day-modal-content" class="mobile-surface border rounded-3xl shadow-2xl overflow-y-auto custom-scrollbar modal-pop-anim"></div>
+    <div id="mobile-day-modal" class="hidden modal-backdrop-anim modal-sheet-mobile fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex flex-col justify-center items-center p-4" onclick="if(event.target===this) closeMobileDayModal()">
+        <div class="w-full max-w-md flex flex-col gap-3 max-h-[90vh] modal-sheet-float modal-pop-anim">
+            <div id="mobile-day-modal-content" class="mobile-surface border rounded-3xl shadow-2xl overflow-y-auto custom-scrollbar"></div>
             <button type="button" onclick="closeMobileDayModal()" class="w-full py-3.5 rounded-full mobile-surface border font-extrabold text-sm shadow-xl active:scale-[0.98] transition">
                 Chiudi
             </button>
@@ -1347,8 +1513,8 @@
     </div>
 
     <!-- Modal Crea / Modifica Turno Predefinito (Tutti i colori + Icone) -->
-    <div id="preset-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[95] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closePresetModal()">
-        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[90vh] flex flex-col modal-pop-anim">
+    <div id="preset-modal" class="hidden modal-backdrop-anim modal-sheet-mobile fixed inset-0 z-[95] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closePresetModal()">
+        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[90vh] flex flex-col modal-sheet-card modal-pop-anim">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center">
                 <h3 id="preset-modal-title" class="font-bold text-sm tracking-wide flex items-center gap-2 text-arma-gold">
                     <i class="fa-solid fa-layer-group"></i> Nuovo Turno Predefinito
@@ -1430,8 +1596,8 @@
     </div>
 
     <!-- Modal Recupero PIN Dimenticato -->
-    <div id="forgot-pin-modal" class="hidden fixed inset-0 z-[9999] bg-black/80 flex justify-center items-center p-4">
-        <div class="glass-panel text-inherit rounded-3xl shadow-2xl max-w-sm w-full border border-arma-gold/40 p-5">
+    <div id="forgot-pin-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[9999] bg-black/80 flex justify-center items-center p-4" onclick="if(event.target===this) closeForgotPinModal()">
+        <div class="glass-panel text-inherit rounded-3xl shadow-2xl max-w-sm w-full border border-arma-gold/40 p-5 modal-pop-anim">
             <div class="flex justify-between items-center mb-3">
                 <h3 class="font-bold text-sm text-amber-600 dark:text-arma-gold flex items-center gap-2">
                     <i class="fa-solid fa-key"></i> Recupero PIN di Accesso
@@ -1448,8 +1614,8 @@
     </div>
 
     <!-- Modal Santo Patrono -->
-    <div id="patrono-modal" class="hidden fixed inset-x-0 top-12 z-[9999] bg-black/70 flex justify-center items-start p-4 overflow-y-auto">
-        <div class="glass-panel text-inherit rounded-3xl shadow-2xl max-w-md w-full border border-arma-gold/40 overflow-hidden my-2 mx-2">
+    <div id="patrono-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[9999] bg-black/70 flex justify-center items-start pt-14 p-4 overflow-y-auto" onclick="if(event.target===this) closePatronoModal()">
+        <div class="glass-panel text-inherit rounded-3xl shadow-2xl max-w-md w-full border border-arma-gold/40 overflow-hidden my-2 mx-2 modal-pop-anim">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-white/10">
                 <h3 class="font-bold text-sm tracking-wide flex items-center gap-2 text-arma-gold">
                     <i class="fa-solid fa-landmark"></i> Configura Sede e Santo Patrono
@@ -1499,8 +1665,8 @@
     </div>
 
     <!-- Modal Rotazione / Ciclo Turni Automatico -->
-    <div id="rotation-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[96] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRotationModal()">
-        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[90vh] modal-pop-anim">
+    <div id="rotation-modal" class="hidden modal-backdrop-anim modal-sheet-mobile fixed inset-0 z-[96] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRotationModal()">
+        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[90vh] modal-sheet-card modal-pop-anim">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-arma-gold/30">
                 <h3 class="font-bold text-sm tracking-wide flex items-center gap-2 text-arma-gold">
                     <i class="fa-solid fa-arrows-spin"></i> Ciclo / Rotazione Turni
@@ -1556,8 +1722,8 @@
     </div>
 
     <!-- Modal Selezione Stemma Grado (Popup Avatar) -->
-    <div id="rank-avatar-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[98] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRankAvatarModal()">
-        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-pop-anim border-arma-gold/30">
+    <div id="rank-avatar-modal" class="hidden modal-backdrop-anim modal-sheet-mobile fixed inset-0 z-[98] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRankAvatarModal()">
+        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-sheet-card modal-pop-anim border-arma-gold/30">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-arma-gold/30 flex-shrink-0">
                 <div class="flex items-center gap-2.5">
                     <span class="w-8 h-8 rounded-xl bg-arma-gold/20 text-arma-gold flex items-center justify-center flex-shrink-0">
@@ -1583,15 +1749,15 @@
     </div>
 
     <!-- Modal Novità Aggiornamenti (Changelog) -->
-    <div id="changelog-modal" class="hidden modal-backdrop-anim fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeChangelogModal()">
-        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-pop-anim border-arma-gold/30">
+    <div id="changelog-modal" class="hidden modal-backdrop-anim modal-sheet-mobile fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeChangelogModal()">
+        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-sheet-card modal-pop-anim border-arma-gold/30">
             <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-arma-gold/30">
                 <div class="flex items-center gap-2.5">
                     <span class="w-8 h-8 rounded-xl bg-arma-gold/20 text-arma-gold flex items-center justify-center flex-shrink-0">
                         <i class="fa-solid fa-bullhorn text-xs"></i>
                     </span>
                     <div>
-                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.7</h3>
+                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.8</h3>
                         <span id="changelog-modal-subtitle" class="block text-[10px] text-white/65 mob-mono-font">Aggiornamento disponibile</span>
                     </div>
                 </div>
@@ -1616,9 +1782,19 @@
     </div>
 
     <script>
-        const APP_VERSION = 'v12.7';
+        const APP_VERSION = 'v12.8';
         const APP_BUILD_DATE = '29/12/2026';
         const APP_CHANGELOG = [
+            {
+                version: 'v12.8',
+                date: '29/12/2026',
+                items: [
+                    "Chiusura animata uniforme su tutte le finestre popup (inclusi Recupero PIN e Santo Patrono) e stile bottom sheet dal basso su smartphone.",
+                    "Login con sblocco fluido del lucchetto e scossa di avviso (shake) se il codice è vuoto; rotazione animata per icona tema e tasto Aggiorna Admin.",
+                    "Pillola attiva scorrevole sulla barra desktop e sul selettore viste, transizione direzionale tra viste e comparsa a cascata dei 12 mesi in vista Anno.",
+                    "Feedback più vivo in modalità 1-tocco (pop della pillola inserita e cursore pulsante), conteggio animato per Ore totali e KPI Admin e ingresso a cascata rapido sulle liste (Turni, Ricerca, Admin)."
+                ]
+            },
             {
                 version: 'v12.7',
                 date: '29/12/2026',
@@ -1719,6 +1895,115 @@
         let shiftData = {}; 
         let chartInstance = null;
         let saveTimeout = null;
+        const modalCloseTimers = {};
+        let loginExitTimer = null;
+
+        function prefersReducedMotion() {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function shakeElement(el) {
+            if (!el) return;
+            el.classList.remove('input-shake');
+            void el.offsetWidth;
+            el.classList.add('input-shake');
+            clearTimeout(el._shakeTimer);
+            el._shakeTimer = setTimeout(() => el.classList.remove('input-shake'), 380);
+        }
+
+        function openAnimatedModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            clearTimeout(modalCloseTimers[id]);
+            modal.classList.remove('modal-closing');
+            modal.classList.remove('hidden');
+        }
+
+        function closeAnimatedModal(id, immediate = false, onClosed = null) {
+            const modal = document.getElementById(id);
+            if (!modal || modal.classList.contains('hidden')) {
+                if (typeof onClosed === 'function') onClosed();
+                return;
+            }
+            clearTimeout(modalCloseTimers[id]);
+            if (immediate || prefersReducedMotion()) {
+                modal.classList.remove('modal-closing');
+                modal.classList.add('hidden');
+                if (typeof onClosed === 'function') onClosed();
+                return;
+            }
+            if (modal.classList.contains('modal-closing')) return;
+            modal.classList.add('modal-closing');
+            modalCloseTimers[id] = setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('modal-closing');
+                if (typeof onClosed === 'function') onClosed();
+            }, 185);
+        }
+
+        function updateSlidingPill(containerId, pillId, activeBtnId, snap = false) {
+            const container = document.getElementById(containerId);
+            const pill = document.getElementById(pillId);
+            const btn = document.getElementById(activeBtnId);
+            if (!container || !pill) return;
+            if (!btn || btn.offsetWidth === 0 || container.offsetWidth === 0) {
+                pill.style.opacity = '0';
+                return;
+            }
+            const targetX = btn.offsetLeft;
+            const targetW = btn.offsetWidth;
+            const shouldSnap = snap || pill.style.opacity !== '1' || prefersReducedMotion();
+            if (shouldSnap) {
+                pill.style.transition = 'none';
+                pill.style.transform = `translateX(${targetX}px)`;
+                pill.style.width = `${targetW}px`;
+                pill.style.opacity = '1';
+                void pill.offsetWidth;
+                pill.style.transition = '';
+            } else {
+                pill.style.transform = `translateX(${targetX}px)`;
+                pill.style.width = `${targetW}px`;
+                pill.style.opacity = '1';
+            }
+        }
+
+        function syncSlidingPills(snap = false) {
+            const deskTarget = (activeMobileTab === 'sidebar') ? 'days' : activeMobileTab;
+            updateSlidingPill('desktop-nav-bar', 'desk-nav-pill', `desk-tab-${deskTarget}`, snap);
+            updateSlidingPill('mview-selector-bar', 'mview-active-pill', `mview-btn-${mobileViewMode}`, snap);
+        }
+
+        function animateNumericText(el, targetVal, formatter, duration = 260) {
+            if (!el) return;
+            const nextVal = Number(targetVal) || 0;
+            const prevVal = (typeof el._animVal === 'number') ? el._animVal : null;
+            if (el._countRaf) {
+                cancelAnimationFrame(el._countRaf);
+                el._countRaf = null;
+            }
+            if (prevVal === null || prevVal === nextVal || prefersReducedMotion() || !currentCode) {
+                el._animVal = nextVal;
+                el.innerText = formatter(nextVal);
+                return;
+            }
+            const start = performance.now();
+            const diff = nextVal - prevVal;
+            const step = (now) => {
+                const t = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                const cur = prevVal + (diff * eased);
+                el._animVal = cur;
+                el.innerText = formatter(Math.round(cur));
+                if (t < 1) {
+                    el._countRaf = requestAnimationFrame(step);
+                } else {
+                    el._animVal = nextVal;
+                    el.innerText = formatter(nextVal);
+                    el._countRaf = null;
+                }
+            };
+            el._countRaf = requestAnimationFrame(step);
+        }
 
         const DEFAULT_PATRONO = { citta: '', giorno: '01', mese: '01' };
 
@@ -1996,17 +2281,27 @@
             });
         }
 
-        function setThemeExplicit(newTheme) {
+        function setThemeExplicit(newTheme, animateIcon = false) {
             document.documentElement.className = newTheme;
             localStorage.setItem('theme', newTheme);
             updateThemeIcon(newTheme);
+            if (animateIcon) {
+                const icon = document.getElementById('theme-icon');
+                if (icon) {
+                    icon.classList.remove('icon-spin-swap');
+                    void icon.offsetWidth;
+                    icon.classList.add('icon-spin-swap');
+                    clearTimeout(icon._spinTimer);
+                    icon._spinTimer = setTimeout(() => icon.classList.remove('icon-spin-swap'), 360);
+                }
+            }
             updateMobileThemeButtons(newTheme);
             if (chartInstance) renderChart(chartInstance.data.datasets[0].data);
         }
 
         function toggleTheme() {
             const isDark = document.documentElement.classList.contains('dark');
-            setThemeExplicit(isDark ? 'light' : 'dark');
+            setThemeExplicit(isDark ? 'light' : 'dark', true);
         }
 
         function updateMobileThemeButtons(theme) {
@@ -2126,15 +2421,16 @@
                 if (!dBtn) return;
                 if (t === 'admin' && !isAdminUser()) return;
                 if (t === tab) {
-                    dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 bg-arma-navy text-white dark:bg-arma-gold dark:text-slate-950 shadow-sm transition';
+                    dBtn.className = 'relative z-10 px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2 text-white dark:text-slate-950 transition-colors';
                 } else {
-                    dBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 opacity-65 hover:opacity-100 transition';
+                    dBtn.className = 'relative z-10 px-4 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 opacity-65 hover:opacity-100 transition-colors';
                 }
             });
 
             updateAdminNavVisibility();
             updateMobileQuickDockVisibility();
             renderMobileRiepilogoYearChips();
+            requestAnimationFrame(() => syncSlidingPills(!isTabChange));
             if (tab === 'turni') renderMobileTurniPage();
             if (tab === 'impostazioni') renderMobileSettingsPage();
             if (tab === 'admin') loadAdminUsers(false);
@@ -2158,6 +2454,7 @@
                 }
                 switchMobileTab(activeMobileTab || 'days');
                 renderMobileAll();
+                requestAnimationFrame(() => syncSlidingPills(true));
             }
         });
 
@@ -2166,7 +2463,12 @@
             const deskInput = document.getElementById('user-code-input');
             if (!mobInput || !deskInput) return;
             const val = mobInput.value.trim().toUpperCase();
-            if (!val) return;
+            if (!val) {
+                shakeElement(mobInput);
+                mobInput.focus();
+                showToast("Inserisci il tuo Codice Personale");
+                return;
+            }
             deskInput.value = val;
             doLogin();
         }
@@ -2175,7 +2477,11 @@
             const codeInput = document.getElementById('user-code-input');
             if (!codeInput) return;
             const codeVal = codeInput.value.trim().toUpperCase();
-            if(!codeVal) return;
+            if(!codeVal) {
+                const mobInput = document.getElementById('mobile-user-code-input');
+                if (mobInput) shakeElement(mobInput);
+                return;
+            }
             
             currentCode = codeVal;
             unlockAppUI(codeVal);
@@ -2187,10 +2493,23 @@
             isDataLoadedFromCloud = false;
             mobileQuickMode = false;
             changelogPendingAck = false;
-            const clm = document.getElementById('changelog-modal');
-            if (clm) clm.classList.add('hidden');
+            clearTimeout(loginExitTimer);
+            closeChangelogModal(true);
             closeRankAvatarModal(true);
-            closeMobileDayModal();
+            closeMobileDayModal(true);
+            closePresetModal(true);
+            closeGlobalSearchModal(true);
+            closeRotationModal(true);
+            closeForgotPinModal(true);
+            closePatronoModal(true);
+            ['monthly-ot-display', 'monthly-std-display', 'admin-kpi-total', 'admin-kpi-today', 'admin-kpi-updated'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (el._countRaf) cancelAnimationFrame(el._countRaf);
+                    el._countRaf = null;
+                    el._animVal = 0;
+                }
+            });
             allData = {};
             document.getElementById('user-code-input').value = '';
             const mobIn = document.getElementById('mobile-user-code-input');
@@ -2207,7 +2526,15 @@
             document.getElementById('lock-warning-text').innerText = "ACCESSO BLOCCATO: Inserisci il tuo Codice Personale in alto.";
             
             const mobLogin = document.getElementById('mobile-login-overlay');
-            if (mobLogin) mobLogin.classList.remove('hidden');
+            clearTimeout(loginExitTimer);
+            if (mobLogin) {
+                mobLogin.classList.remove('login-exiting');
+                const lockIcon = document.getElementById('mobile-login-lock-icon');
+                if (lockIcon) {
+                    lockIcon.className = 'fa-solid fa-lock text-3xl';
+                }
+                mobLogin.classList.remove('hidden');
+            }
 
             document.getElementById('login-controls-group').classList.remove('hidden');
             document.getElementById('login-controls-group').classList.add('flex');
@@ -2234,7 +2561,27 @@
         function unlockAppUI(code) {
             document.getElementById('app-screen').classList.remove('app-locked');
             const mobLogin = document.getElementById('mobile-login-overlay');
-            if (mobLogin) mobLogin.classList.add('hidden');
+            if (mobLogin && !mobLogin.classList.contains('hidden')) {
+                clearTimeout(loginExitTimer);
+                const lockIcon = document.getElementById('mobile-login-lock-icon');
+                const lockWrap = document.getElementById('mobile-login-lock-wrap');
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-3xl text-emerald-400';
+                if (lockWrap) {
+                    lockWrap.classList.remove('lock-pop-anim');
+                    void lockWrap.offsetWidth;
+                    lockWrap.classList.add('lock-pop-anim');
+                }
+                if (prefersReducedMotion()) {
+                    mobLogin.classList.add('hidden');
+                } else {
+                    mobLogin.classList.add('login-exiting');
+                    loginExitTimer = setTimeout(() => {
+                        mobLogin.classList.add('hidden');
+                        mobLogin.classList.remove('login-exiting');
+                        if (lockIcon) lockIcon.className = 'fa-solid fa-lock text-3xl';
+                    }, 240);
+                }
+            }
             
             document.getElementById('login-controls-group').classList.add('hidden');
             document.getElementById('login-controls-group').classList.remove('flex');
@@ -2874,7 +3221,7 @@
         let changelogPendingAck = false;
 
         function getChangelogEntriesSince(seenVersion) {
-            if (!seenVersion) return APP_CHANGELOG.filter(e => e.version === 'v12.7' || e.version === 'v12.6' || e.version === 'v12.5');
+            if (!seenVersion) return APP_CHANGELOG.filter(e => e.version === 'v12.8' || e.version === 'v12.7' || e.version === 'v12.6' || e.version === 'v12.5');
             const idx = APP_CHANGELOG.findIndex(e => e.version === seenVersion);
             if (idx === -1) return [APP_CHANGELOG[0]];
             if (idx === 0) return [];
@@ -2900,16 +3247,14 @@
 
             changelogPendingAck = true;
             renderChangelogModalContent(entries, true);
-            const modal = document.getElementById('changelog-modal');
-            if (modal) modal.classList.remove('hidden');
+            openAnimatedModal('changelog-modal');
         }
 
         function openChangelogModal(onlyLatest = false) {
             changelogPendingAck = false;
             const entries = onlyLatest ? [APP_CHANGELOG[0]] : APP_CHANGELOG;
             renderChangelogModalContent(entries, false);
-            const modal = document.getElementById('changelog-modal');
-            if (modal) modal.classList.remove('hidden');
+            openAnimatedModal('changelog-modal');
         }
 
         function renderChangelogModalContent(entries, isUpdatePopup) {
@@ -2947,10 +3292,9 @@
             `).join('');
         }
 
-        function closeChangelogModal() {
-            const modal = document.getElementById('changelog-modal');
-            if (modal) modal.classList.add('hidden');
-            if (changelogPendingAck && currentCode) {
+        function closeChangelogModal(immediate = false) {
+            closeAnimatedModal('changelog-modal', immediate);
+            if (!immediate && changelogPendingAck && currentCode) {
                 changelogPendingAck = false;
                 if (!allData.meta || typeof allData.meta !== 'object') allData.meta = {};
                 allData.meta.lastSeenVersion = APP_VERSION;
@@ -2960,11 +3304,11 @@
         }
 
         function openForgotPinModal() {
-            document.getElementById('forgot-pin-modal').classList.remove('hidden');
+            openAnimatedModal('forgot-pin-modal');
         }
 
-        function closeForgotPinModal() {
-            document.getElementById('forgot-pin-modal').classList.add('hidden');
+        function closeForgotPinModal(immediate = false) {
+            closeAnimatedModal('forgot-pin-modal', immediate);
         }
 
         async function sendPinRecoveryEmail() {
@@ -2973,7 +3317,9 @@
             const btn = document.getElementById('btn-send-recovery');
 
             if (!emailVal || !emailVal.includes('@')) {
-                alert("Inserisci un indirizzo email valido.");
+                shakeElement(emailInput);
+                emailInput.focus();
+                showToast("Inserisci un indirizzo email valido");
                 return;
             }
 
@@ -3109,12 +3455,11 @@
             document.getElementById('patrono-citta-input').value = patrono.citta || '';
             document.getElementById('patrono-mese-select').value = (patrono.mese || '01').toString().padStart(2, '0');
             
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            modal.classList.remove('hidden');
+            openAnimatedModal('patrono-modal');
         }
 
-        function closePatronoModal() {
-            document.getElementById('patrono-modal').classList.add('hidden');
+        function closePatronoModal(immediate = false) {
+            closeAnimatedModal('patrono-modal', immediate);
         }
 
         function savePatronoConfig() {
@@ -3929,13 +4274,11 @@
                 dateInput.value = `${y}-${m}-${d}`;
             }
             renderRotationModalUI();
-            const modal = document.getElementById('rotation-modal');
-            if (modal) modal.classList.remove('hidden');
+            openAnimatedModal('rotation-modal');
         }
 
-        function closeRotationModal() {
-            const modal = document.getElementById('rotation-modal');
-            if (modal) modal.classList.add('hidden');
+        function closeRotationModal(immediate = false) {
+            closeAnimatedModal('rotation-modal', immediate);
         }
 
         function addPresetToRotation(presetId) {
@@ -4074,19 +4417,17 @@
            ========================================================= */
         function openGlobalSearchModal() {
             if (!currentCode) return;
-            const modal = document.getElementById('global-search-modal');
             const input = document.getElementById('global-search-input');
-            if (modal) modal.classList.remove('hidden');
+            openAnimatedModal('global-search-modal');
             if (input) {
                 input.value = '';
                 runGlobalSearch('');
-                setTimeout(() => input.focus(), 60);
+                setTimeout(() => input.focus(), 80);
             }
         }
 
-        function closeGlobalSearchModal() {
-            const modal = document.getElementById('global-search-modal');
-            if (modal) modal.classList.add('hidden');
+        function closeGlobalSearchModal(immediate = false) {
+            closeAnimatedModal('global-search-modal', immediate);
         }
 
         function runGlobalSearch(rawQuery) {
@@ -4171,9 +4512,9 @@
                 return;
             }
 
-            resBox.innerHTML = matches.slice(0, 40).map(item => `
+            resBox.innerHTML = matches.slice(0, 40).map((item, idx) => `
                 <button type="button" onclick="jumpToSearchResult(${item.y}, ${item.m}, ${item.d})"
-                    class="w-full inner-box rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left hover:border-arma-gold transition" style="border-left: 4px solid ${item.color};">
+                    class="${idx < 10 ? 'list-item-anim ' : ''}w-full inner-box rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-left hover:border-arma-gold transition" style="${idx < 10 ? `--i:${idx}; ` : ''}border-left: 4px solid ${item.color};">
                     <div class="min-w-0 flex-1">
                         <span class="block text-xs font-bold truncate">${item.title}</span>
                         <span class="block text-[10px] opacity-60 mob-mono-font">${item.sub}</span>
@@ -4381,11 +4722,19 @@
         }
 
         function setMobileView(mode) {
+            const order = ['year', 'month', 'week', 'agenda', 'list'];
+            const prevIdx = order.indexOf(mobileViewMode);
+            const nextIdx = order.indexOf(mode);
+            const isChange = (mode !== mobileViewMode);
             mobileViewMode = mode;
             if ((mode === 'year' || mode === 'list') && mobileQuickMode) {
                 mobileQuickMode = false;
             }
-            calSwipeAnimDir = '';
+            if (isChange && prevIdx !== -1 && nextIdx !== -1 && mode !== 'year') {
+                calSwipeAnimDir = nextIdx > prevIdx ? 'left' : 'right';
+            } else {
+                calSwipeAnimDir = '';
+            }
             renderMobileAll();
         }
 
@@ -4534,9 +4883,13 @@
 
         function triggerStageAnimation(el) {
             if (!el || !calSwipeAnimDir) return;
-            el.classList.remove('cal-anim-up', 'cal-anim-down');
+            const clsMap = { up: 'cal-anim-up', down: 'cal-anim-down', left: 'cal-anim-left', right: 'cal-anim-right' };
+            const cls = clsMap[calSwipeAnimDir] || 'cal-anim-up';
+            el.classList.remove('cal-anim-up', 'cal-anim-down', 'cal-anim-left', 'cal-anim-right');
             void el.offsetWidth;
-            el.classList.add(calSwipeAnimDir === 'up' ? 'cal-anim-up' : 'cal-anim-down');
+            el.classList.add(cls);
+            clearTimeout(el._stageAnimTimer);
+            el._stageAnimTimer = setTimeout(() => el.classList.remove(cls), 230);
             calSwipeAnimDir = '';
         }
 
@@ -4572,9 +4925,9 @@
                 if (!btn) return;
                 const extraHide = (m === 'list') ? 'hidden lg:block ' : '';
                 if (m === mobileViewMode) {
-                    btn.className = `${extraHide}py-1.5 rounded-lg text-[11px] lg:text-xs font-black bg-arma-navy text-arma-gold dark:bg-arma-gold dark:text-slate-950 shadow-xs transition`;
+                    btn.className = `${extraHide}relative z-10 py-1.5 rounded-lg text-[11px] lg:text-xs font-black text-arma-gold dark:text-slate-950 transition-colors`;
                 } else {
-                    btn.className = `${extraHide}py-1.5 rounded-lg text-[11px] lg:text-xs font-bold opacity-60 hover:opacity-100 transition`;
+                    btn.className = `${extraHide}relative z-10 py-1.5 rounded-lg text-[11px] lg:text-xs font-bold opacity-60 hover:opacity-100 transition-colors`;
                 }
             });
 
@@ -4617,8 +4970,11 @@
             } else if (mobileViewMode === 'year') {
                 renderMobileYearView();
                 triggerStageAnimation(vYear);
+            } else if (mobileViewMode === 'list') {
+                triggerStageAnimation(vList);
             }
 
+            requestAnimationFrame(() => syncSlidingPills(false));
             updateMobileQuickDockVisibility();
             renderMobileRiepilogoYearChips();
             if (activeMobileTab === 'turni') renderMobileTurniPage();
@@ -4796,7 +5152,7 @@
                 if (dayData.shift) {
                     const st = getShiftBadgeStyle(dayData);
                     const icHtml = st.icon ? `<i class="hidden lg:inline fa-solid ${st.icon} text-[11px] mr-1.5 opacity-95"></i>` : '';
-                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="shift-pill-soft w-full text-center text-[10.5px] lg:text-xs font-extrabold tracking-[-0.02em] lg:tracking-normal px-0.5 lg:px-2 py-[3px] lg:py-1 rounded-[5px] lg:rounded-xl truncate leading-tight mt-1 lg:mt-1.5">${icHtml}${st.label}</div>`;
+                    shiftPillHtml = `<div style="background:${st.bg}; color:${st.text};" class="shift-pill-soft ${lastQuickTapDay === day ? 'shift-pill-pop ' : ''}w-full text-center text-[10.5px] lg:text-xs font-extrabold tracking-[-0.02em] lg:tracking-normal px-0.5 lg:px-2 py-[3px] lg:py-1 rounded-[5px] lg:rounded-xl truncate leading-tight mt-1 lg:mt-1.5">${icHtml}${st.label}</div>`;
                     if (dayData.start && dayData.end) {
                         desktopTimeHtml = `<div class="hidden lg:block text-center text-[10.5px] mob-mono-font font-semibold opacity-75 leading-tight mt-1 truncate">${dayData.start} - ${dayData.end}${dayData.mos ? ' <span class="text-amber-600 dark:text-arma-gold font-bold">M</span>' : ''}</div>`;
                     }
@@ -5036,7 +5392,7 @@
 
                 const isCurrM = (m === currentMonth);
                 html += `
-                    <div onclick="jumpFromYearView(${currentYear}, ${m})" class="mobile-surface border rounded-xl p-1.5 cursor-pointer shadow-xs transition flex flex-col overflow-hidden ${isCurrM ? 'ring-2 ring-arma-gold' : ''}">
+                    <div onclick="jumpFromYearView(${currentYear}, ${m})" style="--m:${m}" class="year-card-anim mobile-surface border rounded-xl p-1.5 cursor-pointer shadow-xs transition hover:scale-[1.02] flex flex-col overflow-hidden ${isCurrM ? 'ring-2 ring-arma-gold' : ''}">
                         <span class="text-[10px] mob-heading-font font-black uppercase leading-none mb-1 ${isCurrM ? 'text-amber-600 dark:text-arma-gold' : ''}">${MONTHS[m]}</span>
                         <div class="grid grid-cols-7 gap-[1px] flex-1 content-start">
                             ${miniCells}
@@ -5092,14 +5448,12 @@
             }
             mobileModalOpenDay = day;
             renderMobileDayModalContent(day);
-            const modal = document.getElementById('mobile-day-modal');
-            if (modal) modal.classList.remove('hidden');
+            openAnimatedModal('mobile-day-modal');
         }
 
-        function closeMobileDayModal() {
+        function closeMobileDayModal(immediate = false) {
             mobileModalOpenDay = null;
-            const modal = document.getElementById('mobile-day-modal');
-            if (modal) modal.classList.add('hidden');
+            closeAnimatedModal('mobile-day-modal', immediate);
         }
 
         function clearMobileDayFromModal(day) {
@@ -5292,7 +5646,7 @@
             if (!list) return;
             const presets = getPresets().filter(p => !p.dynamic);
 
-            list.innerHTML = presets.map(p => {
+            list.innerHTML = presets.map((p, idx) => {
                 const isAllDay = !!p.allDay || (!p.start && !p.end) || (p.start === '00:00' && p.end === '00:00');
                 const dur = (!isAllDay && p.start && p.end) ? calcDuration(p.start, p.end) : 0;
                 const isMosIncluded = (!isAllDay && !p.mos && dur === 390);
@@ -5301,7 +5655,7 @@
                     : `Tutto il giorno (${p.shift})`;
 
                 return `
-                    <button type="button" onclick="openPresetModal('${p.id}')" class="w-full px-4 py-3 flex items-center justify-between gap-3 active:bg-gray-500/10 transition text-left">
+                    <button type="button" onclick="openPresetModal('${p.id}')" style="${idx < 10 ? `--i:${idx}` : ''}" class="${idx < 10 ? 'list-item-anim ' : ''}w-full px-4 py-3 flex items-center justify-between gap-3 active:bg-gray-500/10 transition text-left">
                         <div class="flex items-center gap-3 min-w-0">
                             <span style="background:${p.color}; color:${getContrastTextColor(p.color)};" class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-xs">
                                 <i class="fa-solid ${p.icon || 'fa-calendar-day'} text-sm"></i>
@@ -5370,12 +5724,11 @@
 
             togglePresetAllDayUI();
             renderPresetPickers();
-            if (modal) modal.classList.remove('hidden');
+            openAnimatedModal('preset-modal');
         }
 
-        function closePresetModal() {
-            const modal = document.getElementById('preset-modal');
-            if (modal) modal.classList.add('hidden');
+        function closePresetModal(immediate = false) {
+            closeAnimatedModal('preset-modal', immediate);
         }
 
         function togglePresetAllDayUI() {
@@ -5940,8 +6293,8 @@
 
             const otDisp = document.getElementById('monthly-ot-display');
             const stdDisp = document.getElementById('monthly-std-display');
-            if (otDisp) otDisp.innerText = formatTime(currentTotals.totalOt);
-            if (stdDisp) stdDisp.innerText = formatTime(currentTotals.totalOrd);
+            if (otDisp) animateNumericText(otDisp, currentTotals.totalOt, formatTime, 260);
+            if (stdDisp) animateNumericText(stdDisp, currentTotals.totalOrd, formatTime, 260);
 
             // Aggiornamento box Permessi Legge 104 (solo se attivati nel profilo utente)
             const l104Box = document.getElementById('l104-summary-box');
@@ -6347,7 +6700,11 @@
                 statusEl.classList.remove('hidden');
                 statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Caricamento utenti da Firebase...';
             }
-            if (btnRef) btnRef.disabled = true;
+            if (btnRef) {
+                btnRef.disabled = true;
+                const refIcon = btnRef.querySelector('i');
+                if (refIcon) refIcon.classList.add('fa-spin');
+            }
 
             try {
                 const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users?pageSize=300&key=${firebaseConfig.apiKey}`;
@@ -6398,7 +6755,11 @@
                     statusEl.innerText = 'Errore durante il caricamento degli utenti. Riprova tra poco.';
                 }
             } finally {
-                if (btnRef) btnRef.disabled = false;
+                if (btnRef) {
+                    btnRef.disabled = false;
+                    const refIcon = btnRef.querySelector('i');
+                    if (refIcon) refIcon.classList.remove('fa-spin');
+                }
             }
         }
 
@@ -6414,9 +6775,9 @@
             const todayUsers = adminUsersCache.filter(u => u.isToday).length;
             const updatedUsers = adminUsersCache.filter(u => u.appVersion === APP_VERSION).length;
 
-            if (totalEl) totalEl.innerText = totalUsers.toString();
-            if (todayEl) todayEl.innerText = todayUsers.toString();
-            if (updEl) updEl.innerText = updatedUsers.toString();
+            if (totalEl) animateNumericText(totalEl, totalUsers, v => Math.round(v).toString(), 260);
+            if (todayEl) animateNumericText(todayEl, todayUsers, v => Math.round(v).toString(), 260);
+            if (updEl) animateNumericText(updEl, updatedUsers, v => Math.round(v).toString(), 260);
 
             const filtered = q
                 ? adminUsersCache.filter(u => `${u.grado} ${u.nome} ${u.sede} ${u.appVersion}`.toLowerCase().includes(q))
@@ -6426,7 +6787,7 @@
                 if (filtered.length === 0) {
                     tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center opacity-50 italic">Nessun utente trovato.</td></tr>';
                 } else {
-                    tbody.innerHTML = filtered.map(u => {
+                    tbody.innerHTML = filtered.map((u, idx) => {
                         const isCurrVer = u.appVersion === APP_VERSION;
                         const verClass = isCurrVer
                             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
@@ -6434,7 +6795,7 @@
                         const avInfo = resolveAvatarInfo(u.avatar, u.grado === '—' ? '' : u.grado, u.nome === 'Profilo senza nome' ? '' : u.nome);
                         const avBoxCls = avInfo.type === 'preset' ? 'bg-transparent drop-shadow-xs' : (avInfo.type === 'photo' ? 'bg-arma-navy ring-1 ring-arma-gold/50' : 'bg-arma-navy text-arma-gold border border-arma-gold/35');
                         return `
-                            <tr class="hover:bg-gray-500/5 transition-colors">
+                            <tr style="${idx < 10 ? `--i:${idx}` : ''}" class="${idx < 10 ? 'list-item-anim ' : ''}hover:bg-gray-500/5 transition-colors">
                                 <td class="py-3 px-4 font-extrabold text-amber-700 dark:text-arma-gold whitespace-nowrap">${escapeHtmlText(u.grado)}</td>
                                 <td class="py-3 px-4 font-bold">
                                     <div class="flex items-center gap-2.5">
@@ -6462,7 +6823,7 @@
                 if (filtered.length === 0) {
                     cardsWrap.innerHTML = '<div class="mobile-surface border rounded-2xl p-6 text-center text-xs opacity-50 italic">Nessun utente trovato.</div>';
                 } else {
-                    cardsWrap.innerHTML = filtered.map(u => {
+                    cardsWrap.innerHTML = filtered.map((u, idx) => {
                         const isCurrVer = u.appVersion === APP_VERSION;
                         const verClass = isCurrVer
                             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
@@ -6470,7 +6831,7 @@
                         const avInfo = resolveAvatarInfo(u.avatar, u.grado === '—' ? '' : u.grado, u.nome === 'Profilo senza nome' ? '' : u.nome);
                         const avBoxCls = avInfo.type === 'preset' ? 'bg-transparent drop-shadow-xs' : (avInfo.type === 'photo' ? 'bg-arma-navy ring-1 ring-arma-gold/50' : 'bg-arma-navy text-arma-gold border border-arma-gold/35');
                         return `
-                            <div class="mobile-surface border rounded-2xl p-3 shadow-xs flex flex-col gap-1.5">
+                            <div style="${idx < 10 ? `--i:${idx}` : ''}" class="${idx < 10 ? 'list-item-anim ' : ''}mobile-surface border rounded-2xl p-3 shadow-xs flex flex-col gap-1.5">
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <span class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden ${avBoxCls}">${renderAvatarInnerHtml(avInfo, 'text-[10.5px]', 'fa-user text-[10px]')}</span>
@@ -6497,14 +6858,22 @@
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                const rankModal = document.getElementById('rank-avatar-modal');
-                if (rankModal && !rankModal.classList.contains('hidden')) {
-                    closeRankAvatarModal();
-                    return;
-                }
-                const clModal = document.getElementById('changelog-modal');
-                if (clModal && !clModal.classList.contains('hidden')) {
-                    closeChangelogModal();
+                const modalHandlers = [
+                    ['forgot-pin-modal', closeForgotPinModal],
+                    ['patrono-modal', closePatronoModal],
+                    ['changelog-modal', closeChangelogModal],
+                    ['rank-avatar-modal', closeRankAvatarModal],
+                    ['rotation-modal', closeRotationModal],
+                    ['global-search-modal', closeGlobalSearchModal],
+                    ['preset-modal', closePresetModal],
+                    ['mobile-day-modal', closeMobileDayModal]
+                ];
+                for (const [mId, fn] of modalHandlers) {
+                    const el = document.getElementById(mId);
+                    if (el && !el.classList.contains('hidden')) {
+                        fn();
+                        return;
+                    }
                 }
             }
         });
