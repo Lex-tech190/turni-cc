@@ -1382,7 +1382,7 @@
                                 <span class="text-[10px] opacity-50">Tocca per vedere le novità</span>
                             </div>
                             <span class="flex items-center gap-1.5">
-                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.8</span>
+                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.9</span>
                                 <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
                             </span>
                         </button>
@@ -1419,7 +1419,7 @@
                         <span id="admin-kpi-today" class="text-2xl mob-heading-font font-black text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5 block">0</span>
                     </div>
                     <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.8</span></span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.9</span></span>
                         <span id="admin-kpi-updated" class="text-2xl mob-heading-font font-black text-amber-600 dark:text-arma-gold leading-tight mt-0.5 block">0</span>
                     </div>
                 </div>
@@ -1605,7 +1605,7 @@
                 <button type="button" onclick="closeForgotPinModal()" class="text-gray-400 hover:text-white text-lg">&times;</button>
             </div>
             <p class="text-xs opacity-80 mb-3 leading-relaxed">Inserisci l'indirizzo email associato al tuo profilo: riceverai immediatamente il tuo Codice Personale di accesso.</p>
-            <input type="email" id="recovery-email-input" class="w-full input-box !py-2 !text-xs mb-3 font-semibold" placeholder="esempio@email.com">
+            <input type="email" id="recovery-email-input" autocomplete="email" class="w-full input-box !py-2 !text-xs mb-3 font-semibold" placeholder="esempio@email.com" onkeydown="if(event.key==='Enter'){ sendPinRecoveryEmail(); return false; }">
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeForgotPinModal()" class="px-3.5 py-1.5 rounded-xl border border-gray-500/30 text-xs font-semibold">Annulla</button>
                 <button type="button" id="btn-send-recovery" onclick="sendPinRecoveryEmail()" class="px-4 py-1.5 rounded-xl bg-arma-gold text-slate-950 font-bold text-xs hover:bg-arma-goldHover shadow">Invia PIN</button>
@@ -1757,7 +1757,7 @@
                         <i class="fa-solid fa-bullhorn text-xs"></i>
                     </span>
                     <div>
-                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.8</h3>
+                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.9</h3>
                         <span id="changelog-modal-subtitle" class="block text-[10px] text-white/65 mob-mono-font">Aggiornamento disponibile</span>
                     </div>
                 </div>
@@ -1782,9 +1782,18 @@
     </div>
 
     <script>
-        const APP_VERSION = 'v12.8';
+        const APP_VERSION = 'v12.9';
         const APP_BUILD_DATE = '29/12/2026';
         const APP_CHANGELOG = [
+            {
+                version: 'v12.9',
+                date: '29/12/2026',
+                items: [
+                    "Corretto il recupero PIN: la ricerca su Cloud ora scorre tutti i profili salvati (pagine complete da 300 con nextPageToken), evitando falsi avvisi di email non trovata oltre i primi 20 utenti.",
+                    "Migliorato il controllo dell'email (rimozione spazi nascosti e varianti Gmail con/senza punti), ripristino immediato del tasto Invia PIN prima dell'avviso, invio anche con tasto Invio e controlli offline.",
+                    "La stessa paginazione completa è stata estesa anche al Pannello Admin."
+                ]
+            },
             {
                 version: 'v12.8',
                 date: '29/12/2026',
@@ -3221,7 +3230,7 @@
         let changelogPendingAck = false;
 
         function getChangelogEntriesSince(seenVersion) {
-            if (!seenVersion) return APP_CHANGELOG.filter(e => e.version === 'v12.8' || e.version === 'v12.7' || e.version === 'v12.6' || e.version === 'v12.5');
+            if (!seenVersion) return APP_CHANGELOG.filter(e => e.version === 'v12.9' || e.version === 'v12.8' || e.version === 'v12.7' || e.version === 'v12.6' || e.version === 'v12.5');
             const idx = APP_CHANGELOG.findIndex(e => e.version === seenVersion);
             if (idx === -1) return [APP_CHANGELOG[0]];
             if (idx === 0) return [];
@@ -3303,8 +3312,46 @@
             }
         }
 
+        function normalizeEmailForLookup(raw) {
+            return (raw || '').toString().replace(/[\s\u200B-\u200D\uFEFF]+/g, '').toLowerCase();
+        }
+
+        function getCanonicalGmailKey(email) {
+            const norm = normalizeEmailForLookup(email);
+            const parts = norm.split('@');
+            if (parts.length !== 2) return '';
+            const domain = parts[1];
+            if (domain === 'gmail.com' || domain === 'googlemail.com') {
+                return `${parts[0].replace(/\./g, '')}@gmail.com`;
+            }
+            return '';
+        }
+
+        async function fetchAllFirestoreUsers() {
+            const documents = [];
+            let pageToken = '';
+            let guard = 0;
+            do {
+                let url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users?pageSize=300&key=${firebaseConfig.apiKey}`;
+                if (pageToken) {
+                    url += `&pageToken=${encodeURIComponent(pageToken)}`;
+                }
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Errore durante l'interrogazione del database.");
+                const data = await res.json();
+                if (data && Array.isArray(data.documents)) {
+                    documents.push(...data.documents);
+                }
+                pageToken = (data && typeof data.nextPageToken === 'string') ? data.nextPageToken : '';
+                guard++;
+            } while (pageToken && guard < 25);
+            return documents;
+        }
+
         function openForgotPinModal() {
             openAnimatedModal('forgot-pin-modal');
+            const inp = document.getElementById('recovery-email-input');
+            if (inp) setTimeout(() => inp.focus(), 90);
         }
 
         function closeForgotPinModal(immediate = false) {
@@ -3313,68 +3360,95 @@
 
         async function sendPinRecoveryEmail() {
             const emailInput = document.getElementById('recovery-email-input');
-            const emailVal = emailInput.value.trim().toLowerCase();
+            const emailVal = normalizeEmailForLookup(emailInput ? emailInput.value : '');
             const btn = document.getElementById('btn-send-recovery');
+            const resetBtn = () => {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = "Invia PIN";
+                }
+            };
 
             if (!emailVal || !emailVal.includes('@')) {
-                shakeElement(emailInput);
-                emailInput.focus();
+                if (emailInput) {
+                    shakeElement(emailInput);
+                    emailInput.focus();
+                }
                 showToast("Inserisci un indirizzo email valido");
                 return;
             }
 
-            btn.disabled = true;
-            btn.innerText = "Invio in corso...";
+            if (!navigator.onLine) {
+                showToast("Connessione assente: riprova quando sei online");
+                return;
+            }
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = "Invio in corso...";
+            }
 
             try {
-                const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users?key=${firebaseConfig.apiKey}`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error("Errore durante l'interrogazione del database.");
+                const documents = await fetchAllFirestoreUsers();
+                const inputGmailKey = getCanonicalGmailKey(emailVal);
+                let foundMatch = null;
+                let gmailFallbackMatch = null;
 
-                const data = await res.json();
-                let foundPin = null;
-                let userName = "Militare";
+                console.info('Recupero PIN: profili verificati su Cloud =', documents.length);
 
-                if (data && data.documents) {
-                    for (const doc of data.documents) {
-                        if (doc.fields && doc.fields.memorialeJson && doc.fields.memorialeJson.stringValue) {
-                            try {
-                                const parsed = JSON.parse(doc.fields.memorialeJson.stringValue);
-                                if (parsed.userInfo && parsed.userInfo.email && parsed.userInfo.email.trim().toLowerCase() === emailVal) {
-                                    const pathParts = doc.name.split('/');
-                                    foundPin = pathParts[pathParts.length - 1];
-                                    userName = `${parsed.userInfo.grado || ''} ${parsed.userInfo.nome || ''}`.trim() || 'Militare';
-                                    break;
-                                }
-                            } catch (e) {}
-                        }
+                for (const doc of documents) {
+                    if (doc.fields && doc.fields.memorialeJson && doc.fields.memorialeJson.stringValue) {
+                        try {
+                            const parsed = JSON.parse(doc.fields.memorialeJson.stringValue);
+                            const storedRaw = parsed && parsed.userInfo ? parsed.userInfo.email : '';
+                            const storedEmail = normalizeEmailForLookup(storedRaw);
+                            if (!storedEmail) continue;
+
+                            const pathParts = doc.name.split('/');
+                            const pin = pathParts[pathParts.length - 1];
+                            const uName = `${parsed.userInfo.grado || ''} ${parsed.userInfo.nome || ''}`.trim() || 'Militare';
+
+                            if (storedEmail === emailVal) {
+                                foundMatch = { pin, userName: uName };
+                                break;
+                            }
+                            if (!gmailFallbackMatch && inputGmailKey && getCanonicalGmailKey(storedEmail) === inputGmailKey) {
+                                gmailFallbackMatch = { pin, userName: uName };
+                            }
+                        } catch (e) {}
                     }
                 }
 
-                if (!foundPin) {
-                    alert("Nessun profilo trovato associato a questo indirizzo email. Assicurati di aver precedentemente inserito e salvato l'email nel tuo profilo.");
-                    btn.disabled = false;
-                    btn.innerText = "Invia PIN";
+                const match = foundMatch || gmailFallbackMatch;
+
+                if (!match) {
+                    resetBtn();
+                    alert("Nessun profilo trovato associato a questo indirizzo email. Verifica che l'email sia stata scritta e salvata online in Impostazioni → Email recupero PIN.");
                     return;
+                }
+
+                if (typeof emailjs === 'undefined') {
+                    throw new Error("Servizio email non disponibile. Controlla la connessione o disattiva eventuali blocchi pubblicitari.");
                 }
 
                 const templateParams = {
                     to_email: emailVal,
-                    user_name: userName,
-                    recovered_pin: foundPin
+                    user_name: match.userName,
+                    recovered_pin: match.pin
                 };
 
                 await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+                resetBtn();
                 alert(`Il Codice Personale è stato inviato all'indirizzo ${emailVal}! Controlla la tua casella di posta.`);
                 closeForgotPinModal();
-                emailInput.value = '';
+                if (emailInput) emailInput.value = '';
 
             } catch (err) {
                 console.error(err);
+                resetBtn();
                 alert("Errore durante l'invio dell'email: " + (err.text || err.message || "Riprova più tardi."));
             } finally {
-                btn.disabled = false;
-                btn.innerText = "Invia PIN";
+                resetBtn();
             }
         }
 
@@ -6707,14 +6781,11 @@
             }
 
             try {
-                const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/users?pageSize=300&key=${firebaseConfig.apiKey}`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Errore lettura database');
-                const data = await res.json();
+                const documents = await fetchAllFirestoreUsers();
                 const list = [];
 
-                if (data && Array.isArray(data.documents)) {
-                    for (const doc of data.documents) {
+                if (Array.isArray(documents)) {
+                    for (const doc of documents) {
                         let parsed = {};
                         if (doc.fields && doc.fields.memorialeJson && doc.fields.memorialeJson.stringValue) {
                             try {
