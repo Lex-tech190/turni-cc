@@ -930,33 +930,28 @@
                 <div class="flex flex-col gap-1.5">
                     <span class="text-[11px] font-bold uppercase tracking-wider opacity-55 px-2">Profilo Militare</span>
                     <div class="mobile-surface border rounded-3xl overflow-hidden shadow-sm divide-y divide-gray-500/15">
-                        <!-- Avatar & Foto Profilo -->
-                        <div class="px-4 py-3.5 flex flex-col gap-3">
-                            <div class="flex items-center gap-3.5">
-                                <div id="settings-avatar-preview" class="w-[72px] h-[72px] rounded-full bg-arma-navy text-arma-gold border-2 border-arma-gold/40 flex items-center justify-center shadow-md flex-shrink-0 overflow-hidden">
-                                    <i class="fa-solid fa-user text-2xl"></i>
+                        <!-- Avatar & Foto Profilo (galleria gradi in popup) -->
+                        <div class="px-4 py-3.5 flex items-center gap-3.5">
+                            <button type="button" onclick="openRankAvatarModal()" id="settings-avatar-preview" class="w-[72px] h-[72px] rounded-full bg-arma-navy text-arma-gold border-2 border-arma-gold/40 flex items-center justify-center shadow-md flex-shrink-0 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition" title="Tocca per scegliere lo stemma del grado">
+                                <i class="fa-solid fa-user text-2xl"></i>
+                            </button>
+                            <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+                                <div>
+                                    <span class="block text-xs font-extrabold leading-tight">Avatar Profilo</span>
+                                    <span id="settings-avatar-label" class="block text-[11px] opacity-60 truncate">Iniziali automatiche</span>
                                 </div>
-                                <div class="min-w-0 flex-1 flex flex-col gap-1.5">
-                                    <div>
-                                        <span class="block text-xs font-extrabold leading-tight">Avatar Profilo</span>
-                                        <span id="settings-avatar-label" class="block text-[11px] opacity-60 truncate">Iniziali automatiche</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarFileSelect(event)">
-                                        <button type="button" onclick="triggerAvatarUpload()" class="px-3 py-1.5 rounded-xl bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 font-extrabold text-[11px] shadow-xs active:scale-95 transition flex items-center gap-1.5">
-                                            <i class="fa-solid fa-camera text-[10px]"></i> Carica foto
-                                        </button>
-                                        <button type="button" id="btn-remove-avatar" onclick="removeUserAvatar()" class="hidden px-2.5 py-1.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 font-bold text-[11px] active:scale-95 transition flex items-center gap-1">
-                                            <i class="fa-regular fa-trash-can text-[10px]"></i> Rimuovi
-                                        </button>
-                                    </div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarFileSelect(event)">
+                                    <button type="button" onclick="openRankAvatarModal()" class="px-3 py-1.5 rounded-xl bg-arma-navy dark:bg-arma-gold text-white dark:text-slate-950 font-extrabold text-[11px] shadow-xs active:scale-95 transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-shield-halved text-[10px]"></i> Scegli grado
+                                    </button>
+                                    <button type="button" onclick="triggerAvatarUpload()" class="px-3 py-1.5 rounded-xl inner-box font-bold text-[11px] active:scale-95 transition hover:border-arma-gold flex items-center gap-1.5">
+                                        <i class="fa-solid fa-camera text-[10px]"></i> Carica foto
+                                    </button>
+                                    <button type="button" id="btn-remove-avatar" onclick="removeUserAvatar()" class="hidden px-2.5 py-1.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 font-bold text-[11px] active:scale-95 transition flex items-center gap-1">
+                                        <i class="fa-regular fa-trash-can text-[10px]"></i> Rimuovi
+                                    </button>
                                 </div>
-                            </div>
-
-                            <!-- Galleria Stemmi Gradi (15 preimpostati) -->
-                            <div class="pt-2 border-t border-gray-500/15">
-                                <span class="block text-[10.5px] font-bold opacity-60 mb-2">Oppure scegli il tuo grado (15 stemmi pronti offline):</span>
-                                <div id="settings-rank-avatar-grid" class="flex flex-col gap-2.5"></div>
                             </div>
                         </div>
 
@@ -1089,7 +1084,7 @@
                                 <span class="text-[10px] opacity-50">Tocca per vedere le novità</span>
                             </div>
                             <span class="flex items-center gap-1.5">
-                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.5</span>
+                                <span id="app-version-badge" class="text-[11px] font-extrabold mob-mono-font px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-amber-700 dark:text-arma-gold">v12.6</span>
                                 <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
                             </span>
                         </button>
@@ -1126,7 +1121,7 @@
                         <span id="admin-kpi-today" class="text-2xl mob-heading-font font-black text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5 block">0</span>
                     </div>
                     <div class="mobile-surface border rounded-2xl p-3 shadow-xs">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.5</span></span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-arma-gold block">Su <span id="admin-kpi-curr-ver">v12.6</span></span>
                         <span id="admin-kpi-updated" class="text-2xl mob-heading-font font-black text-amber-600 dark:text-arma-gold leading-tight mt-0.5 block">0</span>
                     </div>
                 </div>
@@ -1428,6 +1423,33 @@
         </div>
     </div>
 
+    <!-- Modal Selezione Stemma Grado (Popup Avatar) -->
+    <div id="rank-avatar-modal" class="hidden fixed inset-0 z-[98] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeRankAvatarModal()">
+        <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-pop-anim border-arma-gold/30">
+            <div class="bg-arma-navy text-white px-5 py-3.5 flex justify-between items-center border-b border-arma-gold/30 flex-shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-arma-gold/20 text-arma-gold flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-shield-halved text-xs"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Scegli Stemma Grado</h3>
+                        <span class="block text-[10px] text-white/65">15 gradi pronti anche offline</span>
+                    </div>
+                </div>
+                <button type="button" onclick="closeRankAvatarModal()" class="text-gray-300 hover:text-white text-xl leading-none px-1" aria-label="Chiudi">&times;</button>
+            </div>
+            <div id="modal-rank-avatar-grid" class="p-4 flex flex-col gap-3 overflow-y-auto custom-scrollbar"></div>
+            <div class="px-4 py-3 border-t border-gray-500/15 flex items-center justify-between gap-2 bg-slate-500/5 flex-shrink-0">
+                <button type="button" id="btn-modal-remove-avatar" onclick="removeUserAvatar()" class="hidden px-3 py-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 font-bold text-[11px] active:scale-95 transition flex items-center gap-1.5">
+                    <i class="fa-regular fa-trash-can text-[10px]"></i> Usa iniziali
+                </button>
+                <button type="button" onclick="closeRankAvatarModal()" class="ml-auto px-5 py-2 rounded-xl inner-box font-extrabold text-xs hover:border-arma-gold active:scale-95 transition">
+                    Chiudi
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Novità Aggiornamenti (Changelog) -->
     <div id="changelog-modal" class="hidden fixed inset-0 z-[100] bg-black/65 backdrop-blur-sm flex justify-center items-center p-4" onclick="if(event.target===this) closeChangelogModal()">
         <div class="mobile-surface border text-inherit rounded-3xl shadow-2xl max-w-md w-full overflow-hidden max-h-[88vh] flex flex-col modal-pop-anim border-arma-gold/30">
@@ -1437,7 +1459,7 @@
                         <i class="fa-solid fa-bullhorn text-xs"></i>
                     </span>
                     <div>
-                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.5</h3>
+                        <h3 id="changelog-modal-title" class="font-extrabold text-sm tracking-wide text-arma-gold leading-tight">Novità della versione v12.6</h3>
                         <span id="changelog-modal-subtitle" class="block text-[10px] text-white/65 mob-mono-font">Aggiornamento disponibile</span>
                     </div>
                 </div>
@@ -1462,9 +1484,17 @@
     </div>
 
     <script>
-        const APP_VERSION = 'v12.5';
+        const APP_VERSION = 'v12.6';
         const APP_BUILD_DATE = '29/12/2026';
         const APP_CHANGELOG = [
+            {
+                version: 'v12.6',
+                date: '29/12/2026',
+                items: [
+                    "Impostazioni più pulite: resta visibile solo l'avatar scelto (stemma, foto o iniziali).",
+                    "Galleria dei 15 gradi spostata in una finestra popup tramite il tasto Scegli grado (o toccando l'anteprima), con chiusura automatica dopo la selezione."
+                ]
+            },
             {
                 version: 'v12.5',
                 date: '29/12/2026',
@@ -2007,6 +2037,7 @@
             changelogPendingAck = false;
             const clm = document.getElementById('changelog-modal');
             if (clm) clm.classList.add('hidden');
+            closeRankAvatarModal();
             closeMobileDayModal();
             allData = {};
             document.getElementById('user-code-input').value = '';
@@ -2456,11 +2487,11 @@
                 'fa-user text-base'
             );
 
-            // 4. Impostazioni anteprima grande (72x72)
+            // 4. Impostazioni anteprima grande (72x72 cliccabile -> apre popup gradi)
             applyAvatarToButton(
                 document.getElementById('settings-avatar-preview'),
                 info,
-                'w-[72px] h-[72px] rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden',
+                'w-[72px] h-[72px] rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition',
                 'bg-transparent drop-shadow-md',
                 'bg-arma-navy ring-2 ring-arma-gold/70 shadow-md',
                 'bg-arma-navy text-arma-gold border-2 border-arma-gold/40 shadow-md',
@@ -2474,11 +2505,33 @@
             const remBtn = document.getElementById('btn-remove-avatar');
             if (remBtn) remBtn.classList.toggle('hidden', info.type === 'initials');
 
+            const modalRemBtn = document.getElementById('btn-modal-remove-avatar');
+            if (modalRemBtn) modalRemBtn.classList.toggle('hidden', info.type === 'initials');
+
+            const rankModal = document.getElementById('rank-avatar-modal');
+            if (rankModal && !rankModal.classList.contains('hidden')) {
+                renderRankAvatarPicker(info.type === 'preset' ? info.id : '');
+            }
+        }
+
+        function openRankAvatarModal() {
+            if (!currentCode) return;
+            const user = getUserInfo();
+            const info = resolveAvatarInfo(user.avatar, user.grado, user.nome);
             renderRankAvatarPicker(info.type === 'preset' ? info.id : '');
+            const modalRemBtn = document.getElementById('btn-modal-remove-avatar');
+            if (modalRemBtn) modalRemBtn.classList.toggle('hidden', info.type === 'initials');
+            const modal = document.getElementById('rank-avatar-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeRankAvatarModal() {
+            const modal = document.getElementById('rank-avatar-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
         function renderRankAvatarPicker(activeId) {
-            const wrap = document.getElementById('settings-rank-avatar-grid');
+            const wrap = document.getElementById('modal-rank-avatar-grid');
             if (!wrap) return;
             const groups = ['App. e Car.', 'Sovrintendenti', 'Ispettori'];
             wrap.innerHTML = groups.map(grp => {
@@ -2514,6 +2567,7 @@
             if (!rank) return;
             const prev = getUserInfo();
             allData.userInfo = { ...prev, avatar: `preset:${rank.id}` };
+            closeRankAvatarModal();
             updateAvatarUI();
             triggerSave();
             showToast(`Avatar impostato: ${rank.label}`);
@@ -2523,6 +2577,7 @@
             if (!currentCode) return;
             const prev = getUserInfo();
             allData.userInfo = { ...prev, avatar: '' };
+            closeRankAvatarModal();
             updateAvatarUI();
             triggerSave();
             showToast('Avatar rimosso (ripristinate iniziali)');
@@ -2589,7 +2644,7 @@
         let changelogPendingAck = false;
 
         function getChangelogEntriesSince(seenVersion) {
-            if (!seenVersion) return [APP_CHANGELOG[0]];
+            if (!seenVersion) return APP_CHANGELOG.filter(e => e.version === 'v12.6' || e.version === 'v12.5');
             const idx = APP_CHANGELOG.findIndex(e => e.version === seenVersion);
             if (idx === -1) return [APP_CHANGELOG[0]];
             if (idx === 0) return [];
@@ -6198,6 +6253,20 @@
                 }
             }
         }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const rankModal = document.getElementById('rank-avatar-modal');
+                if (rankModal && !rankModal.classList.contains('hidden')) {
+                    closeRankAvatarModal();
+                    return;
+                }
+                const clModal = document.getElementById('changelog-modal');
+                if (clModal && !clModal.classList.contains('hidden')) {
+                    closeChangelogModal();
+                }
+            }
+        });
     </script>
 </body>
 </html>
